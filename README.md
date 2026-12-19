@@ -6,7 +6,7 @@ A free, searchable guide to modding American Truck Simulator and Euro Truck Simu
 
 Once GitHub Pages is enabled for this repository, the library is at:
 
-https://incrediboxfan.github.io/scs-modding-library/
+https://crasheditz89.github.io/scs-modding-library/
 
 ## How this site works
 
