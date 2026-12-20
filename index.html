@@ -685,6 +685,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   </ul>
   <p>Both cleans were built and verified file-side on 17 December 2026 (includes resolve, pane locators present in all interior models); in-game rain and animation confirmation is <span class="pill pending">test pending</span>.</p>
 
+  <h3>Field note — converting raw window .mask files: read the pixels from offset 18 <span class="pill ok">confirmed</span></h3>
+  <p>Restoring openable windows whose pane defs still use the dead <code>openable_window_mask:</code> attribute means converting the shipped raw <code>.mask</code> files into the DDS + TOBJ pair the current <code>mask_texture:</code> attribute expects. The conversion detail that matters: a <code>.mask</code> file is a TGA, and its pixel data begins at byte offset 18 — the standard TGA header, no more. Files may also carry a TRUEVISION-XFILE footer after the pixel data; that footer is not image data. Slicing the pixels from offset 44 instead of 18 embeds 26 footer bytes into the mask's last row. Conversions done that way still worked — the damage sits in a single edge row — but offset 18 is the correct read, and it is what the recipe should state.</p>
+
   <h3>A working light on a trailer body is two halves: lamp material + a stock flare <span class="pill pending">test pending</span></h3>
   <p><em>17 December 2026.</em> How a trailer accessory light is actually built, from the Reefer Mod by Darkness (ATS): the <code>king1</code> reefer front body for the stock <code>scs.box</code> reefer bodies gets a working marker light from <strong>two halves that must both be present</strong>:</p>
   <ul>
@@ -1598,6 +1601,9 @@ README.md           contribution guide</pre></div>
     </tbody>
   </table>
   <p>Missing dealer file means the truck shows in the browser but cannot be bought, and vice versa — the single most common “my truck mod doesn’t appear” cause after a wrong folder. <code>def/vehicle/truck/fallback.sii</code> covers saves whose mod truck was removed.</p>
+
+  <h3>Field note — a truck that appears twice in the dealer <span class="pill ok">confirmed</span></h3>
+  <p>A truck can list twice in the dealer when its preset files ship twice: the same dealer preset units registered a second time from a duplicate folder under a second naming scheme — for example a stray generic dealer folder sitting next to the brand folders and holding copies of the brand presets under the same unit names, or a byte-identical preset file in a second brand's folder. Seen twice in one day. When a truck appears twice, search the pack for duplicate files under <code>def/vehicle/truck_dealer/</code> (and the <code>truck_company</code> / <code>truck_desktop</code> preset folders) before suspecting the truck's own defs.</p>
 
   <h3>Conventions that make a pack feel vanilla</h3>
   <ul>
@@ -2739,6 +2745,10 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
 
   <h3>Sound overrides cannot blend</h3>
   <p>Override sound packs (Chapter 5) replace a stock bank at its exact path, so load order is all-or-nothing: if two mods replace the same stock bank — say two different <code>sound/truck/scania_v8.bank</code> overrides — the one higher in the order wins <strong>completely</strong> and the other contributes nothing. There is no per-event merging. The same whole-file rule applies to their per-truck <code>sound_hi.sui</code> folders: for a mod truck, the override pack must sit <strong>above the truck mod</strong> or the truck’s own <code>.sui</code> wins and the override silently does nothing for that truck. Additive engine packs behave differently — distinct unit names let several coexist (Chapter 26). And an override can be converted into an additive pack — cloned engine defs, renamed banks/<code>.sui</code>/soundrefs — so it coexists instead of fighting for the stock path; the recipe and its test-pending renamed-bank caveat are in <a href="#standalone-conversion">Chapter 5</a>.</p>
+
+  <h3>Field note — sibling packs that share file paths fight silently <span class="pill ok">confirmed</span></h3>
+  <p>When two packs from the same author ship the same file path, the copy from whichever pack loads later wins — silently, for both packs. A concrete case: two sibling truck packs shared a front-tire def at the same path. One pack's copy listed only its own truck's chassis in <code>suitable_for</code>; the other pack's copy listed both trucks' chassis. Load order alone decided whether the second truck was offered the tire at all. Audit rule when cleaning or combining sibling packs: diff the paths they share, and where a shared def differs between them, harmonize it to the union — here, the combined <code>suitable_for</code> set — so every pack carries the same file and order stops mattering.</p>
+
   <h3>Common mistakes and their symptoms</h3>
   <table>
     <thead><tr><th>Symptom</th><th>Likely load-order / content cause</th><th>Check</th></tr></thead>
@@ -4569,6 +4579,9 @@ g_force_economy_reset 0</pre></div>
   <h3>The 1070 fuel-bar rule is conditional <span class="pill ok">confirmed</span></h3>
   <p>Dashboard definitions live under <code>ui/dashboard/</code> and are referenced from the interior by <code>dashboard_path</code>; analog and digital dashboards differ in resolution and elements. Element ID <strong>1070 must be <code>ui_text_bar</code> only where a digital fuel bar exists</strong> — analog dashboards have neither 1070 nor the obsolete 1075. Check the actual dashboard in front of you before applying the rule; adding a bar element to an analog dash to satisfy it creates the bug it was meant to fix.</p>
   <p>For gauge face work, see <a href="#blender-complete">TachoGen in Chapter 25 — Community tools &amp; Blender add-ons (18 December 2026)</a>.</p>
+
+  <h3>Field note — dashboard screens all blank: a display material that was never shipped <span class="pill ok">confirmed</span></h3>
+  <p>A template dashboard can render with every screen blank when the material its display elements draw through was never shipped: the dashboard def points its screens at a display material path that exists in neither the pack nor stock, so there is nothing to texture them with. The repair pattern is to clone the pack's own shared display set — author the missing material against the pack's shared display texture sheet and point its TOBJ at that sheet — rather than inventing replacement artwork. The screens then light up with the pack's generic sheet, which is what the author shipped for them to share.</p>
 </section>
 
 <!-- 35 WEATHER & CLIMATE -->
@@ -5075,6 +5088,9 @@ g_force_economy_reset 0</pre></div>
   <p><span class="pill ok">confirmed</span> Deflate support and the stored-sound rule are confirmed by SCS documentation and forum reports, and by a 32-archive packing audit on 16 December 2026. <span class="pill uncertain">uncertain</span> ZIP64 support in the game is undocumented — another reason to keep very large packs hybrid instead of pushing a fully-Stored archive toward the 4 GiB classic-zip ceiling.</p>
   <p class="src">Sources: SCS Modding Wiki — <a href="https://modding.scssoft.com/index.php?title=Documentation/Engine/Mod_manager&amp;direction=next&amp;oldid=5283">Mod manager</a> (package format, manifest, 276x162 icon); <a href="https://modding.scssoft.com/index.php?title=Documentation%2FTools%2FSCS_Blender_Tools%2FConversion_Helper&amp;oldid=4287&amp;mobileaction=toggle_view_desktop&amp;printable=yes">Conversion Helper</a> (deflated compression supported by SCS games); SCS Forum threads on the zlib seeking error — <a href="https://forum.scssoft.com/viewtopic.php?p=1529359">p=1529359</a>, <a href="https://forum.scssoft.com/viewtopic.php?p=1320001">p=1320001</a>, <a href="https://forum.scssoft.com/viewtopic.php?p=413131">p=413131</a>; SCS Modding Wiki — <a href="https://modding.scssoft.com/index.php?title=Documentation/Tools/Game_Archive_Packer&amp;printable=yes">Game Archive Packer</a> (HashFS). Packing audit of 32 archives, 16 December 2026.</p>
   <p class="src">Sources: SCS Modding Wiki — Game Archive Packer, Mod manager, Workshop Uploader validation errors; SCS Forum soundref validation thread. Links in Chapter 51.</p>
+
+  <h3>Field note — the base/ wrapper: a pack that shows in the Mod Manager but never appears in game <span class="pill ok">confirmed</span></h3>
+  <p>A pack can be packed with every game file nested one level too deep, under a <code>base/</code> folder inside the archive — <code>def/</code>, <code>automat/</code>, <code>sound/</code>, <code>material/</code> and <code>ui/</code> all sitting below <code>base/</code> instead of at the root. The game reads only the archive root: it finds the manifest, so the mod lists and activates normally in the Mod Manager, but no def, model or sound ever registers, and the truck or trailer simply never appears. Nothing in game.log points at the cause. Seen twice in one day on two unrelated packs. Diagnostic: if a mod activates cleanly but its content never appears in game, list the archive's top level before auditing anything else — if the first folder inside is <code>base/</code>, the fix is to unwrap the contents to the archive root and repack.</p>
 </section>
 
 <!-- 44 CONSOLE LAUNCH SAVE CONTROLS -->
