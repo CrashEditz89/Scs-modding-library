@@ -176,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
       <h1>Learn to mod <span class="hl">ATS &amp; ETS2</span></h1>
       <p class="lede">A free library for everyone — from your first paint job to rescuing a broken old trailer. Everything compiled in one place: official documentation, the systems that changed between 1.54 and 1.62, and hard lessons learned firsthand restoring free and abandoned mods.</p>
       <div class="hero-stats">
-        <div class="stat"><b>52</b><span>chapters</span></div>
+        <div class="stat"><b>54</b><span>chapters</span></div>
         <div class="stat"><b>1.54–1.62</b><span>game versions covered</span></div>
         <div class="stat"><b>2</b><span>games, one engine</span></div>
         <div class="stat"><b>Free</b><span>knowledge, for everyone</span></div>
@@ -258,6 +258,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
     <a href="#dev-console"><span class="n">50</span>Developer console commands</a>
     <a href="#open-questions"><span class="n">51</span>Open questions &amp; sources</a>
     <a href="#internal-names"><span class="n">52</span>Reference: SCS internal names (ATS &amp; ETS2)</a>
+    <a href="#mod-internal-names"><span class="n">53</span>Reference: mod truck internal names</a>
+    <a href="#event-trailers-jobs"><span class="n">54</span>Event trailers &amp; jobs: World of Trucks specials</a>
   </div>
 </nav>
 
@@ -6267,6 +6269,905 @@ g_force_economy_reset 0</pre></div>
     <li><strong>ATS AI carries coaches it cannot use.</strong> <code>bus_j4500</code>, <code>bus_opalin</code>, <code>greyhound</code> etc. are traffic dressing in ATS; there is no <code>def/vehicle/bus/</code> in ATS in this snapshot and no ATS coach mode.</li>
   </ol>
   <p class="src">Sources: extracted <code>def</code> archives (ATS + ETS2, snapshot 2026-10-03) on the VM; Road Trip / Coaches release facts cross-checked against the 2026-12-15 research report (web-derived background — all internal names here were taken from the files themselves).</p>
+</section>
+<!-- 53 MOD INTERNAL NAMES -->
+<section class="chapter" id="mod-internal-names">
+  <div class="ch-num">CHAPTER 53</div>
+  <h2>Reference: mod truck internal names</h2>
+  <p class="standfirst">A census of the internal names mod trucks use in ATS and ETS2 — the companion to <a href="#internal-names">Chapter 52</a>, which covers the SCS stock names. Where Chapter 52 is the stock census, this chapter is the mod census: 745 names in one alphabet, both games together.</p>
+  <div class="callout"><p><span class="tag">Source and credit ·</span> The list at the heart of this chapter was compiled by <strong>Dr.PupzEditz.scs</strong> and shared with this library on 21 December 2026. It is his work. The bench annotations — which names this library&rsquo;s restoration bench has verified in real packs, which are SCS stock names, and the additions in the last section — were cross-checked against the bench&rsquo;s Clean Files Index (227 cleans) and audit reports on 21 December 2026. The full cross-reference report lives with the library&rsquo;s research notes.</p></div>
+  <h3>What an internal name is, and why it matters</h3>
+  <p>Every truck in ATS and ETS2 — stock or modded — has an internal name: the dotted identifier that names its folder under <code>def/vehicle/truck/</code> and prefixes every unit the truck owns (<code>&lt;name&gt;.cabin</code>, <code>&lt;name&gt;.chassis</code>, engines, transmissions, interiors, paint jobs). It is the truck&rsquo;s true identity inside the game; the display name is just a label hung on it.</p>
+  <p>Four practical consequences run through this whole library:</p>
+  <ul>
+    <li><strong>Folder and unit naming.</strong> A truck&rsquo;s defs only assemble if the folder, the unit names and every cross-reference agree. A def copied from another truck that keeps the old truck&rsquo;s name in its unit name creates a duplicate unit — and duplicate units silently overwrite each other, so options vanish from the configurator with no error (see the def-editing and unit-name material in the def chapters).</li>
+    <li><strong><code>suitable_for</code>.</strong> Every accessory, interior toy, engine and sound def lists the trucks it fits by internal name, spelled exactly as the truck&rsquo;s own slot spells it. A part gated on a name that doesn&rsquo;t match — or on a spelling variant — simply never lists. Mega packs carry hundreds of these references, which is why a census of internal names is a working tool, not trivia.</li>
+    <li><strong>The 12-character segment cap.</strong> Each dot-separated segment of a unit name caps at 12 characters. Names that break the cap fail quietly or crash the tokeniser; two cases from the bench are in the additions section below (a 13-character segment, and a stray-character segment, both found in the wild).</li>
+    <li><strong>Duplicate-unit collisions.</strong> Two trucks — or a truck and a stock def — sharing an internal name collide. Mods that deliberately reuse a stock truck&rsquo;s internal name replace or extend that stock truck; mods that collide by accident break each other. Knowing which names are stock (<a href="#internal-names">Chapter 52</a>) and which are already taken by well-known mods (this chapter) is how you avoid both.</li>
+  </ul>
+  <h3>How to read this list</h3>
+  <ul>
+    <li>The list is reproduced <strong>exactly as Dr.PupzEditz.scs sent it</strong> — spellings, fragments and all. Nothing has been silently normalised: the two leading-dot entries (<code>.389ep</code>, <code>.fury6</code>) and the four mixed-case entries (<code>HW_NGT.scania.t_2016</code>, <code>JbArtMods</code>, <code>Mb_1934</code>, <code>Sam_ws57</code>) stand as they arrived, flagged in the notes below the list.</li>
+    <li><strong>✓✓ bench pack-verified</strong> — this library&rsquo;s bench has cleaned a truck pack that uses this internal name; the pack is named.</li>
+    <li><strong>✓ sighted</strong> — the name appears in the defs of another pack the bench cleaned (an accessory, interior or sound pack&rsquo;s per-truck defs). Verified present in a real pack, but the bench has not cleaned a truck by that name.</li>
+    <li><strong>★ stock</strong> — this is an SCS stock truck name. Stock names belong to <a href="#internal-names">Chapter 52</a>; they are marked here so the overlap is explicit, not duplicated silently. A ★ name can also carry a ✓ — a mod reusing the stock name, or a pack targeting the stock truck.</li>
+    <li><strong>Unmarked</strong> — on Pupz&rsquo;s list only. The bench has no evidence for or against it. A name appearing in his list is NOT bench-verified unless it carries a mark.</li>
+    <li>The list covers both games in one alphabet. A rough brand-family split of the 745 entries runs about 210 ATS-leaning, 158 ETS2-leaning and 377 shared or undetermined — many of these trucks exist as mods for both games, so no entry is force-assigned a game.</li>
+  </ul>
+  <h3>Pupz&rsquo;s own additions (21 December 2026)</h3>
+  <p>After sending the list, Pupz found three more names that weren&rsquo;t on it. They are his additions, credited to him, and the bench cross-check found:</p>
+  <ul>
+    <li><code>kraz.260</code> — <strong>confirmed by the bench</strong>: both KrAZ 260 CE cleans (ATS and ETS2) on this bench use <code>def/vehicle/truck/kraz.260/</code>.</li>
+    <li><code>zil</code> — no bench match. The bench&rsquo;s ZIL packs used <code>zil.130</code>, <code>zil.131</code>, <code>zil.133</code> (all on the list) and <code>zil.5423</code> (in the additions below). Bare <code>zil</code> is not the truck folder of any pack this bench has handled.</li>
+    <li><code>mercedes.kurzhb</code> — not attested in the bench&rsquo;s records. The bench&rsquo;s Mercedes-Benz L-Series clean used <code>mercedes.l</code> (additions below). The L-Series is a Kurzhauber design, so the two names plausibly belong to the same truck family under different authors&rsquo; naming — flagged as a near-match pair, not merged.</li>
+  </ul>
+  <h3>The list (745 names)</h3>
+  <p>Every entry exactly as sent, in code, with its bench annotation where the file gives one. Use the library search at the top of the page to find any name — search matches the full list whether this panel is open or closed.</p>
+  <details><summary>Show all 745 names</summary>
+    <ul>
+      <li><code>.389ep</code> — ✓ sighted in a cleaned pack — CAT 3406C engine sound pack defs (ATS_ETS2_Cat_3406C_Engine_Sound_clean_FINAL2) — leading-dot form as it appears there</li>
+      <li><code>.fury6</code> — ✓ sighted in a cleaned pack — CAT 3406C engine sound pack defs (ATS_ETS2_Cat_3406C_Engine_Sound_clean_FINAL2) — leading-dot form as it appears there</li>
+      <li><code>122sd</code></li>
+      <li><code>1947.dodge</code></li>
+      <li><code>1veco.330</code></li>
+      <li><code>3406e</code></li>
+      <li><code>3408a</code></li>
+      <li><code>350</code> — ✓ sighted in a cleaned pack — Smarty Truck Bundle clean record (Peterbilt 350 family parts)</li>
+      <li><code>3500.chevy</code></li>
+      <li><code>379flattop</code></li>
+      <li><code>389ep</code> — ✓ sighted in a cleaned pack — naviATS / sound-pack def targets</li>
+      <li><code>4800</code></li>
+      <li><code>4800sb</code></li>
+      <li><code>4800w</code></li>
+      <li><code>5150</code></li>
+      <li><code>54322</code></li>
+      <li><code>660</code></li>
+      <li><code>670vnl</code></li>
+      <li><code>671</code></li>
+      <li><code>86ford</code></li>
+      <li><code>9300</code></li>
+      <li><code>93w9</code></li>
+      <li><code>9400</code></li>
+      <li><code>9400i</code></li>
+      <li><code>98</code></li>
+      <li><code>actros_mp1</code> — ✓✓ bench pack-verified — Mercedes-Benz MP1 1997 (ETS2_Mercedes_MP1_clean_FINAL2)</li>
+      <li><code>apache.agr</code></li>
+      <li><code>apache.ive</code></li>
+      <li><code>apache.mb1</code></li>
+      <li><code>apache.mb2</code></li>
+      <li><code>apache.v2</code></li>
+      <li><code>apache.v5.1</code></li>
+      <li><code>apache.v5.2</code></li>
+      <li><code>apache.v5.3</code></li>
+      <li><code>apache.v5.4</code></li>
+      <li><code>apache.vlv</code></li>
+      <li><code>apache.vw</code></li>
+      <li><code>argosy</code></li>
+      <li><code>atruck.def1</code></li>
+      <li><code>atsacas</code></li>
+      <li><code>autocar.at</code> — ✓✓ bench pack-verified — XBS Autocar AT (ATS_Autocar_AT_clean_FINAL2)</li>
+      <li><code>autocar.dc</code> — ✓✓ bench pack-verified — XBS Autocar DC (ATS_Autocar_DC_clean_FINAL2)</li>
+      <li><code>b379</code></li>
+      <li><code>b4d.ng71200</code></li>
+      <li><code>bb_379</code></li>
+      <li><code>bison</code></li>
+      <li><code>bp_flt79</code> — ✓ sighted in a cleaned pack — naviATS GPS pack def targets (naviATS_clean_FINAL2)</li>
+      <li><code>bp_gmc70</code></li>
+      <li><code>bp_granite</code> — ✓ sighted in a cleaned pack — naviATS GPS pack def targets (naviATS_clean_FINAL2)</li>
+      <li><code>bp_p337</code></li>
+      <li><code>bp_p379</code></li>
+      <li><code>bp_p5000</code> — ✓ sighted in a cleaned pack — Slav Jerry Mega Engine Pack def targets</li>
+      <li><code>bp_p567</code></li>
+      <li><code>bp_r800</code></li>
+      <li><code>bp_rd600</code></li>
+      <li><code>bp_titan</code></li>
+      <li><code>bp_vision</code></li>
+      <li><code>bp_w900a</code></li>
+      <li><code>bp_ws4900</code></li>
+      <li><code>bp_ws6900</code></li>
+      <li><code>bp.titan</code></li>
+      <li><code>bp.vision</code></li>
+      <li><code>bpm_ford.ltl_9000</code></li>
+      <li><code>bpmaz.7190</code></li>
+      <li><code>brockway.ksw</code></li>
+      <li><code>caio.apache_vip_1</code></li>
+      <li><code>caio.millennium2</code></li>
+      <li><code>caiomi5</code></li>
+      <li><code>camigua</code></li>
+      <li><code>camion.hino_gh8</code></li>
+      <li><code>camion.kodiak_smc</code></li>
+      <li><code>camion.t370_smc</code></li>
+      <li><code>cascad15</code></li>
+      <li><code>cascadia</code></li>
+      <li><code>cascadia.2019_crm</code></li>
+      <li><code>cascadia2024.sam</code></li>
+      <li><code>cencol</code> — ✓✓ bench pack-verified — Freightliner Century Class (ATS_Freightliner_Century_Class_clean_FINAL2)</li>
+      <li><code>century</code> — ✓ sighted in a cleaned pack — sighted in the Freightliner Century Class clean defs (its own truck is cencol)</li>
+      <li><code>change.me</code></li>
+      <li><code>chevrolet.bison_scr</code></li>
+      <li><code>chevy.3500</code></li>
+      <li><code>chevydump</code></li>
+      <li><code>clt.9000</code></li>
+      <li><code>cma.trl</code></li>
+      <li><code>cmi5mb</code></li>
+      <li><code>cnt</code></li>
+      <li><code>columbia_smc</code></li>
+      <li><code>common</code></li>
+      <li><code>concept.kw</code></li>
+      <li><code>constellat</code></li>
+      <li><code>crpnela_smc</code></li>
+      <li><code>cruise</code></li>
+      <li><code>ct_flatglass</code></li>
+      <li><code>ct.flatglass</code></li>
+      <li><code>ct.kw900l</code></li>
+      <li><code>ct.w900a</code></li>
+      <li><code>ct660</code></li>
+      <li><code>ct6xx</code></li>
+      <li><code>cx11</code></li>
+      <li><code>d12a</code></li>
+      <li><code>daf.106.jelle</code></li>
+      <li><code>daf.2021</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>daf.95</code></li>
+      <li><code>daf.95ati</code></li>
+      <li><code>daf.95cf</code></li>
+      <li><code>daf.cf</code></li>
+      <li><code>daf.cf95</code></li>
+      <li><code>daf.f241</code></li>
+      <li><code>daf.ntt</code></li>
+      <li><code>daf.ragnar</code></li>
+      <li><code>daf.xd</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>daf.xf</code> — ✓✓ bench pack-verified — XBS DAF NTT, ATS version (ATS_XBS_DAF_NTT_clean_FINAL2); ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>daf.xf_euro6</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>daf.xf105</code></li>
+      <li><code>daf.xf116</code></li>
+      <li><code>dbmx.irizar.i8</code></li>
+      <li><code>dbmx.multego.fl</code></li>
+      <li><code>ddc_starcar</code></li>
+      <li><code>deboss.k100</code></li>
+      <li><code>diamond.reo</code></li>
+      <li><code>dina_9400.f</code></li>
+      <li><code>dina.800.f</code></li>
+      <li><code>dk_t880</code></li>
+      <li><code>dodge-cnt</code></li>
+      <li><code>dodge.ai</code></li>
+      <li><code>dodge.dn800</code></li>
+      <li><code>dodge.l700</code></li>
+      <li><code>dodge.xram</code></li>
+      <li><code>dom379</code> — ✓ sighted in a cleaned pack — Slav Jerry Mega Engine Pack def targets</li>
+      <li><code>domken</code></li>
+      <li><code>dr_p359</code></li>
+      <li><code>duck</code></li>
+      <li><code>eagle_smc</code></li>
+      <li><code>edison.750l</code></li>
+      <li><code>edison.bde</code></li>
+      <li><code>edison.l750</code></li>
+      <li><code>engine</code></li>
+      <li><code>et</code></li>
+      <li><code>eurostar</code></li>
+      <li><code>f.argosy</code></li>
+      <li><code>f100</code></li>
+      <li><code>f3d.389</code></li>
+      <li><code>f450</code></li>
+      <li><code>f600_1960</code></li>
+      <li><code>f700</code></li>
+      <li><code>f700_ksw</code></li>
+      <li><code>famsa</code></li>
+      <li><code>fh</code></li>
+      <li><code>fh1gen</code></li>
+      <li><code>fiat.50</code> — ✓✓ bench pack-verified — Iveco Fiat 50 &amp; 55-10 CE (ATS_Iveco_Fiat_50_55-10_CE_clean_FINAL2)</li>
+      <li><code>fiat.619</code></li>
+      <li><code>fl.86</code></li>
+      <li><code>fla</code></li>
+      <li><code>fla_rm</code></li>
+      <li><code>fla89.f</code></li>
+      <li><code>flc86.f</code></li>
+      <li><code>fld</code> — ✓✓ bench pack-verified — Freightliner FLD v3 (ATS_Freightliner_FLD_clean_FINAL2)</li>
+      <li><code>fld1.cabover1</code></li>
+      <li><code>flseries.ro</code></li>
+      <li><code>flt.9664</code></li>
+      <li><code>ford</code></li>
+      <li><code>ford_ltl.9000</code></li>
+      <li><code>ford_transco</code></li>
+      <li><code>ford.9000</code></li>
+      <li><code>ford.f150_17</code></li>
+      <li><code>ford.f350.frankbr</code></li>
+      <li><code>ford.fmax</code></li>
+      <li><code>ford.l</code></li>
+      <li><code>ford.ltlau</code></li>
+      <li><code>ford.transco</code> — ✓ sighted in a cleaned pack — Wolli's Interior Addons def targets (Wollis_Interior_Addons_clean_FINAL2)</li>
+      <li><code>ford.wt9000</code></li>
+      <li><code>ford9000</code> — ✓ sighted in a cleaned pack — Slav Jerry Mega Engine Pack def targets</li>
+      <li><code>fred.122</code></li>
+      <li><code>fred.cascadia</code></li>
+      <li><code>freight.122sd</code></li>
+      <li><code>freight.casca</code></li>
+      <li><code>freight.fld</code></li>
+      <li><code>freight.xl</code></li>
+      <li><code>freightfldsd</code></li>
+      <li><code>freightliner</code></li>
+      <li><code>freightliner.argosy2012</code></li>
+      <li><code>freightliner.cascadia</code></li>
+      <li><code>freightliner.cascadia2018</code></li>
+      <li><code>freightliner.cascadia2019</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>freightliner.cascadia2024</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>freightliner.cascadia2025</code></li>
+      <li><code>freightliner.coronado</code></li>
+      <li><code>freightliner.fla</code></li>
+      <li><code>freightliner.fla_rm</code></li>
+      <li><code>freightliner.flb</code> — ✓✓ bench pack-verified — Harven Freightliner FLB (ATS_Harven_Freightliner_FLB_clean_FINAL2)</li>
+      <li><code>freightliner.flc</code> — ✓✓ bench pack-verified — Freightliner FLC Remastered (ATS_Freightliner_FLC_clean_FINAL2)</li>
+      <li><code>freightliner.flcc</code></li>
+      <li><code>freightliner.fld</code> — ✓ sighted in a cleaned pack — sighted in the Freightliner FLD clean defs (its own truck is fld)</li>
+      <li><code>freightliner.flt</code></li>
+      <li><code>freightliner.inspiration</code></li>
+      <li><code>freigtm2</code></li>
+      <li><code>ftl.classicxl</code></li>
+      <li><code>g8_crm</code></li>
+      <li><code>g8sc_8x2.fc</code></li>
+      <li><code>giant</code></li>
+      <li><code>gmc</code></li>
+      <li><code>gmc_sb</code></li>
+      <li><code>gmc.astro</code></li>
+      <li><code>gmc.general_scr</code></li>
+      <li><code>gmc.white</code></li>
+      <li><code>gv1150multi</code></li>
+      <li><code>harvest</code></li>
+      <li><code>hayes</code></li>
+      <li><code>hd.kwseries</code></li>
+      <li><code>henrry_w900</code></li>
+      <li><code>hhc_w900b</code></li>
+      <li><code>hi.way</code></li>
+      <li><code>hino_sg1a</code></li>
+      <li><code>hn_westernstar_4900</code> — ✓ sighted in a cleaned pack — Eldavidgt Mega Engine Pack def targets</li>
+      <li><code>hn_ws4900</code></li>
+      <li><code>hotw9</code></li>
+      <li><code>hr_cruise</code></li>
+      <li><code>HW_NGT.scania.t_2016</code></li>
+      <li><code>i9900</code></li>
+      <li><code>ikarus.250</code></li>
+      <li><code>imperium_crm</code></li>
+      <li><code>int.9400</code></li>
+      <li><code>int9300_ksw</code></li>
+      <li><code>inter_4070a</code></li>
+      <li><code>inter.4070a</code></li>
+      <li><code>inter.9400sg</code></li>
+      <li><code>inter.9900</code></li>
+      <li><code>inter.eagle</code></li>
+      <li><code>inter.lt_crm</code></li>
+      <li><code>internat9800</code></li>
+      <li><code>internationl.lt.2019</code></li>
+      <li><code>intn9900iskc</code></li>
+      <li><code>intnational.4370_scr</code></li>
+      <li><code>intnational.5070_scr</code></li>
+      <li><code>intnational.9600</code> — ✓✓ bench pack-verified — International 9600 (ATS_International_9600_clean_FINAL2)</li>
+      <li><code>intnational.9900i</code> — ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>intnational.9900x9300</code></li>
+      <li><code>intnational.emry</code></li>
+      <li><code>intnational.hx520h</code> — ✓✓ bench pack-verified — Harven International HX520 (ATS_Harven_HX520_clean_FINAL2)</li>
+      <li><code>intnational.hx620</code> — ✓✓ bench pack-verified — International HX620 BJG (ATS_International_HX620_BJG_clean_FINAL2)</li>
+      <li><code>intnational.it</code></li>
+      <li><code>intnational.lonestar</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>intnational.lt</code> — ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>intnational.transtar</code></li>
+      <li><code>intnational.workstar</code> — ✓✓ bench pack-verified — International WorkStar (ATS_International_WorkStar_clean_FINAL2)</li>
+      <li><code>ironwerx.w900</code></li>
+      <li><code>ironwerx.ws4900</code></li>
+      <li><code>iveco.14517</code></li>
+      <li><code>iveco.19038</code> — ✓✓ bench pack-verified — Iveco 190-38 Special (ETS2_Iveco_190-38_Special_Trailers_clean_FINAL2)</li>
+      <li><code>iveco.330</code> — ✓✓ bench pack-verified — Iveco Magirus 330 (ATS_Iveco_Magirus_330_clean_FINAL2)</li>
+      <li><code>iveco.as2</code></li>
+      <li><code>iveco.custom</code></li>
+      <li><code>iveco.hiway</code> — ✓ sighted in a cleaned pack — Wolli's Interior Addons def targets — also a stock ETS2 name, <a href="#internal-names">Ch. 52</a>; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>iveco.hiwlp</code></li>
+      <li><code>iveco.hway</code></li>
+      <li><code>iveco.st</code></li>
+      <li><code>iveco.stralis</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>iveco.sway</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>iveco.sway_2019</code> — ✓ sighted in a cleaned pack — Wolli's Interior Addons def targets</li>
+      <li><code>iveco.trakker</code></li>
+      <li><code>iveco.turbostar</code></li>
+      <li><code>iveco.xway</code></li>
+      <li><code>jack7</code></li>
+      <li><code>janc</code></li>
+      <li><code>JbArtMods</code></li>
+      <li><code>jess.xl</code></li>
+      <li><code>jh6</code></li>
+      <li><code>juanjoo.t800</code></li>
+      <li><code>kamaz_5410_1985</code> — ✓ sighted in a cleaned pack — sighted in the PAZ 4234 clean record (shared defs)</li>
+      <li><code>kamaz_5410hq</code> — ✓ sighted in a cleaned pack — sighted in the PAZ 4234 clean record (shared defs)</li>
+      <li><code>kamaz_6460</code> — ✓ sighted in a cleaned pack — sighted in the PAZ 4234 clean record (shared defs)</li>
+      <li><code>kamaz.5410</code></li>
+      <li><code>kamaz.5410_1985</code></li>
+      <li><code>kamaz.5410.1985</code></li>
+      <li><code>kamaz.5410hq</code></li>
+      <li><code>kamaz.5490neo</code></li>
+      <li><code>kamaz.6460</code> — ✓✓ bench pack-verified — KamAZ 6460 Rework CE (ETS2_Kamaz_6460_Rework_clean_FINAL2)</li>
+      <li><code>kamaz4410</code></li>
+      <li><code>kbull</code></li>
+      <li><code>ken104</code></li>
+      <li><code>ken108</code></li>
+      <li><code>ken200</code></li>
+      <li><code>kentworth.wb</code></li>
+      <li><code>kenw.908</code></li>
+      <li><code>kenw404sar</code></li>
+      <li><code>kenw404st</code></li>
+      <li><code>kenw408</code></li>
+      <li><code>kenw409</code></li>
+      <li><code>kenw500</code></li>
+      <li><code>kenw509</code></li>
+      <li><code>kenw600</code></li>
+      <li><code>kenw604</code></li>
+      <li><code>kenw608</code></li>
+      <li><code>kenw609</code></li>
+      <li><code>kenw610sar</code></li>
+      <li><code>kenw650</code></li>
+      <li><code>kenw659</code></li>
+      <li><code>kenw900</code></li>
+      <li><code>kenw908</code></li>
+      <li><code>kenw909</code></li>
+      <li><code>kenw909edit</code></li>
+      <li><code>kenw950</code></li>
+      <li><code>kenworth_hdc</code></li>
+      <li><code>kenworth_t680_ng</code> — ✓ sighted in a cleaned pack — Eldavidgt Mega Engine Pack def targets</li>
+      <li><code>kenworth_w900</code> — ✓ sighted in a cleaned pack — Outlaw W900 clean defs</li>
+      <li><code>kenworth.04w900</code></li>
+      <li><code>kenworth.08c500</code></li>
+      <li><code>kenworth.08t800</code></li>
+      <li><code>kenworth.08w900</code></li>
+      <li><code>kenworth.521</code></li>
+      <li><code>kenworth.93w900</code></li>
+      <li><code>kenworth.c500</code></li>
+      <li><code>kenworth.c800</code></li>
+      <li><code>kenworth.cbe</code> — ✓ sighted in a cleaned pack — CAT 3406C engine sound pack def targets</li>
+      <li><code>kenworth.dod</code></li>
+      <li><code>kenworth.ford</code></li>
+      <li><code>kenworth.k100</code></li>
+      <li><code>kenworth.k100_custom</code></li>
+      <li><code>kenworth.k100c</code> — ✓✓ bench pack-verified — Kenworth K100C (ATS_Kenworth_K100C_clean_FINAL2)</li>
+      <li><code>kenworth.k100e__of</code> — ✓ sighted in a cleaned pack — naviATS GPS pack def targets (double-underscore spelling as shipped)</li>
+      <li><code>kenworth.k100e_of</code> — ✓ sighted in a cleaned pack — naviATS GPS pack def targets</li>
+      <li><code>kenworth.k100of</code></li>
+      <li><code>kenworth.k200</code></li>
+      <li><code>kenworth.long</code></li>
+      <li><code>kenworth.lw</code></li>
+      <li><code>kenworth.needlenose</code></li>
+      <li><code>kenworth.nextgen22</code></li>
+      <li><code>kenworth.t2000</code></li>
+      <li><code>kenworth.t600</code> — ✓✓ bench pack-verified — Kenworth T600 by Hammy (ATS_Kenworth_T600_Hammy_clean_FINAL2)</li>
+      <li><code>kenworth.t600j91</code></li>
+      <li><code>kenworth.t610_gtm</code> — ✓✓ bench pack-verified — GTM Bundle (ATS_GTM_Bundle_clean_FINAL2)</li>
+      <li><code>kenworth.t660</code></li>
+      <li><code>kenworth.t660j91</code></li>
+      <li><code>kenworth.t660jekich1</code></li>
+      <li><code>kenworth.t660yan</code></li>
+      <li><code>kenworth.t680</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>kenworth.t680_2022</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>kenworth.t680_general</code></li>
+      <li><code>kenworth.t680ng</code></li>
+      <li><code>kenworth.t700</code></li>
+      <li><code>kenworth.t800</code></li>
+      <li><code>kenworth.t800_gtm</code> — ✓✓ bench pack-verified — GTM Bundle (ATS_GTM_Bundle_clean_FINAL2)</li>
+      <li><code>kenworth.t800.2016</code></li>
+      <li><code>kenworth.t800.yanred2021</code></li>
+      <li><code>kenworth.t800j91</code></li>
+      <li><code>kenworth.t800sj</code></li>
+      <li><code>kenworth.t880</code></li>
+      <li><code>kenworth.t900</code></li>
+      <li><code>kenworth.w900</code> — ✓ sighted in a cleaned pack — Peterbilt 579 Rework clean — rear_cab kenworth.w900 units (Peterbilt_579_Rework_clean_FINAL2); also a stock ATS name, <a href="#internal-names">Ch. 52</a>; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>kenworth.w900.lyb</code></li>
+      <li><code>kenworth.w900a</code> — ✓✓ bench pack-verified — Kenworth W900A 1974 (ATS_Kenworth_W900A_clean_FINAL2)</li>
+      <li><code>kenworth.w900b</code></li>
+      <li><code>kenworth.w900b_gtm</code> — ✓✓ bench pack-verified — GTM Bundle (ATS_GTM_Bundle_clean_FINAL2)</li>
+      <li><code>kenworth.w900b_yan</code></li>
+      <li><code>kenworth.w900bj</code></li>
+      <li><code>kenworth.w900cc</code></li>
+      <li><code>kenworth.w900fg</code></li>
+      <li><code>kenworth.w900j91</code></li>
+      <li><code>kenworth.w900ks</code></li>
+      <li><code>kenworth.w900lj</code></li>
+      <li><code>kenworth.w900sg</code></li>
+      <li><code>kenworth.w990</code> — ✓✓ bench pack-verified — Harven Kenworth W990 (ATS_Harven_Kenworth_W990_clean_FINAL2)</li>
+      <li><code>kenworth.w990cc</code></li>
+      <li><code>kenworth.wp</code></li>
+      <li><code>kenworth.xk100c</code></li>
+      <li><code>kenwsar</code></li>
+      <li><code>king.t800</code></li>
+      <li><code>king.w900</code></li>
+      <li><code>king.w900a</code></li>
+      <li><code>kodiak_smc</code></li>
+      <li><code>kp389</code></li>
+      <li><code>krazozavr</code></li>
+      <li><code>kw</code></li>
+      <li><code>kw_c501</code></li>
+      <li><code>kw_flatglass</code></li>
+      <li><code>kw_t600</code></li>
+      <li><code>kw_t609</code></li>
+      <li><code>kw_w900b</code></li>
+      <li><code>kw.409</code></li>
+      <li><code>kw.800_90</code></li>
+      <li><code>kw.flatglas</code></li>
+      <li><code>kw.flatglass</code></li>
+      <li><code>kw.flatty</code></li>
+      <li><code>kw.k100e</code></li>
+      <li><code>kw.t408_sar</code></li>
+      <li><code>kw.t408sar</code></li>
+      <li><code>kw.t600a</code></li>
+      <li><code>kw.t800_90</code></li>
+      <li><code>kw.w900</code></li>
+      <li><code>kw.w900_jsp</code></li>
+      <li><code>kw.w900_jsp.fury6</code></li>
+      <li><code>kw.w900jl</code></li>
+      <li><code>kw.w900l</code></li>
+      <li><code>kwc500lc</code></li>
+      <li><code>kwflatglass</code></li>
+      <li><code>kwt800</code></li>
+      <li><code>kwt800_emdcn</code></li>
+      <li><code>l8000</code></li>
+      <li><code>leyland.lorry</code></li>
+      <li><code>liner</code></li>
+      <li><code>linushg.281</code></li>
+      <li><code>linushg281</code></li>
+      <li><code>lms367</code></li>
+      <li><code>lodeking.distinction</code></li>
+      <li><code>lodeking.prestige</code></li>
+      <li><code>lord.350</code></li>
+      <li><code>ltl.9000</code></li>
+      <li><code>mack_hdc</code></li>
+      <li><code>mack_titan</code> — ✓✓ bench pack-verified — Mack Titan CE (ATS_Mack_Titan_clean_FINAL2)</li>
+      <li><code>mack.anthem</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>mack.chu613</code></li>
+      <li><code>mack.hdc</code></li>
+      <li><code>mack.mh613</code></li>
+      <li><code>mack.pinnacle</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>mack.r</code></li>
+      <li><code>mack.rd400</code></li>
+      <li><code>mack.rdvd</code> — ✓ sighted in a cleaned pack — Mack E7 engine sound pack truck folder (ATS_Mack_E7_engine_sound_clean_FINAL2)</li>
+      <li><code>mack.rhpl</code> — ✓✓ bench pack-verified — Harven's Mack R CE + Add-on (ATS_Harvens_Mack_R_CE_plus_Addon_clean_FINAL2)</li>
+      <li><code>mack.supervd</code> — ✓✓ bench pack-verified — Mack Super VD set consolidated inside SiSL's Mega Pack clean (ATS_SiSL_Mega_Pack_clean_FINAL2)</li>
+      <li><code>mack.ultraliner</code></li>
+      <li><code>mack.vision</code></li>
+      <li><code>mackanthem.2018</code></li>
+      <li><code>mackcv</code> — ✓✓ bench pack-verified — Mack Granite CV Rework (ATS_Mack_Granite_CV_Rework_clean_FINAL2)</li>
+      <li><code>mackmtg</code></li>
+      <li><code>magirus.deutz</code></li>
+      <li><code>man_f2000</code></li>
+      <li><code>man.19361</code></li>
+      <li><code>man.520</code> — ✓✓ bench pack-verified — MAN 520 HN (ETS2_MAN_520_HN_clean_FINAL2)</li>
+      <li><code>man.f2000</code></li>
+      <li><code>man.f8</code></li>
+      <li><code>man.f90</code></li>
+      <li><code>man.tg3</code></li>
+      <li><code>man.tga</code> — ✓✓ bench pack-verified — Madster MAN TGA CE (ETS2_Madster_MAN_TGA_clean_FINAL2)</li>
+      <li><code>man.tgs_euro6</code></li>
+      <li><code>man.tgx</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>man.tgx_2015</code> — ✓ sighted in a cleaned pack — MAN E6 D2676 Kriechbaum sound pack def targets</li>
+      <li><code>man.tgx_2020</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>man.tgx_euro6</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>man.tgx_gs</code></li>
+      <li><code>man.tgx.ks</code></li>
+      <li><code>man.tgx2010</code> — ✓✓ bench pack-verified — XBS MAN TGX 2010 (ETS2_XBS_MAN_TGX_2010_CE_clean_FINAL2)</li>
+      <li><code>man.tgxftm</code></li>
+      <li><code>marcopolo.g6_1200rse</code></li>
+      <li><code>marmon</code></li>
+      <li><code>marmon.110p</code></li>
+      <li><code>marmon.57p</code></li>
+      <li><code>marmon.57pmr</code></li>
+      <li><code>marmon.p57</code></li>
+      <li><code>marmon57</code></li>
+      <li><code>mascag24</code></li>
+      <li><code>maz.prostor</code></li>
+      <li><code>mazg</code></li>
+      <li><code>Mb_1934</code></li>
+      <li><code>mb_axor</code></li>
+      <li><code>mb.actros</code></li>
+      <li><code>mercedes.1313l</code></li>
+      <li><code>mercedes.1313ls</code></li>
+      <li><code>mercedes.actros</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>mercedes.actros_1861</code></li>
+      <li><code>mercedes.actros_mp2</code></li>
+      <li><code>mercedes.actros_mp3</code></li>
+      <li><code>mercedes.actros.mp4</code></li>
+      <li><code>mercedes.actros2014</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>mercedes.actros2014.wtd</code></li>
+      <li><code>mercedes.actros2019</code></li>
+      <li><code>mercedes.actros2021</code></li>
+      <li><code>mercedes.actros2023</code></li>
+      <li><code>mercedes.actros4</code></li>
+      <li><code>mercedes.antos12</code></li>
+      <li><code>mercedes.arocs.wtd</code></li>
+      <li><code>mercedes.axor</code></li>
+      <li><code>mercedes.l331</code></li>
+      <li><code>mercedes.ls1938_crs</code></li>
+      <li><code>mercedes.mp1</code> — ✓ sighted in a cleaned pack — sighted in the Mercedes MP1 clean defs (its own truck is actros_mp1)</li>
+      <li><code>mercedes.mp2</code></li>
+      <li><code>mercedes.sk</code> — ✓ sighted in a cleaned pack — Wolli's Interior Addons def targets (Wollis_Interior_Addons_clean_FINAL2)</li>
+      <li><code>mersedes.l331</code></li>
+      <li><code>mksjn14</code></li>
+      <li><code>mksjn14lope</code></li>
+      <li><code>mxs</code></li>
+      <li><code>mxss</code></li>
+      <li><code>nagtegaal</code></li>
+      <li><code>new_daf.2021</code> — ✓ sighted in a cleaned pack — DAF MX13 sound pack def targets</li>
+      <li><code>om501s</code></li>
+      <li><code>oshkosh_m1070</code> — ✓ sighted in a cleaned pack — Eldavidgt Mega Engine Pack def targets</li>
+      <li><code>oshkosh.m1070</code></li>
+      <li><code>outlaw.359</code> — ✓✓ bench pack-verified — Outlaw Peterbilt 359 (ATS_Outlaw_Peterbilt_359_clean_FINAL2)</li>
+      <li><code>outlaw.w900</code> — ✓✓ bench pack-verified — Outlaw W900 (ATS_Outlaw_W900_clean_FINAL2)</li>
+      <li><code>p589</code></li>
+      <li><code>pacific.p500f_scr</code></li>
+      <li><code>pacific.p500s_scr</code></li>
+      <li><code>paystar</code></li>
+      <li><code>paystar_hdc</code></li>
+      <li><code>paz_4234</code> — ✓ sighted in a cleaned pack — PAZ 4234 clean — underscore spelling sighted in the same pack (its dotted form paz.4234 is the truck)</li>
+      <li><code>paz.4234</code> — ✓✓ bench pack-verified — PAZ 4234 CE (ETS2_PAZ_4234_clean_FINAL2)</li>
+      <li><code>pegaso_smc</code></li>
+      <li><code>pet379</code></li>
+      <li><code>pete.359</code></li>
+      <li><code>pete.jc</code></li>
+      <li><code>pete.kmd389</code></li>
+      <li><code>pete351850</code></li>
+      <li><code>pete352_ksw</code></li>
+      <li><code>pete352.ksw</code></li>
+      <li><code>pete362</code></li>
+      <li><code>pete579jr</code></li>
+      <li><code>pete589</code></li>
+      <li><code>peter_389</code></li>
+      <li><code>peter.387</code></li>
+      <li><code>peter281</code></li>
+      <li><code>peter387</code> — ✓✓ bench pack-verified — Peterbilt 387 CE (ATS_Peterbilt_387_clean_FINAL2)</li>
+      <li><code>peter389.5150</code></li>
+      <li><code>peter389.sam</code></li>
+      <li><code>peterbilt_389</code> — ✓ sighted in a cleaned pack — sighted in the Rezbilt 389 CE clean defs (underscore spelling; the truck is rezbilt.389)</li>
+      <li><code>peterbilt.214</code></li>
+      <li><code>peterbilt.350_scr</code> — ✓✓ bench pack-verified — Peterbilt 350 SCR set inside SiSL Mega Pack clean (ATS_SiSL_Mega_Pack_clean_FINAL2)</li>
+      <li><code>peterbilt.351_scr</code></li>
+      <li><code>peterbilt.352</code></li>
+      <li><code>peterbilt.352.jdm</code></li>
+      <li><code>peterbilt.353</code></li>
+      <li><code>peterbilt.357</code></li>
+      <li><code>peterbilt.358_scr</code></li>
+      <li><code>peterbilt.359</code></li>
+      <li><code>peterbilt.359cc</code></li>
+      <li><code>peterbilt.362</code></li>
+      <li><code>peterbilt.367</code></li>
+      <li><code>peterbilt.378</code> — ✓✓ bench pack-verified — Peterbilt 378 (ATS_Peterbilt_378_clean_FINAL2)</li>
+      <li><code>peterbilt.379</code> — ✓ sighted in a cleaned pack — SiSL's Mega Pack accessory def targets (ATS_SiSL_Mega_Pack_clean_FINAL2)</li>
+      <li><code>peterbilt.379flx</code></li>
+      <li><code>peterbilt.379v2</code></li>
+      <li><code>peterbilt.379x</code></li>
+      <li><code>peterbilt.386</code></li>
+      <li><code>peterbilt.388</code></li>
+      <li><code>peterbilt.389</code> — ✓ sighted in a cleaned pack — sighted as a def reference in the Harven Freightliner Argosy clean; also a stock ATS name, <a href="#internal-names">Ch. 52</a>; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>peterbilt.389_igor</code></li>
+      <li><code>peterbilt.389_yan.grua</code></li>
+      <li><code>peterbilt.389v2</code></li>
+      <li><code>peterbilt.389x</code></li>
+      <li><code>peterbilt.3xx</code></li>
+      <li><code>peterbilt.567</code></li>
+      <li><code>peterbilt.567_gtm</code> — ✓✓ bench pack-verified — GTM Bundle (ATS_GTM_Bundle_clean_FINAL2)</li>
+      <li><code>peterbilt.579</code> — ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>peterbilt.579_2021</code></li>
+      <li><code>peterbilt.ck</code></li>
+      <li><code>peterbilt.flx</code></li>
+      <li><code>peterbilt.ng567</code></li>
+      <li><code>peterbilt.ng579</code></li>
+      <li><code>peterbilt.ng589</code></li>
+      <li><code>peterbilt.pinga</code></li>
+      <li><code>peterbilt.xx359</code></li>
+      <li><code>pisc.volks</code></li>
+      <li><code>pm_ford.ltl_9000</code></li>
+      <li><code>pm_kw900</code></li>
+      <li><code>powerliner</code></li>
+      <li><code>project.350</code></li>
+      <li><code>project.3xx</code> — ✓ sighted in a cleaned pack — CAT 3406C engine sound pack def targets</li>
+      <li><code>prostar</code></li>
+      <li><code>ram.3500</code></li>
+      <li><code>ranchera_smc</code></li>
+      <li><code>renault.dxi</code></li>
+      <li><code>renault.etech_t</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>renault.eve</code></li>
+      <li><code>renault.evo</code> — ✓ sighted in a cleaned pack — Wolli's Interior Addons def targets</li>
+      <li><code>renault.integral</code></li>
+      <li><code>renault.integral.1997</code></li>
+      <li><code>renault.magnum</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>renault.magnum_euro3</code></li>
+      <li><code>renault.magnum_euro6</code></li>
+      <li><code>renault.major</code></li>
+      <li><code>renault.old.premium</code></li>
+      <li><code>renault.premium</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>renault.r</code></li>
+      <li><code>renault.radiance</code></li>
+      <li><code>renault.t</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>rezbilt.389</code> — ✓✓ bench pack-verified — Rezbilt 389 CE (Rezbilt_389_CE_clean_FINAL2)</li>
+      <li><code>rezworth.w900</code></li>
+      <li><code>rlp.143m</code></li>
+      <li><code>rm.kwpack</code></li>
+      <li><code>rm.nkwpack</code></li>
+      <li><code>rm.pete3xx</code></li>
+      <li><code>ruttners</code> — ✓ sighted in a cleaned pack — Scania NG V8 Open Pipe sound pack def targets</li>
+      <li><code>sam_t680</code></li>
+      <li><code>Sam_ws57</code></li>
+      <li><code>sam.anthem</code></li>
+      <li><code>scan.ng.common</code></li>
+      <li><code>scania_g</code></li>
+      <li><code>scania_r</code> — ✓ sighted in a cleaned pack — sighted in the ETS2 Fiat 210 clean record</li>
+      <li><code>scania.113</code></li>
+      <li><code>scania.113fc</code></li>
+      <li><code>scania.113zo</code></li>
+      <li><code>scania.143m</code> — ✓✓ bench pack-verified — Scania 143M Combined (ETS2_Scania_143M_Combined_clean_FINAL2)</li>
+      <li><code>scania.163_vdh</code></li>
+      <li><code>scania.3dma</code></li>
+      <li><code>scania.440</code></li>
+      <li><code>scania.5s</code> — ✓ sighted in a cleaned pack — Scania V8 Stock sound pack def targets</li>
+      <li><code>scania.as</code></li>
+      <li><code>scania.asg</code></li>
+      <li><code>scania.cmbfc</code></li>
+      <li><code>scania.g</code> — ✓✓ bench pack-verified — RJL Scania G/R/R4/Streamline (ETS2_RJL_Scania_G_R_R4_Streamline_clean_FINAL2)</li>
+      <li><code>scania.g_2016</code></li>
+      <li><code>scania.g.streamline</code></li>
+      <li><code>scania.p</code></li>
+      <li><code>scania.p_2016</code></li>
+      <li><code>scania.p.streamline</code></li>
+      <li><code>scania.p.streamline_</code></li>
+      <li><code>scania.p220</code></li>
+      <li><code>scania.p4</code></li>
+      <li><code>scania.pba</code></li>
+      <li><code>scania.r</code> — ✓✓ bench pack-verified — RJL Scania G/R/R4/Streamline (ETS2_RJL_Scania_G_R_R4_Streamline_clean_FINAL2) — also a stock ETS2 name, <a href="#internal-names">Ch. 52</a>; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>scania.r_2016</code> — ✓✓ bench pack-verified — ATS Scania S&amp;R 2016 conversion (ATS_Scania_SR_2016_clean_FINAL2) — also a stock ETS2 name, Ch. 52; ★ STOCK name (ETS2) — see Chapter 52</li>
+      <li><code>scania.r_2025</code></li>
+      <li><code>scania.r.streamline</code></li>
+      <li><code>scania.r4</code> — ✓ sighted in a cleaned pack — sighted in the ATS Scania Streamline CE clean record (RJL ranges)</li>
+      <li><code>scania.r440</code></li>
+      <li><code>scania.r999</code></li>
+      <li><code>scania.rb</code></li>
+      <li><code>scania.rgp</code></li>
+      <li><code>scania.rs</code> — ✓ sighted in a cleaned pack — sighted in the ATS Scania Streamline CE clean record</li>
+      <li><code>scania.rt_2016</code></li>
+      <li><code>scania.s</code></li>
+      <li><code>scania.s_2016</code> — ✓✓ bench pack-verified — ATS Scania S&amp;R 2016 conversion (ATS_Scania_SR_2016_clean_FINAL2) — also a stock ETS2 name, Ch. 52; ★ STOCK name (ETS2) — see Chapter 52</li>
+      <li><code>scania.s_2024e</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>scania.s_2025</code></li>
+      <li><code>scania.s_long</code></li>
+      <li><code>scania.s.streamline</code></li>
+      <li><code>scania.s730t</code></li>
+      <li><code>scania.spect</code></li>
+      <li><code>scania.spectr</code></li>
+      <li><code>scania.st_2016</code></li>
+      <li><code>scania.streamline</code> — ✓✓ bench pack-verified — RJL Scania ranges + ATS RJL Scania T clean — also a stock ETS2 name, <a href="#internal-names">Ch. 52</a>; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>scania.streamline.ks</code></li>
+      <li><code>scania.t</code> — ✓ sighted in a cleaned pack — RJL Scania T clean (ATS_RJL_Scania_T_clean_FINAL2)</li>
+      <li><code>scania.t_2016</code></li>
+      <li><code>scania.t4</code> — ✓ sighted in a cleaned pack — sighted in the ATS Scania Streamline CE clean record</li>
+      <li><code>scania.vabis</code> — ✓✓ bench pack-verified — Scania 1-Series (ETS2_Scania_1_Series_clean_FINAL2)</li>
+      <li><code>scania.vreugdenhil</code></li>
+      <li><code>scania113</code></li>
+      <li><code>scot.a2hd</code></li>
+      <li><code>sg.t800old</code></li>
+      <li><code>sisu.m</code></li>
+      <li><code>sisu.r500</code> — ✓✓ bench pack-verified — Sisu R500 C-Series conversion (ATS_Sisu_R500_C_Series_clean_FINAL2)</li>
+      <li><code>skcw990</code></li>
+      <li><code>slm.359</code></li>
+      <li><code>slm.379</code></li>
+      <li><code>slm.w9</code></li>
+      <li><code>super.dc13.175.common</code></li>
+      <li><code>superliner.ksw</code></li>
+      <li><code>sway</code></li>
+      <li><code>swr.sar</code></li>
+      <li><code>swr.t600</code></li>
+      <li><code>swr908</code></li>
+      <li><code>t.way</code></li>
+      <li><code>t370_smc</code></li>
+      <li><code>t600</code> — ✓ sighted in a cleaned pack — sighted in the Kenworth T600 clean record (bare form; the truck is kenworth.t600)</li>
+      <li><code>t600cn</code></li>
+      <li><code>t660</code></li>
+      <li><code>t680_880.crm</code></li>
+      <li><code>t680ng</code></li>
+      <li><code>t680ng.sam</code></li>
+      <li><code>t800_smc</code></li>
+      <li><code>t800_smc.2015</code></li>
+      <li><code>t800.sam</code></li>
+      <li><code>t800js</code></li>
+      <li><code>t800old</code></li>
+      <li><code>tgenscania</code> — ✓ sighted in a cleaned pack — Scania L6 Open Pipe sound pack def targets</li>
+      <li><code>tinter4070a</code></li>
+      <li><code>twrecker</code></li>
+      <li><code>uralst</code> — ✓✓ bench pack-verified — Ural 44202 PE (ETS2_Ural_44202_clean_FINAL2)</li>
+      <li><code>viaggio.850</code></li>
+      <li><code>visstabus.4x2</code></li>
+      <li><code>vnl64t780</code></li>
+      <li><code>vnl660_mw</code> — ✓✓ bench pack-verified — Volvo VNL 660 CE (ATS_Volvo_VNL_660_clean_FINAL2)</li>
+      <li><code>volare.w9</code></li>
+      <li><code>volkswagen.meteor</code></li>
+      <li><code>volvo_fh_2022</code> — ✓ sighted in a cleaned pack — Eldavidgt Mega Engine Pack def targets</li>
+      <li><code>volvo_vnl</code> — ✓ sighted in a cleaned pack — Outlaw W900 clean defs</li>
+      <li><code>volvo.12</code></li>
+      <li><code>volvo.f10</code> — ✓✓ bench pack-verified — Volvo F10-F16 pack — cabin/badge variant; the registered truck is volvo.f12 (ETS2_Volvo_F10-F16_clean_FINAL2)</li>
+      <li><code>volvo.f12</code> — ✓✓ bench pack-verified — Volvo F10-F16 pack — the one registered truck (ETS2_Volvo_F10-F16_clean_FINAL2)</li>
+      <li><code>volvo.f88</code> — ✓✓ bench pack-verified — XBS Volvo F88 &amp; Trailers (ETS2_XBS_Volvo_F88_clean_FINAL2)</li>
+      <li><code>volvo.fh_2020</code></li>
+      <li><code>volvo.fh_2021</code> — ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>volvo.fh_2022</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack</li>
+      <li><code>volvo.fh_2024</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>volvo.fh_2027</code></li>
+      <li><code>volvo.fh13</code></li>
+      <li><code>volvo.fh16</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>volvo.fh16_2012</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ETS2) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>volvo.fh3</code></li>
+      <li><code>volvo.fh4</code></li>
+      <li><code>volvo.fm</code> — ✓✓ bench pack-verified — Volvo FM/FMX (ETS2_Volvo_FM_FMX_clean_FINAL2)</li>
+      <li><code>volvo.fmx</code> — ✓✓ bench pack-verified — Volvo FM/FMX (ETS2_Volvo_FM_FMX_clean_FINAL2)</li>
+      <li><code>volvo.nl12_crs</code></li>
+      <li><code>volvo.tost</code></li>
+      <li><code>volvo.vnl</code> — ✓ sighted in a cleaned pack — Aradeth Volvo VNL670 clean (ATS_Volvo_VNL670_clean_FINAL2) — a mod truck reusing the stock ATS name, <a href="#internal-names">Ch. 52</a>; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>volvo.vnl.2018</code> — ✓✓ bench pack-verified — Galimim Volvo VNR/VNL 2018 (ATS_Volvo_VNR_VNL_2018_clean_FINAL2)</li>
+      <li><code>volvo.vnl2018</code> — ✓ sighted in a cleaned pack — Galimim VNR/VNL 2018 clean defs — also a stock ATS name, <a href="#internal-names">Ch. 52</a>; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>volvo.vnl2025</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>volvo.vnlfr2024</code></li>
+      <li><code>volvo.vnr</code> — ✓✓ bench pack-verified — Galimim Volvo VNR/VNL 2018 (ATS_Volvo_VNR_VNL_2018_clean_FINAL2)</li>
+      <li><code>volvo.vnr_e</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>volvo.vnx</code></li>
+      <li><code>volvo.vnxb</code></li>
+      <li><code>volvo.wia</code></li>
+      <li><code>w900_smc</code></li>
+      <li><code>w900.1999</code></li>
+      <li><code>w900.sam</code></li>
+      <li><code>w900a</code></li>
+      <li><code>w990</code></li>
+      <li><code>w990c</code></li>
+      <li><code>weedae6</code></li>
+      <li><code>western.star4964</code></li>
+      <li><code>westernstar.4900</code> — ✓✓ bench pack-verified — Outlaw Western Star 4900EX (ATS_Outlaw_4900EX_clean_FINAL2)</li>
+      <li><code>westernstar.49x</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>westernstar.5700xe</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>westernstar.57x</code> — ✓ sighted in a cleaned pack — stock name (<a href="#internal-names">Ch. 52</a>) sighted as a def target in a cleaned accessory/sound/interior pack; ★ STOCK name (ATS) — see <a href="#internal-names">Chapter 52</a></li>
+      <li><code>wflc</code></li>
+      <li><code>white</code></li>
+      <li><code>white.64t</code></li>
+      <li><code>white.bp22</code></li>
+      <li><code>workstar</code></li>
+      <li><code>workstar_smc</code></li>
+      <li><code>ws</code></li>
+      <li><code>ws_hdc</code></li>
+      <li><code>ws.4900</code></li>
+      <li><code>ws4900</code></li>
+      <li><code>ws49xskc</code></li>
+      <li><code>wt_w990</code></li>
+      <li><code>wt-w990</code></li>
+      <li><code>wt.w990</code></li>
+      <li><code>zapato</code></li>
+      <li><code>zcustom_01</code> — ✓ sighted in a cleaned pack — Renault Magnum V8 Open Pipe sound pack def targets</li>
+      <li><code>zcustom_02</code></li>
+      <li><code>zcustom_03</code></li>
+      <li><code>zcustom_04</code></li>
+      <li><code>zcustom_05</code></li>
+      <li><code>zcustom_06</code></li>
+      <li><code>zcustom_07</code></li>
+      <li><code>zcustom_08</code></li>
+      <li><code>zcustom_09</code></li>
+      <li><code>zcustom_10</code></li>
+      <li><code>zil.130</code></li>
+      <li><code>zil.131</code></li>
+      <li><code>zil.133</code></li>
+      <li><code>zm.4900</code></li>
+      <li><code>zw_fld</code></li>
+    </ul>
+  </details>
+  <h3>Notes on the list as sent</h3>
+  <p>It contains no exact duplicates. 247 entries are single-segment names with no dot. Three entries look like placeholders or generic def-tree names rather than trucks — <code>change.me</code>, <code>common</code>, <code>engine</code> — and are preserved as sent. The leading-dot pair <code>.389ep</code> / <code>.fury6</code> also appears in fuller forms further down (<code>389ep</code>; <code>kw.w900_jsp.fury6</code>), and both leading-dot forms are attested in the defs of a real sound pack, which suggests they circulate as truncated unit-name fragments. One entry, <code>1veco.330</code>, carries a leading &lsquo;1&rsquo; where the &lsquo;i&rsquo; of Iveco belongs — compare <code>iveco.330</code> in the same list.</p>
+  <h3>Stock-name overlap</h3>
+  <p>44 of the 745 entries are SCS stock truck names — the full stock census, with dealer availability, is <a href="#internal-names">Chapter 52</a>. The one stock truck name NOT on this list is <code>daf.xf_electric</code> (ETS2, quick-job only). The stock coaches and Road Trip cars are absent too, but they live in the <code>bus/</code> and <code>car/</code> trees, not <code>truck/</code>.</p>
+  <h3>Spelling variants — flagged, never merged</h3>
+  <p>The same truck often circulates under several spellings, and the game treats each spelling as a different truck. Clusters inside the list include: <code>paz.4234</code> / <code>paz_4234</code>; the six KamAZ 5410 spellings (<code>kamaz_5410_1985</code>, <code>kamaz.5410</code>, <code>kamaz.5410_1985</code>, <code>kamaz.5410.1985</code>, <code>kamaz_5410hq</code>, <code>kamaz.5410hq</code>); the six flatglass spellings (<code>ct.flatglass</code>, <code>ct_flatglass</code>, <code>kw.flatglass</code>, <code>kw.flatglas</code>, <code>kw_flatglass</code>, <code>kwflatglass</code>); <code>inter.4070a</code> / <code>inter_4070a</code> / <code>tinter4070a</code>; <code>ford.transco</code> / <code>ford_transco</code>; the W990 family (<code>wt.w990</code>, <code>wt-w990</code>, <code>wt_w990</code>, <code>w990</code>, <code>w990c</code>, <code>skcw990</code>); <code>volvo.vnl.2018</code> / <code>volvo.vnl2018</code>; <code>bp.titan</code> / <code>bp_titan</code> and <code>bp.vision</code> / <code>bp_vision</code>; <code>oshkosh.m1070</code> / <code>oshkosh_m1070</code>; <code>pete352.ksw</code> / <code>pete352_ksw</code>; <code>scania.p.streamline</code> / <code>scania.p.streamline_</code> (trailing underscore); and <code>mb_axor</code> / <code>mercedes.axor</code> for the same Mercedes. When a pack&rsquo;s parts don&rsquo;t list, a variant spelling in a <code>suitable_for</code> line is one of the first things to check.</p>
+  <h3>Additions from this bench — names not on Pupz&rsquo;s list</h3>
+  <p>These 27 names are attested in real packs this bench cleaned or examined, and were not on the list as sent. They are offered back as candidate additions to it. (A plain-text file of just these names, in the list&rsquo;s own format, accompanies the bench&rsquo;s cross-reference report.)</p>
+  <table>
+    <thead><tr><th>Internal name</th><th>Seen in</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Internal name"><code>4310hq</code></td><td data-l="Seen in">KamAZ 43101 CE (ETS2) — cited in our records in unit form vehicle.4310hq</td></tr>
+      <tr><td data-l="Internal name"><code>fiat.210</code></td><td data-l="Seen in">ETS2 Fiat 210 &amp; Trailers CE</td></tr>
+      <tr><td data-l="Internal name"><code>fiat.55</code></td><td data-l="Seen in">second truck inside the ATS Iveco Fiat 50 &amp; 55-10 CE pack (fiat.50 is on the list)</td></tr>
+      <tr><td data-l="Internal name"><code>fiat6</code></td><td data-l="Seen in">ETS2 Fiat 690 &amp; Trailers — cited in unit form vehicle.fiat6</td></tr>
+      <tr><td data-l="Internal name"><code>fl.122</code></td><td data-l="Seen in">Freightliner 122SD Pack V3 CE (ATS)</td></tr>
+      <tr><td data-l="Internal name"><code>fuso.supergreat5</code></td><td data-l="Seen in">Mitsubishi Fuso Super Great V (ETS2)</td></tr>
+      <tr><td data-l="Internal name"><code>gaz</code></td><td data-l="Seen in">GAZ light-truck pack — GAZ-3302 / Sobol (ETS2)</td></tr>
+      <tr><td data-l="Internal name"><code>genesis.g70</code></td><td data-l="Seen in">Genesis G70 (ATS) — a car carried in the truck slot</td></tr>
+      <tr><td data-l="Internal name"><code>iveco.daily</code></td><td data-l="Seen in">Iveco Daily Pack (ATS)</td></tr>
+      <tr><td data-l="Internal name"><code>kamaz.65116</code></td><td data-l="Seen in">ETS2 KAMAZ 65116-48(A5) CE</td></tr>
+      <tr><td data-l="Internal name"><code>kamaz4410</code></td><td data-l="Seen in">KamAZ 4410-6450 pack (ETS2) — cited in unit form vehicle.kamaz4410</td></tr>
+      <tr><td data-l="Internal name"><code>kraz_64431</code></td><td data-l="Seen in">KrAZ-64431 (ETS2)</td></tr>
+      <tr><td data-l="Internal name"><code>ksrtc.al</code></td><td data-l="Seen in">KSRTC-style bus (ETS2) — a bus carried in the truck slot</td></tr>
+      <tr><td data-l="Internal name"><code>liaz_677</code></td><td data-l="Seen in">LiAZ-677M city bus (ETS2) — a bus carried in the truck slot</td></tr>
+      <tr><td data-l="Internal name"><code>lps.1632</code></td><td data-l="Seen in">Mercedes-Benz LPS 1632 by XBS (ETS2)</td></tr>
+      <tr><td data-l="Internal name"><code>maz.5440.a8</code></td><td data-l="Seen in">MAZ 5440 tractor family (ETS2)</td></tr>
+      <tr><td data-l="Internal name"><code>mercedes.l</code></td><td data-l="Seen in">Mercedes-Benz L-Series (ATS) — see the mercedes.kurzhb near-match note above</td></tr>
+      <tr><td data-l="Internal name"><code>paz_3205</code></td><td data-l="Seen in">PAZ 3205 city bus (ETS2) — a bus carried in the truck slot</td></tr>
+      <tr><td data-l="Internal name"><code>pegaso</code></td><td data-l="Seen in">Pegaso Troner TX (ETS2) — cited in unit form vehicle.pegaso</td></tr>
+      <tr><td data-l="Internal name"><code>scania.112hw</code></td><td data-l="Seen in">Scania 112HW — attested in a sound pack examined in the bench's override-to-standalone research</td></tr>
+      <tr><td data-l="Internal name"><code>scania.rcab.2009</code></td><td data-l="Seen in">RJL Scania clean family — camera-attested (camera.interior.scania.rcab.2009)</td></tr>
+      <tr><td data-l="Internal name"><code>sisu.polar_mk1</code></td><td data-l="Seen in">Sisu Polar Mk1 (ETS2), inside the Mercedes MP3 + Sisu Polar pack</td></tr>
+      <tr><td data-l="Internal name"><code>star.200</code></td><td data-l="Seen in">FSC Star 200 (ETS2)</td></tr>
+      <tr><td data-l="Internal name"><code>star.266</code></td><td data-l="Seen in">FSC Star 266 (ETS2)</td></tr>
+      <tr><td data-l="Internal name"><code>volvo.nh12</code></td><td data-l="Seen in">Volvo NH12 — attested as a def unit segment in the Galimim VNR/VNL 2018 clean and as the ETS2 Volvo NH12 pack in the bench's PC census</td></tr>
+      <tr><td data-l="Internal name"><code>volvo.vnl660</code></td><td data-l="Seen in">Volvo VNL 660 CE (ATS) — camera-attested variant; the pack's folder name, vnl660_mw, is on the list</td></tr>
+      <tr><td data-l="Internal name"><code>zil.5423</code></td><td data-l="Seen in">ZIL-5423 (ETS2)</td></tr>
+    </tbody>
+  </table>
+  <p>Three more names the bench found in real packs are reported here but deliberately kept out of the additions: they are errors or declarations, not truck identities. <code>kenworth.c500w</code> is a typo unit name in the non-FINAL copies of a CAT sound pack (the correct <code>kenworth.c500</code> is on the list). <code>kmack.supervd</code> is a stray-k unit segment in the SiSL Super VD toyback units (correct form <code>mack.supervd</code>, on the list). <code>mack.rhpl2</code> is the <code>&lt;InternalName&gt;</code> declared in the Mods Studio XML inside Harven&rsquo;s Mack R pack, whose actual internal name is <code>mack.rhpl</code> (on the list). Trailer names the bench attested — <code>nefaz.9334</code>, <code>xbs.box</code>, <code>gkb.8350</code>, <code>cereua.box</code> — live in the trailer tree and don&rsquo;t belong in a truck list.</p>
+</section>
+
+<!-- 54 EVENT TRAILERS & JOBS -->
+<section class="chapter" id="event-trailers-jobs">
+  <div class="ch-num">CHAPTER 54</div>
+  <h2>Event trailers &amp; jobs: World of Trucks specials</h2>
+  <p class="standfirst">World of Trucks events run on three kinds of trigger — holidays, map releases and one-offs — and are wired very differently underneath: the holiday events are the ones that bring bespoke trailers and cargoes, while the map-release events mostly reuse the stock game.</p>
+  <p>21 December 2026. SCS runs World of Trucks events on three kinds of trigger: <strong>holidays</strong> (Christmas, Halloween, Valentine&rsquo;s), <strong>map releases</strong> (a new ATS state DLC or ETS2 map expansion gets a &ldquo;Cruising&rdquo; event), and <strong>one-offs</strong> (a DLC anniversary, a charity drive, a championship tie-in). The three kinds look similar in the External Contracts menu but are wired very differently underneath — the holiday events are the ones that bring bespoke trailers and cargoes, while the map-release events mostly reuse the stock game. This chapter separates what the local files prove from what only SCS&rsquo;s published event pages establish, using a census of the extracted stock defs of both games (extraction dated 3 October 2026). Cross-references: <a href="#cargo">Chapter 04</a> (cargo system) for how cargo, body types and trailer bodies fit together; <a href="#internal-names">Chapter 52</a> for the stock internal-name census.</p>
+  <h3>How an event is wired</h3>
+  <ul>
+    <li><strong>An event cargo is an ordinary <code>cargo_data</code> unit with two tells:</strong> <code>prob_coef: 0</code> — the offline freight market&rsquo;s generator never picks it — and an event-only <code>body_types[]</code> entry, a body code no normal trailer carries. Nothing else in the def marks it as special. A job for it can only be issued from outside the game: by the World of Trucks server, through External Contracts, to a WoT-connected profile.</li>
+    <li><strong>Event trailers are provided, not ownable.</strong> The event cargo&rsquo;s body type belongs to a dedicated event trailer the server lends you for the job. There is no owned-trailer def, no dealer or desktop preset for one. When the event ends, SCS removes the trailer and body defs — and parks the cargo def in <code>def/cargo_obsolete/</code>, renamed <code>cargo_obsole.*</code>, where it still registers with <code>prob_coef: 0</code>: present, named, never offered.</li>
+    <li><strong>Rewards are permanent residents.</strong> <code>def/inventory_meta_data.sii</code> keeps the Steam-inventory metadata for event rewards years later, and the reward paint jobs and cabin accessories stay in the truck defs — the <code>dashboard.xmas_2020/2021/2023.sui</code>, <code>dashboard.halloween_2022/2024/2025.sui</code> and <code>dashboard.valentine_2025.sui</code> hookup files are a year-by-year fossil record of event rewards.</li>
+    <li><strong>The delivery channel is External Contracts.</strong> The game&rsquo;s job markets come in kinds (see <a href="#def-editing">Chapter 26</a> for the preset pools behind the preview menus and Quick Jobs): the Freight Market generates jobs locally from the defs, which is exactly why a <code>prob_coef: 0</code> event cargo can never appear in it. External Contracts — and, for ordinary cargoes, the External Market — are issued by the World of Trucks server instead, so the server can offer cargoes the local generator can&rsquo;t, and lend the event trailer that goes with them. That is why nearly every event rule SCS publishes begins &ldquo;Using External Contracts, with a World of Trucks-connected profile…&rdquo;</li>
+    <li><strong>The client ships the presentation plumbing:</strong> <code>def/online/event_hud_animation.sii</code> (event HUD clips), <code>def/job_wotr_trailer_preview.sii</code> and <code>def/special_job_trailer_preview.sii</code> (the scene that renders a WoT-offered trailer), and a per-event widget formatter. The current formatter, <code>def/online/event_widget_formatter.mod_sd_event.sii</code>, says the quiet part in its own header comment: <em>&ldquo;The progress is fetched via the wotr_event_manager… This order is provided by Komat before the start of each event.&rdquo;</em> The client carries formatting and display data; goals, offers, progress and reward granting live on the server.</li>
+  </ul>
+  <h3>Type 1 — Holiday events: bespoke cargoes and trailers</h3>
+  <p>The seasonal events are where the special trailers live. Each brings its own cargo (sometimes its own map area), offered only through External Contracts for the season, and leaves the same fossils behind: a parked cargo def and permanent reward accessories.</p>
+  <h4>Christmas — the pre-Winterland years (2016–2022 era)</h4>
+  <p>SCS ran Christmas WoT events for years before Winterland — Grand Giving (2019), Wise Giving (2020) and Toys of Yesteryear (2021) are the World of Trucks achievement names on record — hauling gift cargoes in External Contracts, in several years sorted onto liveried Christmas trailers. The freight survives as ten <code>xmas_*</code> cargoes — Christmas Candles, Candy, Chocolate, Cookies, Crackers, Decorations, Wood Gifts, Lights, Ornaments and Socks — each restricted to the special Christmas trailer body codes (<code>_dry__01xmft</code> to <code>_dry__04xmft</code>, <code>_dry_masxmft</code>), plus a separate <code>gifts</code> cargo on body <code>_scs_m22gits</code>. Which def served which exact year is not provable from the files alone, and this chapter doesn&rsquo;t claim it.</p>
+  <h4>Christmas — Winterland (December 2023 onwards)</h4>
+  <p><em>Christmas Winterland</em> (14 December 2023 – 5 February 2024, extended from 14 January) changed the shape of SCS events: a separate snow map area, reached by a portal that appears on the map after you accept an event cargo, with five depots — <strong>Christmas Market</strong> (a town square market), <strong>Marigold&rsquo;s</strong> (a chocolate factory), <strong>Northstar</strong> (a post office), <strong>Rudolph&rsquo;s Crafts</strong> (an arts workshop) and <strong>Snowy Peaks</strong> (a mountain resort market). Personal goal: 15 deliveries to or from Winterland, at least one per depot. Community goal: Snowflakes — one per 1,000 deliveries between a city and Winterland, maximum 5 per city — in five tiers of 200, each tier unlocking a depot-themed cabin item. SCS built five depot-liveried trailers for the event and the community completed over 2.6 million deliveries (SCS &ldquo;Under the Hood&rdquo; blog). Sequels kept the same map, depots and structure: <em>Return to Winterland</em> (December 2024 – 12 January 2025) and <em>Woven Wonders of Winterland</em> (December 2025 – 11 January 2026).</p>
+  <p><strong>What the files prove:</strong> the 2023 rewards are permanent residents — the &ldquo;Winterland&rdquo; paint job and the five tier cabin items (Christmas Sweater, Festive Chocolates, Golden North Star, Rudolph&rsquo;s Sleigh, Winterland Christmas Tree) in <code>inventory_meta_data.sii</code>, IDs 100098–100103, plus the <code>xm2023</code>/<code>xmas23</code> truck paint jobs, <code>dashboard.xmas_2023.sui</code> and the <code>x23_tree</code> toystand accessory. The event&rsquo;s cargo family sits in <code>def/cargo_obsolete/</code> as the <code>x_*</code> set: five gift packs that map one-to-one onto the depots by name (Christmas Market Hampers; Chocolate Gift Packs; Mail &amp; Gift Parcels; Master Craft Gift Packs; Mountain Fun Gift Packs — plus Christmas Gift Parcels) and some 45 supply cargoes (<code>x_amail</code> &ldquo;Christmas Assorted Mail&rdquo;, <code>x_cacao</code> &ldquo;Christmas Cacao Powder&rdquo;, <code>x_craftsupp</code> &ldquo;Christmas Craft Supplies&rdquo;, <code>x_milk</code>, <code>x_honey</code>, <code>x_flour</code>, <code>x_sugar</code>, …), all on <code>_scs_3_*</code> event body codes. In the October 2026 extraction those files are dormant — <code>cargo_obsolete.sii</code> does not include them and nothing else references them — and the Winterland trailer body defs are absent. Winterland&rsquo;s depots themselves are map-side content: no company or city defs for them exist in the def trees.</p>
+  <h4>Field note — Tokens of Winterland: the live event (21 December 2026)</h4>
+  <p>21 December 2026. The current Winterland running, <em>Tokens of Winterland</em>, opened on 15 December 2026 and concludes on Sunday 17 January 2027 at 23:59 UTC (SCS blog, &ldquo;Tokens of Winterland Event 2026&rdquo;, 14 December 2026). Same formula in both games: External Contracts on a World of Trucks-connected profile, the same five depots, portal access on accepting an event cargo, deliveries in ETS2 and ATS counting together. Personal goal — 15 deliveries, at least one to or from each depot — earns a World of Trucks achievement, the <strong>Sovereign Wave</strong> Winterland paint job, and festive exterior cab lighting arrays. Community goal: 1,000 Snowflakes in five tiers of 200; the tier cabin items are the First Skier Snowman, Chocolate Hand Bell, Postbox Mug, Yule Goat Marionette and Opening-Night Drum.</p>
+  <p><strong>Evidence limit, stated plainly:</strong> this bench&rsquo;s extracted stock is dated 3 October 2026 and predates the event&rsquo;s announcement by two months, so no Tokens-specific defs can be in it — and none were found. Whether this running re-uses the parked <code>x_*</code> cargo units or shipped fresh ones in the December game update cannot be told from local files; the event details above are from SCS&rsquo;s public announcement, not from defs.</p>
+  <h4>Halloween</h4>
+  <p>One retired cargo: <strong>Halloween Treats</strong> (<code>cargo_obsole.halloween</code>, minimum distance 200, body <code>_scs_l22haen</code> — the <code>22</code> matches the 2022 <em>Happy Hauloween</em> running: 13 deliveries of Halloween Treats from any city, per the World of Trucks achievement &ldquo;Ghost with the Most&rdquo;). Reward accessories persist by year, up to <code>dashboard.halloween_2025.sui</code> and <code>horn.halloween_2025.sui</code>, and the inventory items Pumpkin Head, Booing Ghost and Grumpy Ghost. The 2025 event, <em>Return to Brackenreach</em>, used a Winterland-style special area (deliveries to and from Castle Brackenhelm) — map-side content again, with no company or city defs in the def trees.</p>
+  <h4>Valentine&rsquo;s</h4>
+  <p><strong>Valentine Gifts</strong> (<code>cargo_obsole.valentine</code>, minimum distance 200, body <code>_scs_l23vane</code> — the <code>23</code> matching the 2023 running; the World of Trucks achievement is &ldquo;Driven by Love&rdquo;). Rewards persist: Winged Heart and Trucker&rsquo;s Rose in <code>inventory_meta_data.sii</code>, <code>dashboard.valentine_2025.sui</code> (a 2025 running), Valentine steering wheels and paint jobs in the truck defs.</p>
+  <h4>Easter — an honest blank</h4>
+  <p>No Easter event cargo, trailer or reward exists in either game&rsquo;s files, and no Easter delivery event appears in the public World of Trucks record checked for this chapter. SCS&rsquo;s seasonal delivery events are Christmas, Halloween and Valentine&rsquo;s; Easter has never had one that left a trace in the defs.</p>
+  <h3>Type 2 — Map-release events: the Cruising family</h3>
+  <p>When a new ATS state DLC or ETS2 map expansion launches, SCS opens a <strong>Cruising</strong> event for it — Cruising Kansas, Cruising South Dakota, Cruising Iceland, Cruising Nordic Horizons and more. The mechanism is the opposite of the holiday events:</p>
+  <ul>
+    <li><strong>What the player does:</strong> using External Contracts <em>or</em> the External Market, complete a delivery to or from each city in the new map area (13 cities for South Dakota), every job at or over a minimum distance (100 miles in ATS). Deliveries can use the player&rsquo;s own truck and trailer.</li>
+    <li><strong>What ships in the client:</strong> essentially nothing bespoke. The cargoes are ordinary stock cargoes, the trailers are stock or the player&rsquo;s own — there is no event cargo and no event trailer. The def-side footprint is the event widget formatter quoted at the top of this chapter (its current unit is <code>sdakota.26</code>, Cruising South Dakota, with its 13 cities) and the reward left behind.</li>
+    <li><strong>What&rsquo;s server-side:</strong> the city list and its order, progress per city, and the goal check — fetched via the <code>wotr_event_manager</code>, per the formatter&rsquo;s own header comment.</li>
+    <li><strong>The reward:</strong> a World of Trucks achievement and an event-exclusive truck paint job as a Steam inventory item (for South Dakota, the &ldquo;Call of the Badlands&rdquo; paint job) — which then lives in the files permanently, like every other event reward.</li>
+  </ul>
+  <p>So the contrast the files support: a holiday event is new <em>content</em> driven by the server; a Cruising event is the <em>stock</em> game driven by the server. Only the first kind leaves cargo and trailer fossils.</p>
+  <h3>Type 3 — One-offs and specials</h3>
+  <h4>Idaho Spuds — ATS, 16 July to 15 August 2021 (DLC anniversary)</h4>
+  <p>SCS&rsquo;s celebration of the Idaho DLC&rsquo;s first anniversary, built around the real Famous Idaho Potato Tour rig: a red Kenworth T680 and the &ldquo;IT&rsquo;S REAL&rdquo; trailer carrying a giant potato on a flatbed. Community goal: 200,000 deliveries of Potatoes or The Big Idaho Potato from any city in Idaho. Personal goal: 6 Potatoes deliveries plus 1 Big Idaho Potato delivery, every job at least 100 miles. Ordinary Potatoes could also move in the External Market with the player&rsquo;s own trailer; the Big Idaho Potato was <strong>External Contracts only</strong>, on SCS&rsquo;s provided trailer — never in the regular Freight Market. SCS&rsquo;s event post (updated when players struggled to find the cargo) names the origin cities: <strong>Grangeville, Boise, Nampa, Twin Falls and Pocatello</strong>. Rewards: a World of Trucks achievement; Wooden Bowl of Chips and Giant Salamander Sticker (personal); Idaho Nights Air Freshener and Idaho Spuds Sticker (community) — all four still listed in <code>inventory_meta_data.sii</code>, IDs 100057–100060. The community goal was met (SCS blog, &ldquo;Idaho Spuds Conclusion&rdquo;, August 2021).</p>
+  <p>SCS also added &ldquo;the genuine Kenworth T680 paint job&rdquo; to accompany the cargo — and that one never left: <code>potato_c.kenworth.t680.paint_job</code> (&ldquo;The Big Idaho Potato&rdquo;, price 25000, unlock 15, exclusive cabin) is still in the current truck defs. The paint job is the durable half of the event; the cargo and trailer are the retired half.</p>
+  <p><strong>What the files prove:</strong> the cargo survives as <code>cargo_obsole.megapotato</code> — mass 36.288, volume 1, groups containers + machinery, one body type, <code>_scs__pemeto</code> — and <strong>no trailer def for that body exists anywhere in the current ATS def tree</strong>. The cargo def is the trailer&rsquo;s only def-side trace. And the ordinary Potatoes cargoes the event also counted — <code>cargo.potatoes</code> and <code>cargo.potatoes_b</code> — were never retired; they are live cargo today. Only the giant one was. (It is sometimes claimed the potato cargo &ldquo;may still appear&rdquo; in External Contracts: nothing in the files supports that. External Contracts are server-issued, so local files can&rsquo;t prove what the server offers today — but a contract for this cargo would need its trailer and body in the client, and those defs are gone. What still ships is the paint job, which may be what keeps the claim alive.)</p>
+  <h4>Pink Ribbon Charity — both games, October 2019 (charity)</h4>
+  <p>Breast-cancer-awareness charity event: deliver Pink Ribbon Goods in the provided Pink Ribbon trailer — personal goal 12 deliveries, community goal 1,000,000. It ran alongside the Pink Ribbon Charity Pack DLC, whose proceeds went 100% to breast-cancer charities (over $45,000 raised; SCS conclusion post, November 2019). Reward: a World of Trucks achievement and Pink-Ribbon Boxing Gloves. In the files: <code>cargo_obsole.pr_goods</code>, fragility 0.6, minimum distance 200, body <code>_prdrypr</code>, in both games.</p>
+  <h4>Hauling Hope — both games, January to 7 February 2021 (special)</h4>
+  <p>Deliver COVID-19 Vaccine cargo undamaged — zero-damage tolerance, Fragile Cargo skill level 1 required; a personal-only goal of 7 undamaged deliveries across any territory. Reward: the Hope Trucker Insignia cabin item. In the files: <code>cargo_obsole.covid_vac</code>, body <code>_scs__hhcoac</code>, in both games.</p>
+  <h4>FIA ETRC #OneTruckFamily — ETS2, spring 2019 (championship tie-in)</h4>
+  <p>A tie-in with the FIA European Truck Racing Championship, in two job families that match the two def families exactly: haul liveried FIA ETRC team trailers (10 deliveries — the &ldquo;Truck Show Roadie&rdquo; goal) and deliver Racing Components to at least 12 different cities on jobs over 200 km (&ldquo;Start Your Engines&rdquo;). Nine <code>etrc_tra_*</code> cargoes are named for racing teams — <code>etrc_tra_rr</code> is Team Reinert Racing — each on its own event body code (<code>_etrceinetrr</code>…). ETS2 only; nothing of it exists in ATS. A smaller fossil of the same kind: <code>cargo_obsole.t248_stwheel</code>, a Thrustmaster T248 steering-wheel cargo from a hardware-promo event, in both games.</p>
+  <h3>The graveyard: <code>def/cargo_obsolete/</code></h3>
+  <p>Retired event cargoes still registered in the current builds (both games unless noted). Every one carries <code>prob_coef: 0</code>.</p>
+  <table>
+    <thead><tr><th>Cargo unit</th><th>Display name</th><th>Event</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.megapotato</code></td><td data-l="Display name">The Big Idaho Potato</td><td data-l="Event">Idaho Spuds (ATS, 2021)</td></tr>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.covid_vac</code></td><td data-l="Display name">COVID-19 Vaccine</td><td data-l="Event">Hauling Hope (2021)</td></tr>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.pr_goods</code></td><td data-l="Display name">Pink Ribbon Goods</td><td data-l="Event">Pink Ribbon Charity (2019)</td></tr>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.t248_stwheel</code></td><td data-l="Display name">Thrustmaster T248</td><td data-l="Event">hardware-promo event cargo</td></tr>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.gifts</code></td><td data-l="Display name">Gifts</td><td data-l="Event">pre-Winterland Christmas events</td></tr>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.halloween</code></td><td data-l="Display name">Halloween Treats</td><td data-l="Event">Happy Hauloween</td></tr>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.valentine</code></td><td data-l="Display name">Valentine Gifts</td><td data-l="Event">Driven by Love (Valentine&rsquo;s)</td></tr>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.xmas_candle</code> … <code>xmas_socks</code> (10 cargoes)</td><td data-l="Display name">Christmas Candles, Candy, Chocolate, Cookies, Crackers, Decorations, Wood Gifts, Lights, Ornaments, Socks</td><td data-l="Event">pre-Winterland Christmas events, on liveried Christmas trailer bodies</td></tr>
+      <tr><td data-l="Cargo unit"><code>cargo_obsole.etrc_tra_*</code> (9), <code>etrc_*</code> team cargoes, <code>racing_comp</code></td><td data-l="Display name">racing-team names; Racing Components</td><td data-l="Event">FIA ETRC #OneTruckFamily (ETS2, 2019)</td></tr>
+    </tbody>
+  </table>
+  <h3>What a modder takes from this</h3>
+  <ul>
+    <li>A cargo def with <code>prob_coef: 0</code> and a body type no trailer in the game carries is not broken — it is an event cargo, or a retired one. The normal market will never offer it, by design.</li>
+    <li>An event trailer cannot be made ownable from defs after the fact: the trailer defs are removed when the event ends. What remains is the cargo&rsquo;s body-type code, the reward items, and the parked cargo def.</li>
+    <li>If an event seems to have &ldquo;no files&rdquo;, check which type it is before concluding anything: a Cruising event is supposed to leave almost nothing behind.</li>
+    <li><code>def/cargo_obsolete/</code> is SCS&rsquo;s own retirement home — the first place to check when a cargo name &ldquo;used to exist&rdquo;.</li>
+  </ul>
 </section>
 </main>
 </div>
