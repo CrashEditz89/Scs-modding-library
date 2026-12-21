@@ -2924,6 +2924,18 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
     <li><strong>Truck Tools (0.12.1)</strong> — new entry: popular software for editing game profiles; the profile-editing entry on this tools list.</li>
   </ul>
 
+  <h3>Recommended tools — from Mods By Vondraghen (21 December 2026)</h3>
+  <p>A working modder&rsquo;s own picks, contributed by <strong>Mods By Vondraghen</strong> (a modding friend of this library&rsquo;s author) and passed on 21 December 2026 — his recommendations, in his words where he gave them:</p>
+  <ul>
+    <li><strong>GIMP</strong> — free image editor.</li>
+    <li><strong>Notepad++</strong> — free text and code editor.</li>
+    <li><strong>EZBake</strong> (Blender add-on) — payware but cheap, and very intuitive for AO bakes and UV mapping.</li>
+    <li><strong>BlenderKit</strong> (Blender add-on) — texture and materials library.</li>
+    <li><strong>Curvebasher</strong> (Blender add-on) — curve modeler with preset types of chains, hoses, and cables.</li>
+    <li><strong>XnConvert</strong> — freeware image converter.</li>
+    <li><strong>paint.net</strong> — free image editor (Windows).</li>
+  </ul>
+
   <h3>Installation, step by step</h3>
   <ol>
     <li>Install Blender — the portable zip is preferred when you keep several versions.</li>
@@ -3195,6 +3207,64 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
     <li><span class="pill uncertain">uncertain</span> AO/UV unknowns: no SCS documentation of UDIM support was found (assume one texture per slot); whether SCS normal maps expect OpenGL (+Y) or DirectX (−Y) green is unverified — test a bevel in game; whether render denoising applies to AO bakes conflicts between Blender versions/manuals; and there is no SCS-official sample count, AO distance, or texel-density standard — the numbers in this chapter are community/general guidance to validate against vanilla parts. The vertex-colour ceiling also conflicts (wiki wrap advice 0.4–0.6 vs forum export warning max 0.5); this chapter follows the stricter forum/export behaviour for vehicles.</li>
   </ul>
   <p class="src">Sources: SCS Modding Wiki — Blender Tools (download, import, root objects, locators, part system, export, animation system, supported shaders), Conversion Tools (verified live 15 Dec 2026), Game Archive Packer, beginner truck-accessory tutorial parts 1–3, 1.54 modding guide; SCS Forum — Michaleczeq fork thread, Blender Tools and ConverterPIXWrapper threads; GitHub — SCS Blender Tools, Michaleczeq and Aristodemus forks, ConverterPIX, ConverterPIXWrapper. AO/UV/normal-baking material: SCS Modding Wiki — Supported shaders, Wrap &amp; Stats Tools, accessory_paint_job_data, Lamp system, 1.9 modding guide; SCS Forum — truckpaint UV layers, vertex AO vs AO texture, unnormalized vertex colour, oclu/A8, tsnmap formats and 3Dc conversion, ui_shadow AO bake; Blender Manual — Render Baking, World AO settings, Denoising; Mods Studio alternate-UV docs; template-size listings (ProMods forum); general Blender baking/UV guidance (flagged inline where used — not SCS spec). Read 14–15 December 2026 via web index; forum practice is community guidance, not SCS guarantees, and conflicts are flagged inline. Full links in Chapter 51.</p>
+
+  <h3>Field note — SCS/Blender notations from Mods By Vondraghen <span class="pill uncertain">contributed</span></h3>
+  <p>21 December 2026. Working notations from <strong>Mods By Vondraghen</strong>, a modding friend, shared via Cameron — his own bench notes from his &ldquo;SCS/Blender notations&rdquo; sheet, reproduced faithfully below (the two SII code examples are transcribed from the sheet&rsquo;s screenshots; spelling in the prose is normalised, every step, setting and code string is as written). They are his practice, not re-verified on this bench.</p>
+  <p><strong>Create a new accessory node.</strong> (1) Mark the whole mesh you want to cut out and make an accessory. (2) Cut it from the rest (P &gt; Separate by Selection). (3) Right-click &gt; Set Origin to Geometry. (4) Shift+S &gt; Cursor to Selected (3D cursor to selection). (5) Add a new model locator, name it, and put it into the root object. The node is now added to the truck; then the accessory creation: (1) Mark the node + the cut-out mesh and copy it into a new Blender instance or collection. (2) Delete the mesh from the truck model. (3) Set the model locator to a root locator (Object Properties &gt; Object Type &gt; Root Locator). (4) Create a default part in the SCS Parts table. (5) Move the mesh into the root object (hold Shift and move it over it), or click on the mesh, then on the root (while holding Shift), right-click &gt; Parent &gt; Object. (6) Check if it is marked as defaultpart; if not, click on the mesh and then on Assign in the Object Properties panel.</p>
+  <p><strong>Remove all icon entries in def reg files and replace:</strong> Find what: <code>icon.*$</code> — Replace with: <code>icon: &quot;icon&quot;</code></p>
+  <p><strong>Create a custom hookup.</strong> (1) Add a <code>slot_0</code> model locator to the accessory model. (2) Create <code>addon_hookup_storage.addonname.sui</code> in the <code>def/vehicle</code> folder, and add an <code>@include addon_hookups/addonname.sii</code> line in the .sui file. (3) Create the <code>addonname.sii</code> file in the <code>def/vehicle/addon_hookups</code> folder. (4) Create entries matching the below in the addonname.sii file (don&rsquo;t forget variant and look registrations if applicable):</p>
+  <pre>accessory_hookup_data : antenna1.addon_hookup
+{
+	name: "Antenna - Angled"
+	icon: "HHC_1"
+	model: "/vehicle/truck/freightliner_cascadia2019/accessory/ants/ang1.pmd"
+	suitable_for[]: "ant_base_l"
+	suitable_for[]: "ant_base_r"
+	price: 25
+	unlock: 0
+}</pre>
+  <p>(5) OPTIONAL: add an entry matching the below in the truck_dealer registration file if you want the hookup to spawn in by default:</p>
+  <pre>vehicle_addon_accessory : .shift {
+	slot_name: 4
+	slot_name[0]: "slot_0"
+	slot_name[1]: "slot_1"
+	slot_name[2]: "slot_2"
+	slot_name[3]: "slot_3"
+	slot_hookup: 4
+	slot_hookup[0]: "shift004.addon_hookup"
+	slot_hookup[1]: "shift015.addon_hookup"
+	slot_hookup[2]: "shift018.addon_hookup"
+	slot_hookup[3]: "shift031.addon_hookup"
+	data_path: "/def/vehicle/truck/w990c/accessory/shift/stock01.sii"
+}</pre>
+  <p><strong>Error fix — grayscale image must use grayscale linear in TOBJ.</strong> (1) Import the image into Affinity Photo. (2) Edit &gt; Convert profile &gt; set category to RGB32 (HDR). (3) Export new Targa.</p>
+  <p><strong>Important for all mods</strong> (his rules, as written):</p>
+  <ol>
+    <li>Always convert bake images to TGA/RGB32 profile</li>
+    <li>Never use underscores in node names, model names, registration folders, or dealer files for non-SCS nodes</li>
+    <li>For trailer parts <strong>painted</strong>, use dif.spec.oclu.add.env shader, tick the &lsquo;paint&rsquo; box</li>
+    <li>For reflections, copy vehicle_reflection DDS and TOBJ into mod_exp folder, convert DDS to TGA, point to in Blender, then recreate TOBJ</li>
+    <li>To use SCS cargos, copy lashing locators and ensure body type is one used by SCS for same lashing locators</li>
+    <li>For AO bakes, create .tobj in Blender then point to .tobj for objects</li>
+    <li>For reflective surfaces, use &lsquo;retro reflective&rsquo; shader</li>
+    <li>To optimize verts, separate into different meshes, separate linked materials, and lower diffuse value by minimal amounts so the game will separate them instead of combining</li>
+  </ol>
+  <p><strong>Use SCS Packer to create locked mod files.</strong> (1) Open command prompt, CD to directory of mod. (2) Make sure scs_packer.exe exists there. (3) Run the command below (if archive name and target directory have spaces, surround either in quotes):</p>
+  <pre>scs_packer create archive.scs -root &lt;directory&gt;</pre>
+  <p><strong>Recursively rename files matching a string</strong> (PowerShell):</p>
+  <pre>Get-ChildItem -File -Recurse | Where-Object {$_.Name -cmatch "concrete.sii"} | Rename-Item -NewName {$_.Name -creplace "concrete.sii", "concrt.sii"}</pre>
+  <p><strong>Copy folders into subfolders of a parent folder</strong> (PowerShell):</p>
+  <pre>$SourceFolder = "C:\Path\To\sourceFolder"
+$DestinationParent = "C:\Path\To\TargetParent"
+
+# Get only the top-level directories inside the destination parent
+$SubFolders = Get-ChildItem -Path $DestinationParent -Directory
+
+# Loop and copy the source folder into each subfolder
+foreach ($Folder in $SubFolders) {
+	Copy-Item -Path $SourceFolder -Destination $Folder.FullName -Recurse -Force
+}</pre>
+  <p><strong>Cross-check (21 December 2026, this bench).</strong> Two points where his sheet and the verified record differ, stated plainly rather than smoothed over. (1) His hookup steps name the storage file <code>addon_hookup_storage.addonname.sui</code>; stock in both games ships that registry only as <code>.sii</code> (<code>def/vehicle/addon_hookup_storage.sii</code> and its per-DLC siblings), the stock file&rsquo;s own header tells modders to create <code>&lt;base_name&gt;.&lt;idofyourmod&gt;.sii</code>, and this bench&rsquo;s verified cleans register their hookups from .sii storage files — follow the .sii pattern unless his .sui is proven in game. (2) His rule 2 bans underscores in non-SCS node and file names, but stock itself uses underscores throughout — <code>slot_0</code> in his own step 1, <code>addon_hookup_storage</code>, the <code>ant_base_l</code>/<code>ant_base_r</code> slots in his own example — so read it as his house style, not a format requirement. Everything else checked out against the files: the SCS Packer command matches the SCS Modding Wiki word for word, and both shaders he names exist in the stock effect library (<code>dif.spec.oclu.add.env</code>, with its <code>.paint</code> flavour, and the <code>retroreflective</code> family).</p>
 </section>
 
 <!-- 26 DEF EDITING -->
