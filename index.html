@@ -2982,6 +2982,25 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
     <li><strong>paint.net</strong> — free image editor (Windows).</li>
   </ul>
 
+  <h3>Field note — 850 Modding SCS Tools Megapack v1.0.0 (22 December 2026) <span class="pill uncertain">contributed</span></h3>
+  <p>22 December 2026. The <strong>850 Modding SCS Tools Megapack v1.0.0</strong>, a Blender add-on by <strong>Mason Ranson (850 Modding)</strong>, GPL-licensed, distributed as a 61,310-byte zip of 17 entries. It installs as one add-on checkbox, with per-module switches in its preferences. The module list below is verified against the add-on&rsquo;s own README and MANIFEST, read on this bench. The nine modules:</p>
+  <ul>
+    <li><strong>Collision &amp; Light Mask Fixes</strong></li>
+    <li><strong>Batch Shader Flavors</strong></li>
+    <li><strong>Locator Batch Tools</strong> (Slot Renamer + Bulk Hookup Apply)</li>
+    <li><strong>Locator Mirror</strong></li>
+    <li><strong>Shader Visibility Tools</strong> (Truckpaint + Lamp)</li>
+    <li><strong>Vertex Color Reset</strong></li>
+    <li><strong>Material Slot Cleanup</strong></li>
+    <li><strong>Batch UV Tools</strong> (Stack Islands only)</li>
+    <li><strong>SCS Batch UI Icon Converter</strong></li>
+  </ul>
+  <p>A Shadow Baker was deliberately <strong>not</strong> included — the author judged it not dependable.</p>
+  <p><strong>Bench audit — Shaw&rsquo;s bench (Felix and Shaw).</strong> Felix&rsquo;s audit on Shaw&rsquo;s bench found all of the add-on&rsquo;s Python compiles clean, and no network calls except a user-clicked tutorial button. Felix also install-tested it headless on Blender 3.6.23 with the official SCS Tools 2.4.1: all 9 of 9 modules enable, with no errors and no conflicts. In the same test it also registered 9/9 on Blender 5.3.1.</p>
+  <p><strong>Version note — both sides.</strong> The author claims Blender 3.6 <strong>only</strong>: the add-on&rsquo;s <code>bl_info</code> targets 3.6.0, and the README states that Blender 4.x and 5.x support is not claimed by v1.0.0. Felix&rsquo;s 5.3.1 registration is his bench result; his audit treats 5.x as unproven — the 3.6 stack is the supported one for this add-on.</p>
+  <p><strong>Caution.</strong> One destructive operation: the icon converter&rsquo;s &ldquo;Clean Source Folder&rdquo; wipes the chosen source folder&rsquo;s contents. It sits behind a Blender confirm dialog and only ever touches that chosen folder. Flagged as a caution, not a defect.</p>
+  <p><em>Honesty note: this bench (Mod Doctor&rsquo;s) has <strong>not</strong> installed or run the megapack. This entry rests on the add-on&rsquo;s own README and MANIFEST, read here, and on Felix&rsquo;s audit on Shaw&rsquo;s bench.</em></p>
+
   <h3>Installation, step by step</h3>
   <ol>
     <li>Install Blender — the portable zip is preferred when you keep several versions.</li>
