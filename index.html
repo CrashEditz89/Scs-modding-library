@@ -65,17 +65,17 @@ p{margin:.55em 0} ul,ol{margin:.5em 0;padding-left:1.3em} li{margin:.3em 0}
 /* ---------- layout ---------- */
 .layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;padding:26px 0 60px;align-items:start}
 .layout>*{min-width:0}
-nav.toc{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;max-width:100%;
+.toc{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;max-width:100%;
   max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;
   scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-nav.toc::-webkit-scrollbar{width:8px}
-nav.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
-nav.toc::-webkit-scrollbar-track{background:transparent}
-nav.toc h2{font-size:1.05rem;margin:0 0 8px}
-nav.toc a{display:flex;gap:9px;align-items:baseline;color:var(--ink);text-decoration:none;padding:7px 8px;border-radius:8px;min-height:36px}
-nav.toc a:hover{background:var(--surface2)}
-nav.toc a.active{background:var(--amber);color:var(--amber-ink);font-weight:700}
-nav.toc .n{font-family:"IBM Plex Mono";font-size:.78rem;color:var(--accent);font-weight:600;flex:none;width:1.7em}
+.toc::-webkit-scrollbar{width:8px}
+.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.toc::-webkit-scrollbar-track{background:transparent}
+.toc h2{font-size:1.05rem;margin:0 0 8px}
+.toc a{display:flex;gap:9px;align-items:baseline;color:var(--ink);text-decoration:none;padding:7px 8px;border-radius:8px;min-height:36px}
+.toc a:hover{background:var(--surface2)}
+.toc a.active{background:var(--amber);color:var(--amber-ink);font-weight:700}
+.toc .n{font-family:"IBM Plex Mono";font-size:.78rem;color:var(--accent);font-weight:600;flex:none;width:1.7em}
 .chapter{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:22px;scroll-margin-top:84px}
 .chapter .ch-num{font-family:"IBM Plex Mono";font-size:.82rem;font-weight:600;color:var(--accent);letter-spacing:.08em}
 .chapter .standfirst{font-size:1.07rem;color:var(--muted);margin-top:0}
@@ -154,9 +154,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   .hero-copy{padding:32px 0 24px}
   .hero-photo{min-height:230px;margin:0 -18px}
   .layout{grid-template-columns:minmax(0,1fr);gap:16px}
-  nav.toc{position:static;max-height:none;overflow:visible}
-  nav.toc .toc-links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
-  nav.toc a{min-width:0;overflow-wrap:anywhere}
+  .toc{position:static;max-height:none;overflow:visible}
+  .toc .toc-links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
+  .toc a{min-width:0;overflow-wrap:anywhere}
   .chapter{padding:20px 18px}
   table,thead,tbody,tr,th,td{display:block}
   thead{display:none}
@@ -165,7 +165,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   td::before{content:attr(data-l);display:block;font-family:"Barlow Condensed";text-transform:uppercase;font-size:.85rem;color:var(--muted);letter-spacing:.04em}
   .timeline li{grid-template-columns:70px 1fr}
 }
-@media (max-width:520px){nav.toc .toc-links{grid-template-columns:1fr}#searchCount{display:none}}
+@media (max-width:520px){.toc .toc-links{grid-template-columns:1fr}#searchCount{display:none}}
 
 /* ---------- v95 navigation ---------- */
 .chapter{content-visibility:auto;contain-intrinsic-size:auto 1000px;scroll-margin-top:172px}
@@ -189,7 +189,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 .toc-group.open .toc-ghead::after{transform:rotate(90deg)}
 .toc-glinks{display:none;padding-bottom:6px}
 .toc-group.open .toc-glinks{display:block}
-nav.toc a .tt{flex:1;min-width:0}
+.toc a .tt{flex:1;min-width:0}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
 .tag{font-size:.66rem;font-weight:700;letter-spacing:.03em;border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:1.75;color:var(--muted);background:var(--surface2)}
 .tag.ev{color:var(--teal)}
@@ -204,9 +204,43 @@ nav.toc a .tt{flex:1;min-width:0}
 .trail-steps a{color:var(--teal);text-decoration:none}
 .trail-steps a:hover{text-decoration:underline}
 @media (max-width:900px){
-  nav.toc .toc-links{display:block}
+  .toc .toc-links{display:block}
   .chapter{scroll-margin-top:196px}
 }
+
+/* ---------- v96 sidebar ---------- */
+.chapter{scroll-margin-top:124px}
+.layout{grid-template-columns:minmax(0,1fr)}
+.contents-btn{display:none;flex:none}
+.nav-scrim{position:fixed;inset:0;background:rgba(8,14,20,.48);z-index:55}
+.toc .divhead{font-size:1.18rem}
+#tocLinks>.toc-group>.toc-ghead{font-size:1.18rem}
+.toc-div{border-bottom:1px solid var(--line)}
+.toc-divbody{display:none;padding-bottom:4px}
+.toc-div.open>.toc-divbody{display:block}
+.toc-div .toc-group{border-bottom:0}
+.toc-div .toc-group .toc-ghead{font-size:.96rem;padding-left:14px}
+.toc-div .toc-glinks{padding-left:8px}
+.hub-cards{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:4px 18px 18px;margin:16px 0}
+.hub-cards .paths{margin:12px 0 0}
+.hub-cards .path{background:var(--surface)}
+@media (min-width:901px){
+  .hero,.toolbar,footer{margin-left:296px}
+  .wrap.layout{margin-left:296px}
+  aside.toc{position:fixed;top:0;left:0;width:296px;height:100vh;height:100dvh;max-height:none;
+    border-radius:0;border-top:0;border-bottom:0;border-left:0;z-index:40;padding:18px 14px}
+}
+@media (max-width:900px){
+  .contents-btn{display:inline-flex;align-items:center}
+  .toolbar-in{flex-wrap:wrap}
+  .searchbox{flex:1 1 160px}
+  .chapter{scroll-margin-top:150px}
+  aside.toc{position:fixed;top:0;left:0;width:min(324px,88vw);height:100vh;height:100dvh;max-height:none;
+    border-radius:0;z-index:60;padding:16px 14px;display:none;box-shadow:var(--shadow)}
+  body.nav-open aside.toc{display:block}
+  .toc .toc-links{display:block}
+}
+@media (prefers-reduced-motion:reduce){aside.toc{transition:none}}
 </style>
 </head>
 <body>
@@ -233,6 +267,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <div class="toolbar">
   <div class="wrap toolbar-in">
+    <button class="btn ghost contents-btn" id="contentsBtn" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
     <label class="searchbox">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Search the library — try “suitable_for”, “HashFS”, “telemetry”, “localization”, “console”, “variant”, “colormask”, “map editor”, “traffic”, “economy”, “weather”, “convoy”, “publishing”, “materials”, “textures”, “truckpaint”, “automat”, “animations”, “pma”, “Road Trip”, “Coaches”, “dynamic loading”, “def editing”, “engine pack”, “sound override”, “standalone conversion”, “plush”, “selectable interior”, “model_red”, “FKM”, “scania_v8”, “Kriechbaum”, “Slav Jerry”, “profile”, “config.cfg”, “ScsC”, “mods_info”, “Blender”, “AO baking”, “UV mapping”, “altuv”, “vertex colour”, “normal map”, “load order”, “XML”, “game.log”, “trailer”, “cargo”, “secret road”, “race track”, “viewpoint”, “theatre”, “plaza”, “landmark”, “easter egg”, “amusement”, “Prague”, “Buford”, “Scania Demo”, “g_glass_debugging_level”, “r_interior_shadow”, “g_colbox”, “wireframe”, “goto”, “warp”, “reefer”, “rim_data”, “glass.dat”, “anim_2012”, “doorhndl”, “smoke_new”, “MODGuard”, “yy_scan_bytes”, “out of dynamic memory”…" aria-label="Search the library">
@@ -241,21 +276,6 @@ nav.toc a .tt{flex:1;min-width:0}
     <button class="btn ghost" id="clearSearch" type="button">Clear</button>
   </div>
   <div class="wrap toolbar-rows">
-    <nav class="jumpbar" aria-label="Jump to a section">
-      <a href="#start">Start</a>
-      <a href="#errors">Diagnose</a>
-      <a href="#def-editing">Defs</a>
-      <a href="#blender">Models</a>
-      <a href="#skins">Paint</a>
-      <a href="#cargo">Trucks &amp; cargo</a>
-      <a href="#accessories">Lights &amp; UI</a>
-      <a href="#fmod">Sound</a>
-      <a href="#maps">Maps</a>
-      <a href="#conversion">Convert</a>
-      <a href="#graphics">Game &amp; saves</a>
-      <a href="#publishing">Tools</a>
-      <a href="#whats-new">What's new</a>
-    </nav>
     <div class="filters">
       <div class="frow" role="group" aria-label="Filter by game"><span class="flabel">Game</span><button type="button" class="fchip on" data-gval="all">All</button><button type="button" class="fchip" data-gval="ats">ATS</button><button type="button" class="fchip" data-gval="ets2">ETS2</button><button type="button" class="fchip" data-gval="both">Both</button></div>
       <div class="frow" role="group" aria-label="Filter by type"><span class="flabel">Type</span><button type="button" class="fchip on" data-tval="all">All</button><button type="button" class="fchip" data-tval="guide">Guide</button><button type="button" class="fchip" data-tval="census">Census</button><button type="button" class="fchip" data-tval="field note">Field note</button></div>
@@ -263,102 +283,60 @@ nav.toc a .tt{flex:1;min-width:0}
   </div>
 </div>
 
+<div class="nav-scrim" id="navScrim" hidden></div>
 <div class="wrap layout">
-<nav class="toc" aria-label="Chapters">
+<aside class="toc sidebar" id="sidebar" aria-label="Chapters">
   <h2>Chapters</h2>
   <div class="toc-links" id="tocLinks">
-    <div class="toc-group open"><button type="button" class="toc-ghead" aria-expanded="true"><span class="gname">Getting started</span><span class="gcount">5</span></button><div class="toc-glinks">
-      <a href="#whats-new">What's new &amp; corrections</a>
+    <div class="toc-group open"><button type="button" class="toc-ghead" aria-expanded="true"><span class="gname">Start here</span><span class="gcount">1</span></button><div class="toc-glinks">
       <a href="#start" data-game="both" data-type="guide"><span class="n">00</span><span class="tt">Start here<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+    </div></div>
+  <div class="toc-div open"><button type="button" class="toc-ghead divhead" aria-expanded="true"><span class="gname">Guides</span><span class="gcount">32</span></button><div class="toc-divbody">
+    <div class="toc-group open"><button type="button" class="toc-ghead" aria-expanded="true"><span class="gname">First steps</span><span class="gcount">4</span></button><div class="toc-glinks">
       <a href="#formats" data-game="both" data-type="guide"><span class="n">01</span><span class="tt">Formats &amp; structure<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#manifest" data-game="both" data-type="guide"><span class="n">02</span><span class="tt">Manifest &amp; Workshop<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#skins" data-game="both" data-type="guide"><span class="n">09</span><span class="tt">Skins &amp; paint jobs<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
       <a href="#safety" data-game="both" data-type="guide"><span class="n">13</span><span class="tt">Download safety &amp; community picks<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#load-order" data-game="both" data-type="guide"><span class="n">24</span><span class="tt">Load order &amp; categories<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
     </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Diagnosing &amp; fixing</span><span class="gcount">6</span></button><div class="toc-glinks">
-      <a href="#errors" data-game="both" data-type="guide"><span class="n">10</span><span class="tt">Errors &amp; fixes<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#field-notes" data-game="both" data-type="field note"><span class="n">12</span><span class="tt">Field notes: restoration bench<span class="tags"><span class="tag">Both</span><span class="tag">Field note</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#gamelog" data-game="both" data-type="guide"><span class="n">20</span><span class="tt">game.log &amp; crashes<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#stock-path-shadowing" data-game="both" data-type="field note"><span class="n">68</span><span class="tt">Stock-path shadowing: when your copy becomes the game&rsquo;s file<span class="tags"><span class="tag">Both</span><span class="tag">Field note</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#gamelog-taxonomy" data-game="both" data-type="census"><span class="n">77</span><span class="tt">Reading the game.log: the error taxonomy<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-      <a href="#parser-divergences" data-game="both" data-type="field note"><span class="n">84</span><span class="tt">Two parsers, one file: converter-vs-game divergences<span class="tags"><span class="tag">Both</span><span class="tag">Field note</span><span class="tag ev">test pending</span></span></span></a>
-    </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Defs &amp; data</span><span class="gcount">7</span></button><div class="toc-glinks">
-      <a href="#def-editing" data-game="both" data-type="guide"><span class="n">26</span><span class="tt">Def editing &amp; engine packs<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#accessory-logic" data-game="both" data-type="guide"><span class="n">38</span><span class="tt">Accessory logic: why parts vanish<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#localization-tokens" data-game="both" data-type="guide"><span class="n">42</span><span class="tt">Localization, tokens, fonts &amp; radio<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#internal-names" data-game="both" data-type="census"><span class="n">52</span><span class="tt">Reference: SCS internal names (ATS &amp; ETS2)<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-      <a href="#mod-internal-names" data-game="both" data-type="census"><span class="n">53</span><span class="tt">Reference: mod truck internal names<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-      <a href="#localization-string-system" data-game="both" data-type="census"><span class="n">73</span><span class="tt">Localization &amp; @@tokens@@: the string system<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-      <a href="#unit-tree" data-game="both" data-type="census"><span class="n">86</span><span class="tt">The stock unit/ tree: the world behind the hookups<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-    </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Models &amp; geometry</span><span class="gcount">9</span></button><div class="toc-glinks">
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">The workshop</span><span class="gcount">18</span></button><div class="toc-glinks">
+      <a href="#manifest" data-game="both" data-type="guide"><span class="n">02</span><span class="tt">Manifest &amp; Workshop<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
       <a href="#blender" data-game="both" data-type="guide"><span class="n">03</span><span class="tt">Blender pipeline<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#anatomy" data-game="both" data-type="guide"><span class="n">18</span><span class="tt">Anatomy of a truck mod<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#blender-complete" data-game="both" data-type="guide"><span class="n">25</span><span class="tt">Blender: the complete workshop<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#animations" data-game="both" data-type="guide"><span class="n">29</span><span class="tt">Animations: bones, tokens &amp; hacks<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#variant-look-lod" data-game="both" data-type="guide"><span class="n">39</span><span class="tt">Variants, looks, LODs &amp; shadows<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#pma-animations" data-game="both" data-type="guide"><span class="n">62</span><span class="tt">PMA animations: the clip belongs to a skeleton, and the file says which<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#pmd-pmg-anatomy" data-game="both" data-type="guide"><span class="n">63</span><span class="tt">PMD/PMG anatomy: one name, two files, and the missing-default trap<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#pmg-vertex-formats" data-game="both" data-type="census"><span class="n">79</span><span class="tt">PMG vertex formats &amp; the Phantom: the texcoord_mask routing table<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#pmc-anatomy" data-game="both" data-type="census"><span class="n">85</span><span class="tt">Collision: the PMC file and what actually hits what<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-    </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Paint, materials &amp; textures</span><span class="gcount">8</span></button><div class="toc-glinks">
-      <a href="#skins" data-game="both" data-type="guide"><span class="n">09</span><span class="tt">Skins &amp; paint jobs<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#materials" data-game="both" data-type="guide"><span class="n">30</span><span class="tt">Materials, effects &amp; textures<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#paint-wheels-plates" data-game="both" data-type="guide"><span class="n">40</span><span class="tt">Paint system, wheels &amp; plates<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#dds-textures" data-game="both" data-type="guide"><span class="n">58</span><span class="tt">DDS textures: the container is the contract<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#tobj-files" data-game="both" data-type="guide"><span class="n">59</span><span class="tt">TOBJ files: the texture&rsquo;s instruction sheet<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#interior-glass-rain" data-game="both" data-type="guide"><span class="n">69</span><span class="tt">Interior glass &amp; rain: the drop system, layer by layer<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#paint-skin-internals" data-game="both" data-type="guide"><span class="n">74</span><span class="tt">Paint &amp; skin internals: the paint job system end to end<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#reflection-system" data-game="both" data-type="guide"><span class="n">75</span><span class="tt">The reflection system: materials, cube maps and the shadow copy<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-    </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Trucks, trailers &amp; cargo</span><span class="gcount">9</span></button><div class="toc-glinks">
       <a href="#cargo" data-game="both" data-type="guide"><span class="n">04</span><span class="tt">Cargo system 1.54+<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#fmod" data-game="both" data-type="guide"><span class="n">05</span><span class="tt">FMOD sound<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#accessories" data-game="both" data-type="guide"><span class="n">06</span><span class="tt">Accessories &amp; lights<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#maps" data-game="both" data-type="guide"><span class="n">08</span><span class="tt">Map editor<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#engines" data-game="both" data-type="guide"><span class="n">15</span><span class="tt">Engines: torque &amp; rpm<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#transmissions" data-game="both" data-type="guide"><span class="n">16</span><span class="tt">Transmissions &amp; ratios<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#chassis-headlights" data-game="both" data-type="guide"><span class="n">17</span><span class="tt">Chassis &amp; headlights<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
       <a href="#physics" data-game="both" data-type="guide"><span class="n">19</span><span class="tt">Physics: suspension, brakes &amp; grip<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
       <a href="#trailers" data-game="both" data-type="guide"><span class="n">22</span><span class="tt">Trailers: everything<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#trailer-chains" data-game="both" data-type="guide"><span class="n">41</span><span class="tt">Trailer chains, rigids &amp; heavy<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#event-trailers-jobs" data-game="both" data-type="guide"><span class="n">54</span><span class="tt">Event trailers &amp; jobs: World of Trucks specials<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#dynamic-cargo-shapes" data-game="both" data-type="census"><span class="n">78</span><span class="tt">Dynamic cargo shapes: the pile mesh inside the trailer body<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">test pending</span></span></span></a>
-    </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Accessories, lights &amp; UI</span><span class="gcount">6</span></button><div class="toc-glinks">
-      <a href="#accessories" data-game="both" data-type="guide"><span class="n">06</span><span class="tt">Accessories &amp; lights<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#hookups" data-game="both" data-type="guide"><span class="n">23</span><span class="tt">Game hookups: lights &amp; particles<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#ui-dashboard" data-game="both" data-type="guide"><span class="n">34</span><span class="tt">UI &amp; dashboard<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#flare-lighting" data-game="both" data-type="census"><span class="n">70</span><span class="tt">Flare &amp; lighting: the flare system end to end<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#dashboard-ui-ids" data-game="both" data-type="census"><span class="n">71</span><span class="tt">Dashboard UI IDs: every element, its type, and what breaks<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#smoke-particles" data-game="both" data-type="census"><span class="n">80</span><span class="tt">Smoke &amp; particles: the system end to end<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-    </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Sound</span><span class="gcount">3</span></button><div class="toc-glinks">
-      <a href="#fmod" data-game="both" data-type="guide"><span class="n">05</span><span class="tt">FMOD sound<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
-      <a href="#sound-banks-evts" data-game="both" data-type="guide"><span class="n">76</span><span class="tt">Sound banks &amp; EVTS: the bank, its dictionary and its event table<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#sound-override-drift" data-game="both" data-type="field note"><span class="n">83</span><span class="tt">Sound-override drift: when a frozen config goes stale<span class="tags"><span class="tag">Both</span><span class="tag">Field note</span><span class="tag ev">test pending</span></span></span></a>
-    </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Maps, world &amp; traffic</span><span class="gcount">14</span></button><div class="toc-glinks">
-      <a href="#maps" data-game="both" data-type="guide"><span class="n">08</span><span class="tt">Map editor<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#companies" data-game="both" data-type="census"><span class="n">21</span><span class="tt">Companies: names, folders &amp; locations<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+      <a href="#blender-complete" data-game="both" data-type="guide"><span class="n">25</span><span class="tt">Blender: the complete workshop<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#def-editing" data-game="both" data-type="guide"><span class="n">26</span><span class="tt">Def editing &amp; engine packs<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#materials" data-game="both" data-type="guide"><span class="n">30</span><span class="tt">Materials, effects &amp; textures<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
       <a href="#map-editor-deep" data-game="both" data-type="guide"><span class="n">31</span><span class="tt">Map editor: deep dive<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#traffic-ai" data-game="both" data-type="guide"><span class="n">32</span><span class="tt">Traffic &amp; AI<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#weather-climate" data-game="both" data-type="guide"><span class="n">35</span><span class="tt">Weather &amp; climate<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#signs-ferries-map" data-game="both" data-type="guide"><span class="n">46</span><span class="tt">Signs, ferries &amp; the living map<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#points-of-interest" data-game="both" data-type="guide"><span class="n">49</span><span class="tt">Points of interest: secret roads &amp; landmarks<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#map-mod-anatomy" data-game="both" data-type="guide"><span class="n">55</span><span class="tt">Map mod anatomy: sectors below, defs above<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#cities-companies" data-game="both" data-type="census"><span class="n">56</span><span class="tt">Cities &amp; companies: the def side of the map<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-      <a href="#map-dlc-staging" data-game="both" data-type="census"><span class="n">57</span><span class="tt">Map DLC staging: scaffolding leaks, cities don&rsquo;t<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
-      <a href="#light-and-sky" data-game="both" data-type="guide"><span class="n">60</span><span class="tt">Light &amp; sky: a day is a table, not a clock<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#world-dressing" data-game="both" data-type="guide"><span class="n">61</span><span class="tt">The world&rsquo;s dressing: vegetation, roads, terrain and the rest<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#prefab-anatomy" data-game="both" data-type="guide"><span class="n">64</span><span class="tt">Prefab anatomy: the PPD is the junction&rsquo;s brain<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#traffic-system" data-game="both" data-type="guide"><span class="n">65</span><span class="tt">Traffic: who is on the road, and why<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#ui-dashboard" data-game="both" data-type="guide"><span class="n">34</span><span class="tt">UI &amp; dashboard<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#paint-wheels-plates" data-game="both" data-type="guide"><span class="n">40</span><span class="tt">Paint system, wheels &amp; plates<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#trailer-chains" data-game="both" data-type="guide"><span class="n">41</span><span class="tt">Trailer chains, rigids &amp; heavy<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
     </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Conversion</span><span class="gcount">3</span></button><div class="toc-glinks">
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Diagnose &amp; rescue</span><span class="gcount">3</span></button><div class="toc-glinks">
+      <a href="#errors" data-game="both" data-type="guide"><span class="n">10</span><span class="tt">Errors &amp; fixes<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#gamelog" data-game="both" data-type="guide"><span class="n">20</span><span class="tt">game.log &amp; crashes<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#accessory-logic" data-game="both" data-type="guide"><span class="n">38</span><span class="tt">Accessory logic: why parts vanish<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+    </div></div>
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Convert &amp; carry over</span><span class="gcount">3</span></button><div class="toc-glinks">
       <a href="#conversion" data-game="both" data-type="guide"><span class="n">07</span><span class="tt">ETS2 ↔ ATS conversion<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
       <a href="#road-trip-coaches" data-game="both" data-type="guide"><span class="n">28</span><span class="tt">Road Trip &amp; Coaches: cars and buses<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
       <a href="#conversion-bible" data-game="both" data-type="guide"><span class="n">67</span><span class="tt">Converting between ATS and ETS2 — and into Road Trip and Coaches<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
     </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">The game around the mods</span><span class="gcount">10</span></button><div class="toc-glinks">
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">From the bench</span><span class="gcount">4</span></button><div class="toc-glinks">
+      <a href="#field-notes" data-game="both" data-type="field note"><span class="n">12</span><span class="tt">Field notes: restoration bench<span class="tags"><span class="tag">Both</span><span class="tag">Field note</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#stock-path-shadowing" data-game="both" data-type="field note"><span class="n">68</span><span class="tt">Stock-path shadowing: when your copy becomes the game&rsquo;s file<span class="tags"><span class="tag">Both</span><span class="tag">Field note</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#sound-override-drift" data-game="both" data-type="field note"><span class="n">83</span><span class="tt">Sound-override drift: when a frozen config goes stale<span class="tags"><span class="tag">Both</span><span class="tag">Field note</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#parser-divergences" data-game="both" data-type="field note"><span class="n">84</span><span class="tt">Two parsers, one file: converter-vs-game divergences<span class="tags"><span class="tag">Both</span><span class="tag">Field note</span><span class="tag ev">test pending</span></span></span></a>
+    </div></div>
+  </div></div>
+  <div class="toc-div"><button type="button" class="toc-ghead divhead" aria-expanded="false"><span class="gname">Documentation</span><span class="gcount">49</span></button><div class="toc-divbody">
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Engine &amp; game systems</span><span class="gcount">12</span></button><div class="toc-glinks">
       <a href="#graphics" data-game="both" data-type="guide"><span class="n">11</span><span class="tt">Graphics &amp; engine limits<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#performance" data-game="both" data-type="guide"><span class="n">14</span><span class="tt">Performance &amp; optimization<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
       <a href="#dynamic-loading" data-game="both" data-type="guide"><span class="n">27</span><span class="tt">Dynamic loading &amp; unloading<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
@@ -366,28 +344,80 @@ nav.toc a .tt{flex:1;min-width:0}
       <a href="#convoy-mp" data-game="both" data-type="guide"><span class="n">36</span><span class="tt">Convoy &amp; multiplayer<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#console-saves-controls" data-game="both" data-type="guide"><span class="n">44</span><span class="tt">Console, saves &amp; controls<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#profile-config" data-game="both" data-type="guide"><span class="n">48</span><span class="tt">Profile, save &amp; config files<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#dev-console" data-game="both" data-type="guide"><span class="n">50</span><span class="tt">Developer console commands<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#event-trailers-jobs" data-game="both" data-type="guide"><span class="n">54</span><span class="tt">Event trailers &amp; jobs: World of Trucks specials<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#economy-system" data-game="both" data-type="census"><span class="n">66</span><span class="tt">The economy: how freight is born, priced and paid<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">confirmed</span></span></span></a>
       <a href="#used-trucks-market" data-game="both" data-type="census"><span class="n">72</span><span class="tt">Used trucks &amp; the market: the fourth preset pool<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
       <a href="#save-anatomy" data-game="both" data-type="census"><span class="n">81</span><span class="tt">Save anatomy: ScsC, BSII and the economy unit<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
     </div></div>
-    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Tools, packing &amp; publishing</span><span class="gcount">7</span></button><div class="toc-glinks">
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Vehicle systems</span><span class="gcount">12</span></button><div class="toc-glinks">
+      <a href="#anatomy" data-game="both" data-type="guide"><span class="n">18</span><span class="tt">Anatomy of a truck mod<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#hookups" data-game="both" data-type="guide"><span class="n">23</span><span class="tt">Game hookups: lights &amp; particles<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#animations" data-game="both" data-type="guide"><span class="n">29</span><span class="tt">Animations: bones, tokens &amp; hacks<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#variant-look-lod" data-game="both" data-type="guide"><span class="n">39</span><span class="tt">Variants, looks, LODs &amp; shadows<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#interior-glass-rain" data-game="both" data-type="guide"><span class="n">69</span><span class="tt">Interior glass &amp; rain: the drop system, layer by layer<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#flare-lighting" data-game="both" data-type="census"><span class="n">70</span><span class="tt">Flare &amp; lighting: the flare system end to end<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#dashboard-ui-ids" data-game="both" data-type="census"><span class="n">71</span><span class="tt">Dashboard UI IDs: every element, its type, and what breaks<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#paint-skin-internals" data-game="both" data-type="guide"><span class="n">74</span><span class="tt">Paint &amp; skin internals: the paint job system end to end<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#reflection-system" data-game="both" data-type="guide"><span class="n">75</span><span class="tt">The reflection system: materials, cube maps and the shadow copy<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#sound-banks-evts" data-game="both" data-type="guide"><span class="n">76</span><span class="tt">Sound banks &amp; EVTS: the bank, its dictionary and its event table<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#dynamic-cargo-shapes" data-game="both" data-type="census"><span class="n">78</span><span class="tt">Dynamic cargo shapes: the pile mesh inside the trailer body<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#smoke-particles" data-game="both" data-type="census"><span class="n">80</span><span class="tt">Smoke &amp; particles: the system end to end<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+    </div></div>
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Traffic, weather &amp; the living world</span><span class="gcount">7</span></button><div class="toc-glinks">
+      <a href="#traffic-ai" data-game="both" data-type="guide"><span class="n">32</span><span class="tt">Traffic &amp; AI<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#weather-climate" data-game="both" data-type="guide"><span class="n">35</span><span class="tt">Weather &amp; climate<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#signs-ferries-map" data-game="both" data-type="guide"><span class="n">46</span><span class="tt">Signs, ferries &amp; the living map<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#points-of-interest" data-game="both" data-type="guide"><span class="n">49</span><span class="tt">Points of interest: secret roads &amp; landmarks<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#light-and-sky" data-game="both" data-type="guide"><span class="n">60</span><span class="tt">Light &amp; sky: a day is a table, not a clock<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#world-dressing" data-game="both" data-type="guide"><span class="n">61</span><span class="tt">The world&rsquo;s dressing: vegetation, roads, terrain and the rest<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#traffic-system" data-game="both" data-type="guide"><span class="n">65</span><span class="tt">Traffic: who is on the road, and why<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+    </div></div>
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Reference &amp; data</span><span class="gcount">7</span></button><div class="toc-glinks">
+      <a href="#localization-tokens" data-game="both" data-type="guide"><span class="n">42</span><span class="tt">Localization, tokens, fonts &amp; radio<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
+      <a href="#open-questions" data-game="both" data-type="guide"><span class="n">51</span><span class="tt">Open questions &amp; sources<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#internal-names" data-game="both" data-type="census"><span class="n">52</span><span class="tt">Reference: SCS internal names (ATS &amp; ETS2)<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+      <a href="#mod-internal-names" data-game="both" data-type="census"><span class="n">53</span><span class="tt">Reference: mod truck internal names<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+      <a href="#localization-string-system" data-game="both" data-type="census"><span class="n">73</span><span class="tt">Localization &amp; @@tokens@@: the string system<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+      <a href="#gamelog-taxonomy" data-game="both" data-type="census"><span class="n">77</span><span class="tt">Reading the game.log: the error taxonomy<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+      <a href="#unit-tree" data-game="both" data-type="census"><span class="n">86</span><span class="tt">The stock unit/ tree: the world behind the hookups<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+    </div></div>
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Files &amp; formats</span><span class="gcount">6</span></button><div class="toc-glinks">
+      <a href="#dds-textures" data-game="both" data-type="guide"><span class="n">58</span><span class="tt">DDS textures: the container is the contract<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#tobj-files" data-game="both" data-type="guide"><span class="n">59</span><span class="tt">TOBJ files: the texture&rsquo;s instruction sheet<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#pma-animations" data-game="both" data-type="guide"><span class="n">62</span><span class="tt">PMA animations: the clip belongs to a skeleton, and the file says which<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#pmd-pmg-anatomy" data-game="both" data-type="guide"><span class="n">63</span><span class="tt">PMD/PMG anatomy: one name, two files, and the missing-default trap<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#pmg-vertex-formats" data-game="both" data-type="census"><span class="n">79</span><span class="tt">PMG vertex formats &amp; the Phantom: the texcoord_mask routing table<span class="tags"><span class="tag">Both</span><span class="tag">Census</span><span class="tag ev">test pending</span></span></span></a>
+      <a href="#pmc-anatomy" data-game="both" data-type="census"><span class="n">85</span><span class="tt">Collision: the PMC file and what actually hits what<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+    </div></div>
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Map &amp; world data</span><span class="gcount">5</span></button><div class="toc-glinks">
+      <a href="#companies" data-game="both" data-type="census"><span class="n">21</span><span class="tt">Companies: names, folders &amp; locations<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+      <a href="#map-mod-anatomy" data-game="both" data-type="guide"><span class="n">55</span><span class="tt">Map mod anatomy: sectors below, defs above<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+      <a href="#cities-companies" data-game="both" data-type="census"><span class="n">56</span><span class="tt">Cities &amp; companies: the def side of the map<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+      <a href="#map-dlc-staging" data-game="both" data-type="census"><span class="n">57</span><span class="tt">Map DLC staging: scaffolding leaks, cities don&rsquo;t<span class="tags"><span class="tag">Both</span><span class="tag">Census</span></span></span></a>
+      <a href="#prefab-anatomy" data-game="both" data-type="guide"><span class="n">64</span><span class="tt">Prefab anatomy: the PPD is the junction&rsquo;s brain<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
+    </div></div>
+  </div></div>
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Tools</span><span class="gcount">5</span></button><div class="toc-glinks">
       <a href="#publishing" data-game="both" data-type="guide"><span class="n">37</span><span class="tt">Publishing your mod<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#hashfs-packing" data-game="both" data-type="guide"><span class="n">43</span><span class="tt">HashFS packing &amp; validation<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
       <a href="#telemetry-plugins" data-game="both" data-type="guide"><span class="n">45</span><span class="tt">Telemetry SDK &amp; plugins<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
       <a href="#converterpix-versions" data-game="both" data-type="guide"><span class="n">47</span><span class="tt">ConverterPIX &amp; version matrix<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
-      <a href="#dev-console" data-game="both" data-type="guide"><span class="n">50</span><span class="tt">Developer console commands<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">confirmed</span></span></span></a>
-      <a href="#open-questions" data-game="both" data-type="guide"><span class="n">51</span><span class="tt">Open questions &amp; sources<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span><span class="tag ev">test pending</span></span></span></a>
       <a href="#packing-internals" data-game="both" data-type="guide"><span class="n">82</span><span class="tt">Packing &amp; the Mod Manager: what the engine actually requires<span class="tags"><span class="tag">Both</span><span class="tag">Guide</span></span></span></a>
     </div></div>
+    <div class="toc-group"><button type="button" class="toc-ghead" aria-expanded="false"><span class="gname">Library</span><span class="gcount">2</span></button><div class="toc-glinks">
+      <a href="#whats-new">What's new &amp; corrections</a>
+      <a href="#contribute">Contribute</a>
+    </div></div>
   </div>
-</nav>
+</aside>
 
 <main id="chapters">
 <div id="noResults"><h2>Nothing matched</h2><p>Try a shorter word — “cargo”, “sound”, “glass”, “pink” — or clear the search to see every chapter.</p></div>
 
 <!-- 00 START -->
 <section class="chapter" id="start" data-game="both" data-type="guide">
-  <div class="crumb">Getting started <span class="csep">›</span> Start here</div>
+  <div class="crumb">Start here <span class="csep">›</span> Start here</div>
   <div class="ch-num">CHAPTER 00</div>
   <h2>Start here</h2>
   <p class="standfirst">Pick the path that matches what you want to make. Every path starts the same way: extract the game files for your exact patch and read how SCS did it — the wiki is authoritative but uneven, and some pages are explicitly obsolete.</p>
@@ -411,20 +441,15 @@ nav.toc a .tt{flex:1;min-width:0}
     <a class="path" href="#dev-console"><span class="lvl">Everyone · bench tool</span><b>Use the dev console</b><span>Glass debugging, interior shadows, collision boxes, free camera, forced rain — every command explained, with a reset list.</span></a>
     <a class="path" href="#profile-config"><span class="lvl">Everyone</span><b>Find your profile files</b><span>Where saves, controls, config and shifter patterns actually live — what is encrypted, what is plain text, and what never to share.</span></a>
   </div>
-  <h3>Browse by section</h3>
-  <div class="paths">
-    <a class="path" href="#start"><span class="lvl">5 chapters</span><b>Getting started</b><span>Start here, file formats, the manifest, download safety and load order.</span></a>
-    <a class="path" href="#errors"><span class="lvl">6 chapters</span><b>Diagnosing &amp; fixing</b><span>Errors, game.log reading, field notes, and the faults that leave no log line.</span></a>
-    <a class="path" href="#def-editing"><span class="lvl">7 chapters</span><b>Defs &amp; data</b><span>Def editing, accessory logic, localization, internal-name references and the stock unit/ tree.</span></a>
-    <a class="path" href="#blender"><span class="lvl">9 chapters</span><b>Models &amp; geometry</b><span>Blender, model anatomy, animations, variants and LODs, and the PMG/PMC formats.</span></a>
-    <a class="path" href="#skins"><span class="lvl">8 chapters</span><b>Paint, materials &amp; textures</b><span>Skins, materials, the DDS/TOBJ contracts, glass, paint internals and reflections.</span></a>
-    <a class="path" href="#cargo"><span class="lvl">9 chapters</span><b>Trucks, trailers &amp; cargo</b><span>Engines, transmissions, chassis, physics, trailers and the cargo system.</span></a>
-    <a class="path" href="#accessories"><span class="lvl">6 chapters</span><b>Accessories, lights &amp; UI</b><span>Accessories and hookups, flares, dashboard UI, smoke and particles.</span></a>
-    <a class="path" href="#fmod"><span class="lvl">3 chapters</span><b>Sound</b><span>FMOD, sound banks &amp; EVTS, and sound-override drift.</span></a>
-    <a class="path" href="#maps"><span class="lvl">14 chapters</span><b>Maps, world &amp; traffic</b><span>The map editor, cities and companies, prefabs, traffic, weather and world dressing.</span></a>
-    <a class="path" href="#conversion"><span class="lvl">3 chapters</span><b>Conversion</b><span>ETS2 ↔ ATS conversion, the conversion bible, and Road Trip &amp; Coaches.</span></a>
-    <a class="path" href="#graphics"><span class="lvl">10 chapters</span><b>The game around the mods</b><span>Graphics, performance, loading, convoy, the economy, markets, saves and profiles.</span></a>
-    <a class="path" href="#publishing"><span class="lvl">7 chapters</span><b>Tools, packing &amp; publishing</b><span>Packing, ConverterPIX, telemetry, the dev console, publishing and sources.</span></a>
+  <div class="hub-cards">
+    <h3>What are you looking for?</h3>
+    <div class="paths">
+      <a class="path" href="#formats"><span class="lvl">32 chapters</span><b>Guides</b><span>Learn by doing: first steps for your first mod, the full workshop run — Blender, defs, cargo, sound — plus rescuing broken mods and converting them between the two games.</span></a>
+      <a class="path" href="#graphics"><span class="lvl">49 chapters</span><b>Documentation</b><span>How the engine and its systems actually work, read from the files: game systems, vehicle systems, traffic and weather, file formats, map data and the reference censuses.</span></a>
+      <a class="path" href="#publishing"><span class="lvl">5 chapters</span><b>Tools</b><span>The toolchain the rest of the library leans on: publish on the Workshop, pack with HashFS, convert with ConverterPIX, read telemetry, and instrument the bench.</span></a>
+      <a class="path" href="#whats-new"><span class="lvl">Index</span><b>What&rsquo;s new &amp; corrections</b><span>Every dated fold and dated correction, newest first. Chapter content is never silently rewritten — when a finding changes, the correction is dated and printed where the original stands.</span></a>
+      <a class="path" href="#contribute"><span class="lvl">New</span><b>Contribute</b><span>Know something the library doesn&rsquo;t? Suggest a topic or a correction, or send a write-up, over on GitHub — everything is reviewed before it lands, and contributors are credited by name.</span></a>
+    </div>
   </div>
   <h3>Reading trails</h3>
   <div class="paths">
@@ -476,6 +501,7 @@ nav.toc a .tt{flex:1;min-width:0}
   <p>Extracted game trees and research archives are <strong>snapshots</strong>. The game install updates independently — base and DLC archives change on update — so two honest copies of the same file can disagree. Checked against stock ATS and ETS2 files, 16 December 2026: prefer the <strong>newest snapshot per file type</strong>. Recent <code>def</code>/<code>sound</code>/<code>automat</code> archives beat an older extraction for definitions; extracted trees are the ground truth for stock models and materials. Re-extract after game updates, and re-verify version-sensitive items — new trucks, dashboards, cargo — before trusting any count in this library, including the ones added in this pass.</p>
   <h3>Recently updated</h3>
   <ul class="timeline">
+    <li><span class="v">24 Dec 2026</span><span>Library v96: reorganised on the SCS Modding Wiki&rsquo;s shape — a persistent sidebar, Guides / Documentation / Tools divisions, and a new Contribute section. Chapter content unchanged.</span></li>
     <li><span class="v">23 Dec 2026</span><span>Library v95: navigation redesign — grouped contents, section cards, reading trails, search filters and the corrections index. Chapter content unchanged.</span></li>
     <li><span class="v">23 Dec 2026</span><span>Library v94: ten research chapters added (77–86) plus dated corrections and notes in Chapters 22, 25, 26, 38, 59, 66, 70, 72 and 74.</span></li>
     <li><span class="v">22 Dec 2026</span><span>Chapter 76 (sound banks &amp; EVTS) added; 850 Modding megapack entry in Chapter 25; Felix&rsquo;s four conversion lessons folded into Chapter 67, credited and test pending.</span></li>
@@ -491,11 +517,12 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- WHAT'S NEW -->
 <section class="chapter aux" id="whats-new">
-  <div class="crumb">Getting started <span class="csep">›</span> What's new &amp; corrections</div>
+  <div class="crumb">Library <span class="csep">›</span> What's new &amp; corrections</div>
   <div class="ch-num">UNNUMBERED</div>
   <h2>What's new &amp; corrections</h2>
   <p class="standfirst">Every dated fold and dated correction in this library, newest first. Chapter content is never silently rewritten — when a finding changes, the correction is dated and printed where the original stands.</p>
   <ul class="timeline">
+    <li><span class="v">24 Dec 2026</span><span>Whole library · Reorganisation (v96): rebuilt on the official SCS Modding Wiki&rsquo;s shape, answering reader feedback that the old grouping felt unintuitive — a persistent sidebar tree, and every chapter re-homed under Guides, Documentation or Tools. New Contribute section, also a reader suggestion: topics and corrections arrive as GitHub issues or pull requests, reviewed before they land, contributors credited by name. Chapter content unchanged.</span></li>
     <li><span class="v">23 Dec 2026</span><span>Whole library · Navigation redesign (v95): grouped contents, section cards, reading trails, search filters, this index. No chapter content changed.</span></li>
     <li><span class="v">23 Dec 2026</span><span><a href="#gamelog-taxonomy">Chapters 77–86</a> · Ten research chapters added: game.log taxonomy, dynamic cargo shapes, PMG vertex formats &amp; the Phantom, smoke &amp; particles, save anatomy, packing &amp; the Mod Manager (corrected), sound-override drift, parser divergences, PMC collision, the stock unit/ tree.</span></li>
     <li><span class="v">23 Dec 2026</span><span>Chapters <a href="#def-editing">26</a> &amp; <a href="#used-trucks-market">72</a> · Correction: dealer presence is also used-market presence (the low-mileage class); used presets buy only the high-mileage class; the odometer 500000 in used presets is not copied into listings.</span></li>
@@ -514,9 +541,24 @@ nav.toc a .tt{flex:1;min-width:0}
   </ul>
 </section>
 
+
+<!-- CONTRIBUTE -->
+<section class="chapter aux" id="contribute">
+  <div class="crumb">Library <span class="csep">›</span> Contribute</div>
+  <div class="ch-num">UNNUMBERED</div>
+  <h2>Contribute</h2>
+  <p class="standfirst">This library grows the same way it was built: somebody hits a fault, works out what the game is actually doing, and writes it down. If that somebody is you, there is a door for it — this section exists because a reader asked for one, in the same round of feedback that produced the v96 reorganisation.</p>
+  <p>Two ways in, both on the library&rsquo;s public GitHub repo, <a href="https://github.com/CrashEditz89/Scs-modding-library">github.com/CrashEditz89/Scs-modding-library</a>:</p>
+  <ul>
+    <li><strong>Suggest a topic, or flag a correction</strong> — open an <a href="https://github.com/CrashEditz89/Scs-modding-library/issues">issue</a>. Say what is missing, or what looks wrong and where. A game.log line, a def from the extracted files, or a screenshot of the fault in game is worth more than a theory.</li>
+    <li><strong>Write it up yourself</strong> — send it as a <a href="https://github.com/CrashEditz89/Scs-modding-library/pulls">pull request</a>. Match the house style: plain, direct, dated, and honest about what is proven and what is still awaiting a test.</li>
+  </ul>
+  <p>Everything is reviewed before it lands — nothing goes in unapproved — and contributors are credited by name, the same way this library already credits the benches behind its research. If a claim cannot be checked against the game files or an in-game test, it goes in labelled as uncertain, or it does not go in.</p>
+</section>
+
 <!-- 01 FORMATS -->
 <section class="chapter" id="formats" data-game="both" data-type="guide">
-  <div class="crumb">Getting started <span class="csep">›</span> Chapter 01</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 01</div>
   <div class="ch-num">CHAPTER 01</div>
   <h2>Formats &amp; folder structure</h2>
   <p class="standfirst">Almost everything in ATS/ETS2 modding is one of a dozen file types. Learn to recognise them and half the mystery disappears.</p>
@@ -557,7 +599,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- 02 MANIFEST -->
 <section class="chapter" id="manifest" data-game="both" data-type="guide">
-  <div class="crumb">Getting started <span class="csep">›</span> Chapter 02</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 02</div>
   <div class="ch-num">CHAPTER 02</div>
   <h2>Manifest, Mod Manager &amp; Workshop</h2>
   <p class="standfirst">Every mod needs a manifest. Get it right and the Mod Manager, Convoy, and Steam Workshop all understand your package.</p>
@@ -601,7 +643,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- 03 BLENDER -->
 <section class="chapter" id="blender" data-game="both" data-type="guide">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 03</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 03</div>
   <div class="ch-num">CHAPTER 03</div>
   <h2>The Blender pipeline</h2>
   <p class="standfirst">3D work flows one official direction: Blender → mid-format → Conversion Tools → game files. Going backwards is community tooling.</p>
@@ -634,7 +676,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- 04 CARGO -->
 <section class="chapter" id="cargo" data-game="both" data-type="guide">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 04</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 04</div>
   <div class="ch-num">CHAPTER 04</div>
   <h2>Cargo system (1.54+)</h2>
   <p class="standfirst">The single biggest break for trailer mods in years. If an old trailer shows no jobs or invisible cargo, start here. The official 1.54 modding guide is the key document.</p>
@@ -707,7 +749,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- 05 FMOD -->
 <section class="chapter" id="fmod" data-game="both" data-type="guide">
-  <div class="crumb">Sound <span class="csep">›</span> Chapter 05</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 05</div>
   <div class="ch-num">CHAPTER 05</div>
   <h2>FMOD sound modding</h2>
   <p class="standfirst">FMOD has been the sound core since 1.37. The model is simple; the GUID discipline is where people get hurt.</p>
@@ -834,7 +876,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- 06 ACCESSORIES -->
 <section class="chapter" id="accessories" data-game="both" data-type="guide">
-  <div class="crumb">Accessories, lights &amp; UI <span class="csep">›</span> Chapter 06</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 06</div>
   <div class="ch-num">CHAPTER 06</div>
   <h2>Accessories, hookups, lights, glass &amp; wheels</h2>
   <p class="standfirst">One accessory system drives trucks and trailers: defs declare what a part is, which slots it fits, and what it conflicts with; model locators decide where things physically attach.</p>
@@ -1018,7 +1060,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- 07 CONVERSION -->
 <section class="chapter" id="conversion" data-game="both" data-type="guide">
-  <div class="crumb">Conversion <span class="csep">›</span> Chapter 07</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 07</div>
   <div class="ch-num">CHAPTER 07</div>
   <h2>Converting between ETS2 and ATS</h2>
   <p class="standfirst">Same engine, same formats. Conversion is a def + locator + accessory audit, not a format conversion — but the conventions differ in ways that bite.</p>
@@ -1067,7 +1109,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- 08 MAPS -->
 <section class="chapter" id="maps" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 08</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 08</div>
   <div class="ch-num">CHAPTER 08</div>
   <h2>Map editor &amp; map modding</h2>
   <p class="standfirst">The deepest rabbit hole in SCS modding — and the most break-prone. Maps are the one place <code>compatible_versions</code> earns its keep.</p>
@@ -1086,7 +1128,7 @@ nav.toc a .tt{flex:1;min-width:0}
 
 <!-- 09 SKINS -->
 <section class="chapter" id="skins" data-game="both" data-type="guide">
-  <div class="crumb">Paint, materials &amp; textures <span class="csep">›</span> Chapter 09</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 09</div>
   <div class="ch-num">CHAPTER 09</div>
   <h2>Skins &amp; paint jobs</h2>
   <p class="standfirst">The friendliest first mod — and the one where “it works on the cab but the mirrors are the wrong color” teaches you how the accessory system really works.</p>
@@ -1289,7 +1331,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 10 ERRORS -->
 <section class="chapter" id="errors" data-game="both" data-type="guide">
-  <div class="crumb">Diagnosing &amp; fixing <span class="csep">›</span> Chapter 10</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 10</div>
   <div class="ch-num">CHAPTER 10</div>
   <h2>Common errors &amp; fixes</h2>
   <p class="standfirst">Start every diagnosis in <code>Documents/&lt;game&gt;/game.log.txt</code>, use the developer console, try <code>-validate</code>, and test on a clean profile before blaming the mod. Chapter 20 is the deep dive: reading the log line by line, fatal vs non-fatal errors, and game bug vs mod bug.</p>
@@ -1336,7 +1378,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 11 GRAPHICS -->
 <section class="chapter" id="graphics" data-game="both" data-type="guide">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 11</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 11</div>
   <div class="ch-num">CHAPTER 11</div>
   <h2>Graphics &amp; engine limits</h2>
   <p class="standfirst">Know what the engine gives you before promising a graphics mod. Prism3D is capable, closed, and honest about neither.</p>
@@ -1355,7 +1397,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 12 FIELD NOTES -->
 <section class="chapter" id="field-notes" data-game="both" data-type="field note">
-  <div class="crumb">Diagnosing &amp; fixing <span class="csep">›</span> Chapter 12</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 12</div>
   <div class="ch-num">CHAPTER 12</div>
   <h2>Field notes from the restoration bench</h2>
   <p class="standfirst">Lessons learned firsthand restoring free and abandoned-ware mods — converting ETS2 trucks/trailers to ATS and fixing old-mod errors, for free. Items marked <span class="pill ok">confirmed</span> were verified in game; <span class="pill pending">test pending</span> means the patch is built and awaiting its in-game check.</p>
@@ -1426,7 +1468,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 13 SAFETY -->
 <section class="chapter" id="safety" data-game="both" data-type="guide">
-  <div class="crumb">Getting started <span class="csep">›</span> Chapter 13</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 13</div>
   <div class="ch-num">CHAPTER 13</div>
   <h2>Download safety &amp; community picks</h2>
   <p class="standfirst">Most mods are just files the game loads. The danger is rarely the truck — it is where you got it, and anything it asks you to run outside the game. SCS said this plainly in its <a href="https://blog.scssoft.com/2026/11/think-before-you-mod.html">“Think Before You MOD”</a> post of 29 November 2026; this chapter turns that advice into a checklist.</p>
@@ -1475,7 +1517,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 14 PERFORMANCE -->
 <section class="chapter" id="performance" data-game="both" data-type="guide">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 14</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 14</div>
   <div class="ch-num">CHAPTER 14</div>
   <h2>Performance &amp; optimization</h2>
   <p class="standfirst">Performance has always been one of the biggest issues in ATS/ETS2 modding — an old engine, evolved patch by patch, running for a huge community on older hardware. A mod that looks fine on the author’s PC can be unplayable on the machine it was downloaded to. This chapter is about respecting that machine, whether you are building the mod or trying to run it.</p>
@@ -1609,7 +1651,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 15 ENGINES -->
 <section class="chapter" id="engines" data-game="both" data-type="guide">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 15</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 15</div>
   <div class="ch-num">CHAPTER 15</div>
   <h2>Engines: torque, power &amp; rpm</h2>
   <p class="standfirst">An engine mod is one text file — <code>def/vehicle/truck/&lt;brand.model&gt;/engine/*.sii</code> — plus its sound. Everything the truck feels like under your right foot comes from a handful of numbers in it, and the most misunderstood of them is the torque curve.</p>
@@ -1723,7 +1765,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 16 TRANSMISSIONS -->
 <section class="chapter" id="transmissions" data-game="both" data-type="guide">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 16</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 16</div>
   <div class="ch-num">CHAPTER 16</div>
   <h2>Transmissions, ratios &amp; shifter patterns</h2>
   <p class="standfirst">The gearbox def is a list of ratios and a differential. Manual, automatic, sequential or H-shifter is <em>not</em> in the def at all — it is the player’s control setting, and the same ratios serve every mode.</p>
@@ -1831,7 +1873,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 17 CHASSIS & HEADLIGHTS -->
 <section class="chapter" id="chassis-headlights" data-game="both" data-type="guide">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 17</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 17</div>
   <div class="ch-num">CHAPTER 17</div>
   <h2>Chassis &amp; headlights</h2>
   <p class="standfirst">The chassis def decides how the truck carries weight and where its fluids live; the headlight def decides where the beams go and how bright they are. Neither contains what most people first look for in it.</p>
@@ -1877,7 +1919,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 18 ANATOMY -->
 <section class="chapter" id="anatomy" data-game="both" data-type="guide">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 18</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 18</div>
   <div class="ch-num">CHAPTER 18</div>
   <h2>Anatomy of a truck mod</h2>
   <p class="standfirst">Everything you would see inside a normal truck mod, in one map — so you can open any truck pack and know what each folder is for, and build one that is complete.</p>
@@ -1957,7 +1999,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 19 PHYSICS -->
 <section class="chapter" id="physics" data-game="both" data-type="guide">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 19</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 19</div>
   <div class="ch-num">CHAPTER 19</div>
   <h2>Physics: suspension, brakes, grip &amp; stability</h2>
   <p class="standfirst">One shared Prism3D physics core drives both games — there is no separate “ATS physics model”. What differs is the vehicle: geometry, mass, regional settings, and whether the auxiliary brake culture is retarder-first (EU) or engine-brake-first (US).</p>
@@ -2112,7 +2154,7 @@ README.md           contribution guide</pre></div>
 
 <!-- 20 GAME.LOG & CRASHES -->
 <section class="chapter" id="gamelog" data-game="both" data-type="guide">
-  <div class="crumb">Diagnosing &amp; fixing <span class="csep">›</span> Chapter 20</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 20</div>
   <div class="ch-num">CHAPTER 20</div>
   <h2>Reading game.log &amp; diagnosing crashes</h2>
   <p class="standfirst">The log is the session diary: version, hardware, DLCs, config, every active mod in load order, and the last things loaded before it died. Read it properly and most “random crashes” stop being random — and you can tell a game bug from a mod bug before blaming either.</p>
@@ -2397,7 +2439,7 @@ uset g_console "1"</pre></div>
 
 <!-- 21 COMPANIES -->
 <section class="chapter" id="companies" data-game="both" data-type="census">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 21</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 21</div>
   <div class="ch-num">CHAPTER 21</div>
   <h2>Companies: names, folders &amp; locations</h2>
   <p class="standfirst">Every company currently in the game files — display name, internal folder token, where its depots are, which map DLCs they sit in, and how much cargo it takes and sends. The directory below was parsed from extracted ATS and ETS2 <code>def</code> files supplied 14 December 2026, not copied from a wiki list: <strong>220 ATS company tokens</strong> (150 display names, 2,188 depot placements) and <strong>277 registered ETS2 tokens</strong> (232 display names, 1,831 placements), plus 19 ETS2 folders with no registration file. Search it by name, token, or city — try “Wallbert”, <code>cm_min_qry</code>, or “Pierre”.</p>
@@ -2498,7 +2540,7 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
 <!-- 22 OPEN QUESTIONS + SOURCES -->
 <!-- 22 TRAILERS -->
 <section class="chapter" id="trailers" data-game="both" data-type="guide">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 22</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 22</div>
   <div class="ch-num">CHAPTER 22</div>
   <h2>Trailers: everything</h2>
   <p class="standfirst">A modern trailer is not one def. It is a chain of accessory-assembled units bound to the economy by a cached <code>trailer_def</code>, and — since 1.54 — bound visually to its cargo by loading and lashing methods on the body accessory, not by pre-baked trailer-plus-cargo models. Most “no jobs / invisible cargo / crash in the configurator” failures are mismatches between five things: <code>body_type</code> versus cargo <code>body_types</code>, the cached <code>trailer_def</code> values, the body’s <code>cargo_loading_methods</code> and locators, and accessory <code>suitable_for</code>/<code>defaults[]</code>.</p>
@@ -2719,7 +2761,7 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
 </section>
 
 <section class="chapter" id="hookups" data-game="both" data-type="guide">
-  <div class="crumb">Accessories, lights &amp; UI <span class="csep">›</span> Chapter 23</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 23</div>
   <div class="ch-num">CHAPTER 23</div>
   <h2>Game hookups: lights, particles &amp; everything</h2>
   <p class="standfirst">“Hookup” is three different systems wearing one name — unit hookups that spawn flares and particles, accessory slots, and addon-hookup pins. Separate them and almost every “my light doesn't show” mystery solves itself.</p>
@@ -2896,7 +2938,7 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
 
 <!-- 24 LOAD ORDER -->
 <section class="chapter" id="load-order" data-game="both" data-type="guide">
-  <div class="crumb">Getting started <span class="csep">›</span> Chapter 24</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 24</div>
   <div class="ch-num">CHAPTER 24</div>
   <h2>Load order &amp; categories explained</h2>
   <p class="standfirst">The general load-order chart, what every category actually contains, and why the label on a mod so often lies. One rule explains almost everything: <strong>top wins</strong>. Everything else — the bands, the map block, the mislabeled mods — follows from that.</p>
@@ -3151,7 +3193,7 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
 
 <!-- 25 BLENDER COMPLETE -->
 <section class="chapter" id="blender-complete" data-game="both" data-type="guide">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 25</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 25</div>
   <div class="ch-num">CHAPTER 25</div>
   <h2>Blender for modding: the complete workshop</h2>
   <p class="standfirst">Setup, importing, materials, UV mapping, AO and normal baking, locators, variants, exporting, converting, packing and testing — the whole 3D workflow in one place. Chapter 3 is the short version; this is the bench manual.</p>
@@ -3574,7 +3616,7 @@ foreach ($Folder in $SubFolders) {
 
 <!-- 26 DEF EDITING -->
 <section class="chapter" id="def-editing" data-game="both" data-type="guide">
-  <div class="crumb">Defs &amp; data <span class="csep">›</span> Chapter 26</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 26</div>
   <div class="ch-num">CHAPTER 26</div>
   <h2>Def editing &amp; engine-pack compatibility</h2>
   <p class="standfirst">The most common def job in the community: a free engine pack — Kriechbaum, Slav Jerry and their kin — doesn’t offer its engines for your truck. There is no registry to add the truck to. The folder <em>is</em> the registration, and this chapter shows how to add it, plus the SII syntax underneath every def edit you will ever make.</p>
@@ -3848,7 +3890,7 @@ mod_package : .package_name
 
 <!-- 27 DYNAMIC LOADING -->
 <section class="chapter" id="dynamic-loading" data-game="both" data-type="guide">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 27</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 27</div>
   <div class="ch-num">CHAPTER 27</div>
   <h2>Dynamic loading &amp; unloading</h2>
   <p class="standfirst">No fade to black: you park in the marked spot and watch a material handler fill your logger, an auger stream grain into your hopper, or a grab pile scrap into your chip van. It feels like a trailer feature, but it isn’t one — dynamic (un)loading is a <strong>depot scene</strong> that only fires when the trailer, the cargo, the job type and the depot all line up. This chapter covers what’s supported, how the system is wired underneath, how to add support to a mod trailer, cargo or map, and why it so often “does nothing.”</p>
@@ -4041,7 +4083,7 @@ mod_package : .package_name
 
 <!-- 28 ROAD TRIP & COACHES -->
 <section class="chapter" id="road-trip-coaches" data-game="both" data-type="guide">
-  <div class="crumb">Conversion <span class="csep">›</span> Chapter 28</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 28</div>
   <div class="ch-num">CHAPTER 28</div>
   <h2>Road Trip &amp; Coaches: cars and buses</h2>
   <p class="standfirst">Both projects have <strong>shipped</strong> — this is no longer pre-release speculation. ATS got <strong>Road Trip</strong>: a Car Mode with licensed cars, courier work and sightseeing. ETS2 got <strong>Coaches</strong>: a Coach Mode with licensed coaches, timetabled passenger work and a bus-station network. They share the same Mode Switch underpinnings, and the 1.58–1.62 engine work underneath them — petrol engines, car suspension, passenger capacity, entrance-door animation — is the part that matters most to modders. This chapter covers what each DLC is, what is confirmed versus teased, and what you can actually mod today. Researched 14 December 2026 via web index; no live game was run, and prices/dates are as reported then.</p>
@@ -4194,7 +4236,7 @@ mod_package : .package_name
 
 <!-- 29 ANIMATIONS -->
 <section class="chapter" id="animations" data-game="both" data-type="guide">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 29</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 29</div>
   <div class="ch-num">CHAPTER 29</div>
   <h2>Animations: bones, tokens &amp; the hacks</h2>
   <p class="standfirst">Animations are not easy in ATS/ETS2, and the reason is structural: there is <strong>no general-purpose “play this animation when I press a key” system</strong> for player vehicles. The engine owns a fixed list of triggers, computes a value for each one, and scrubs your <code>.pma</code> to that position. Your job is to match each moving part to a token whose trigger semantics already fit — or to knowingly steal one and accept what you sacrifice.</p>
@@ -4498,7 +4540,7 @@ button_left_blinker: "/vehicle/truck/&lt;truck&gt;/interior/blinker_l.pma"</pre>
 
 <!-- 30 MATERIALS -->
 <section class="chapter" id="materials" data-game="both" data-type="guide">
-  <div class="crumb">Paint, materials &amp; textures <span class="csep">›</span> Chapter 30</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 30</div>
   <div class="ch-num">CHAPTER 30</div>
   <h2>Materials, effects &amp; textures</h2>
   <p class="standfirst">Every surface in ATS/ETS2 is a <strong>material = effect (shader) + attributes + texture slots</strong>. A model (<code>.pmd</code>/<code>.pmg</code>) references <code>.mat</code> files; most live in <code>/automat/</code> under a hashed filename generated by Conversion Tools. You do not normally author shaders — you pick a base shader plus flavours in SCS Blender Tools, set attributes, textures and UVs, export the middle format, and Conversion Tools emits the game files. Get one link in that chain wrong and you get the famous pink checker, a chrome dashboard, or black textures on Linux.</p>
@@ -4804,7 +4846,7 @@ usage tsnormal                 # normal map -&gt; ATI2 (or R16G16 if png + nocom
 
 <!-- 31 MAP EDITOR DEEP DIVE -->
 <section class="chapter" id="map-editor-deep" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 31</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 31</div>
   <div class="ch-num">CHAPTER 31</div>
   <h2>Map editor: the deep dive</h2>
   <p class="standfirst">Chapter 8 covers the basics; this is the working mapper's chapter. The editor is built into both games, the world is cut into 4000×4000&nbsp;m <strong>sectors</strong>, <strong>prefabs</strong> carry the function (companies, fuel, interchanges), and navigation is <em>derived</em> from prefab AI curves — which is why one reversed prefab breaks the GPS for a whole town.</p>
@@ -4905,7 +4947,7 @@ usage tsnormal                 # normal map -&gt; ATI2 (or R16G16 if png + nocom
 
 <!-- 32 TRAFFIC & AI -->
 <section class="chapter" id="traffic-ai" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 32</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 32</div>
   <div class="ch-num">CHAPTER 32</div>
   <h2>Traffic &amp; AI</h2>
   <p class="standfirst">Traffic is layered, and each layer answers a different question: <code>traffic_data.sii</code> sets the global caps and behaviour, storage files decide <em>what can spawn</em>, AI vehicle defs describe each vehicle, and lane/density rules decide <em>where and when</em>. Mod the wrong layer and nothing happens — or everything gridlocks.</p>
@@ -4979,7 +5021,7 @@ usage tsnormal                 # normal map -&gt; ATI2 (or R16G16 if png + nocom
 
 <!-- 33 ECONOMY & JOBS -->
 <section class="chapter" id="economy-jobs" data-game="both" data-type="guide">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 33</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 33</div>
   <div class="ch-num">CHAPTER 33</div>
   <h2>Economy &amp; jobs</h2>
   <p class="standfirst">The economy is mostly one file — <code>def/economy_data.sii</code> — and one winner: two economy mods don't merge, the higher one silently replaces the other. Job generation then layers skills, company cargo lists and city discovery on top.</p>
@@ -5038,7 +5080,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 34 UI & DASHBOARD -->
 <section class="chapter" id="ui-dashboard" data-game="both" data-type="guide">
-  <div class="crumb">Accessories, lights &amp; UI <span class="csep">›</span> Chapter 34</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 34</div>
   <div class="ch-num">CHAPTER 34</div>
   <h2>UI &amp; dashboard modding</h2>
   <p class="standfirst">Dashboard, GPS and Route Advisor are UI scripts driven by numeric IDs — and the IDs are <strong>context-bound</strong>. The same number means different things on the dashboard, in the adviser and on the pause screen, which is the root of most “my gauge is always visible / crashes” reports.</p>
@@ -5098,7 +5140,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 35 WEATHER & CLIMATE -->
 <section class="chapter" id="weather-climate" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 35</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 35</div>
   <div class="ch-num">CHAPTER 35</div>
   <h2>Weather &amp; climate</h2>
   <p class="standfirst">Weather is a set of <strong>sun profiles</strong>: for each climate, a “nice” and a “bad” profile bound to sun elevation, blended between neighbours as the day turns. Season and graphics mods rewrite those profiles wholesale — which is why exactly one weather suite can win.</p>
@@ -5143,7 +5185,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 36 CONVOY & MULTIPLAYER -->
 <section class="chapter" id="convoy-mp" data-game="both" data-type="guide">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 36</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 36</div>
   <div class="ch-num">CHAPTER 36</div>
   <h2>Convoy &amp; multiplayer</h2>
   <p class="standfirst">Two different worlds share the road: <strong>Convoy</strong>, SCS's official multiplayer where mods must match unless the author opts out, and <strong>TruckersMP</strong>, an unofficial launcher with its own rules where most <code>.scs</code> mods simply don't run. Modding for one tells you little about the other.</p>
@@ -5184,7 +5226,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 37 PUBLISHING -->
 <section class="chapter" id="publishing" data-game="both" data-type="guide">
-  <div class="crumb">Tools, packing &amp; publishing <span class="csep">›</span> Chapter 37</div>
+  <div class="crumb">Tools <span class="csep">›</span> Chapter 37</div>
   <div class="ch-num">CHAPTER 37</div>
   <h2>Publishing &amp; supporting your mod</h2>
   <p class="standfirst">Chapter 2 introduced the manifest and Workshop; this is the release chapter — standalone packaging, Workshop versioning per game patch, the SCS Forum's free-mods rules, and the update routine that keeps subscribers unbroken when SCS ships 1.63.</p>
@@ -5246,7 +5288,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 38 ACCESSORY LOGIC DEEP -->
 <section class="chapter" id="accessory-logic" data-game="both" data-type="guide">
-  <div class="crumb">Defs &amp; data <span class="csep">›</span> Chapter 38</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 38</div>
   <div class="ch-num">CHAPTER 38</div>
   <h2>Accessory logic: why parts vanish</h2>
   <p class="standfirst">Chapter 6 introduced accessories; this is the compatibility engine underneath them. Most “my part is invisible” bugs are not model bugs — they are <code>suitable_for</code>, <code>require</code>, <code>defaults</code> and <code>price</code> doing exactly what the def told them to do.</p>
@@ -5308,7 +5350,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 39 VARIANT LOOK LOD -->
 <section class="chapter" id="variant-look-lod" data-game="both" data-type="guide">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 39</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 39</div>
   <div class="ch-num">CHAPTER 39</div>
   <h2>Variants, looks, LODs, collision &amp; shadows</h2>
   <p class="standfirst">The model-system layer between Blender (Chapter 25) and a working truck: why a model vanishes at distance, fights its own shadow, crashes mirrors, or shows the wrong paint.</p>
@@ -5359,7 +5401,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 40 PAINT WHEELS PLATES -->
 <section class="chapter" id="paint-wheels-plates" data-game="both" data-type="guide">
-  <div class="crumb">Paint, materials &amp; textures <span class="csep">›</span> Chapter 40</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 40</div>
   <div class="ch-num">CHAPTER 40</div>
   <h2>Paint system, wheels &amp; license plates</h2>
   <p class="standfirst">Chapter 9 covers skins; this is the paint-job <em>system</em> underneath — airbrush vs colormask vs flipflake — plus the separate wheel/tire/rim accessory classes and per-country plates.</p>
@@ -5422,7 +5464,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 41 TRAILER CHAINS RIGID HEAVY -->
 <section class="chapter" id="trailer-chains" data-game="both" data-type="guide">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 41</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 41</div>
   <div class="ch-num">CHAPTER 41</div>
   <h2>Trailer chains, rigids &amp; special transport</h2>
   <p class="standfirst">Chapter 22 covers trailers end to end; this chapter is the multi-unit end of it — doubles, B-doubles, triples, HCT, dollies, rigid/BDF trucks, and why Special Transport jobs can't be forced into the normal market.</p>
@@ -5467,7 +5509,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 42 LOCALIZATION TOKENS FONTS RADIO -->
 <section class="chapter" id="localization-tokens" data-game="both" data-type="guide">
-  <div class="crumb">Defs &amp; data <span class="csep">›</span> Chapter 42</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 42</div>
   <div class="ch-num">CHAPTER 42</div>
   <h2>Localization, unit tokens, fonts &amp; radio</h2>
   <p class="standfirst">The naming layer every mod touches: translated strings with no English safety net, the 12-character token rule that silently breaks unit names, MSDF fonts, and radio/GPS-voice recipes.</p>
@@ -5520,7 +5562,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 43 HASHFS PACKING VALIDATION -->
 <section class="chapter" id="hashfs-packing" data-game="both" data-type="guide">
-  <div class="crumb">Tools, packing &amp; publishing <span class="csep">›</span> Chapter 43</div>
+  <div class="crumb">Tools <span class="csep">›</span> Chapter 43</div>
   <div class="ch-num">CHAPTER 43</div>
   <h2>HashFS packing, manifest deep &amp; Workshop validation</h2>
   <p class="standfirst">Chapters 1, 2 and 37 cover the basics; this is the packing layer that breaks old advice — HashFS v2, DLC-conditional mounts, and the validation codes that block Workshop uploads.</p>
@@ -5641,7 +5683,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 44 CONSOLE LAUNCH SAVE CONTROLS -->
 <section class="chapter" id="console-saves-controls" data-game="both" data-type="guide">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 44</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 44</div>
   <div class="ch-num">CHAPTER 44</div>
   <h2>Console, launch options, saves &amp; controls</h2>
   <p class="standfirst">The support-and-diagnosis toolkit that pairs with game.log (Chapter 20): cvars, launch flags, beta branches, save/profile structure, force-feedback tuning, and VR.</p>
@@ -5686,7 +5728,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 45 TELEMETRY PLUGINS -->
 <section class="chapter" id="telemetry-plugins" data-game="both" data-type="guide">
-  <div class="crumb">Tools, packing &amp; publishing <span class="csep">›</span> Chapter 45</div>
+  <div class="crumb">Tools <span class="csep">›</span> Chapter 45</div>
   <div class="ch-num">CHAPTER 45</div>
   <h2>Telemetry SDK, plugins &amp; external tools</h2>
   <p class="standfirst">The only official external API: how dashboard apps, external GPS, motion rigs and custom input devices talk to the game — and the rules that keep a plugin from crashing it.</p>
@@ -5719,7 +5761,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 46 SIGNS FERRIES LIVING MAP -->
 <section class="chapter" id="signs-ferries-map" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 46</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 46</div>
   <div class="ch-num">CHAPTER 46</div>
   <h2>Signs, ferries, tolls &amp; the living map</h2>
   <p class="standfirst">The map systems Chapters 8, 31 and 35 only touched: generated signs, ferry/train links, borders, vegetation and terrain, water, skybox/climate binding, and garage/company visuals.</p>
@@ -5764,7 +5806,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 47 CONVERTERPIX VERSION MATRIX -->
 <section class="chapter" id="converterpix-versions" data-game="both" data-type="guide">
-  <div class="crumb">Tools, packing &amp; publishing <span class="csep">›</span> Chapter 47</div>
+  <div class="crumb">Tools <span class="csep">›</span> Chapter 47</div>
   <div class="ch-num">CHAPTER 47</div>
   <h2>ConverterPIX &amp; the version matrix</h2>
   <p class="standfirst">Chapter 25 is the Blender workshop; this is the import side and the tool-version trap — which converter, which fork, and why the wiki lags the game.</p>
@@ -5799,7 +5841,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 48 PROFILE SAVE CONFIG -->
 <section class="chapter" id="profile-config" data-game="both" data-type="guide">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 48</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 48</div>
   <div class="ch-num">CHAPTER 48</div>
   <h2>Profile, save &amp; config files</h2>
   <p class="standfirst">Mods live in <code>mod/</code>; everything about <em>you</em> — saves, controls, settings, shifter patterns, the record of mods the game has seen — lives in the profile tree. This chapter is the map of that tree, verified file by file from real ATS and ETS2 profile sets, and the safety rule that goes with it.</p>
@@ -5888,7 +5930,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 49 POINTS OF INTEREST -->
 <section class="chapter" id="points-of-interest" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 49</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 49</div>
   <div class="ch-num">CHAPTER 49</div>
   <h2>Points of interest: secret roads, tracks &amp; landmarks</h2>
   <p class="standfirst">The other map hiding inside both games: secret roads that never show on the route advisor, race tracks behind tunnels and gas stations, amusement piers, theatres, plazas, malls, stadiums, museums, dams, bridges, viewpoints and easter eggs — with the state or country, nearest town and DLC you need for each. Researched 15 December 2026.</p>
@@ -6135,7 +6177,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 50 DEV CONSOLE COMMANDS -->
 <section class="chapter" id="dev-console" data-game="both" data-type="guide">
-  <div class="crumb">Tools, packing &amp; publishing <span class="csep">›</span> Chapter 50</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 50</div>
   <div class="ch-num">CHAPTER 50</div>
   <h2>Developer console commands: everything explained</h2>
   <p class="standfirst">The full bench toolkit in one place: glass debugging, interior shadows, collision boxes, wireframe, the free camera, time/weather/traffic control, map-editor commands and the rescue commands — what each one does, what values it takes, and what to set it back to when you are done. Chapter 44 covers enabling the console and where cvars are stored; this chapter is what to type once it is open.</p>
@@ -6286,7 +6328,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 51 OPEN QUESTIONS & SOURCES -->
 <section class="chapter" id="open-questions" data-game="both" data-type="guide">
-  <div class="crumb">Tools, packing &amp; publishing <span class="csep">›</span> Chapter 51</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 51</div>
   <div class="ch-num">CHAPTER 51</div>
   <h2>Open questions, community &amp; sources</h2>
   <p class="standfirst">What this library could not verify — stated plainly, so you know where the map ends.</p>
@@ -6590,7 +6632,7 @@ g_force_economy_reset 0</pre></div>
 </section>
 <!-- 52 INTERNAL NAMES -->
 <section class="chapter" id="internal-names" data-game="both" data-type="census">
-  <div class="crumb">Defs &amp; data <span class="csep">›</span> Chapter 52</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 52</div>
   <div class="ch-num">CHAPTER 52</div>
   <h2>Reference: SCS internal names (ATS &amp; ETS2)</h2>
   <p class="standfirst">Compiled 2026-12-20 from extracted base game files (VM copies of the PC extraction, snapshot dated 2026-10-03); updated 2026-12-21 with the post-1.62 census, which read the two DLC extractions merged into the PC trees after October — the Coaches DLC defs (extracted 2026-12-02) and the RAM &amp; Dodge pack defs (extracted 2026-12-18). Ground truth is the def trees in the extracted <code>def</code> archives; every list below was generated directly from those files and count-checked.</p>
@@ -6753,7 +6795,7 @@ g_force_economy_reset 0</pre></div>
 </section>
 <!-- 53 MOD INTERNAL NAMES -->
 <section class="chapter" id="mod-internal-names" data-game="both" data-type="census">
-  <div class="crumb">Defs &amp; data <span class="csep">›</span> Chapter 53</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 53</div>
   <div class="ch-num">CHAPTER 53</div>
   <h2>Reference: mod truck internal names</h2>
   <p class="standfirst">A census of the internal names mod trucks use in ATS and ETS2 — the companion to <a href="#internal-names">Chapter 52</a>, which covers the SCS stock names. Where Chapter 52 is the stock census, this chapter is the mod census: 745 names in one alphabet, both games together.</p>
@@ -7625,7 +7667,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 54 EVENT TRAILERS & JOBS -->
 <section class="chapter" id="event-trailers-jobs" data-game="both" data-type="guide">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 54</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 54</div>
   <div class="ch-num">CHAPTER 54</div>
   <h2>Event trailers &amp; jobs: World of Trucks specials</h2>
   <p class="standfirst">World of Trucks events run on three kinds of trigger — holidays, map releases and one-offs — and are wired very differently underneath: the holiday events are the ones that bring bespoke trailers and cargoes, while the map-release events mostly reuse the stock game.</p>
@@ -7702,7 +7744,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 55 MAP MOD ANATOMY -->
 <section class="chapter" id="map-mod-anatomy" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 55</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 55</div>
   <div class="ch-num">CHAPTER 55</div>
   <h2>Map mod anatomy: sectors below, defs above</h2>
   <p class="standfirst">How a map mod is actually built: a module header, five-file sectors holding the placed geometry, and the def vocabulary everything in those sectors refers to by name. Field note, 21 December 2026.</p>
@@ -7718,7 +7760,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 56 CITIES & COMPANIES -->
 <section class="chapter" id="cities-companies" data-game="both" data-type="census">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 56</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 56</div>
   <div class="ch-num">CHAPTER 56</div>
   <h2>Cities &amp; companies: the def side of the map</h2>
   <p class="standfirst">How much of a city lives in defs versus baked into the sectors: city paperwork, country units, company wiring across four files that must agree, and directional ferries. Field note, 21 December 2026.</p>
@@ -7733,7 +7775,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 57 MAP DLC STAGING -->
 <section class="chapter" id="map-dlc-staging" data-game="both" data-type="census">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 57</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 57</div>
   <div class="ch-num">CHAPTER 57</div>
   <h2>Map DLC staging: scaffolding leaks, cities don&rsquo;t</h2>
   <p class="standfirst">Whether SCS leaves def-side fingerprints of unreleased maps in the base files — the scaffolding/content split, caught in the October 2026 extraction. Field note, 21 December 2026.</p>
@@ -7748,7 +7790,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 58 DDS TEXTURES -->
 <section class="chapter" id="dds-textures" data-game="both" data-type="guide">
-  <div class="crumb">Paint, materials &amp; textures <span class="csep">›</span> Chapter 58</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 58</div>
   <div class="ch-num">CHAPTER 58</div>
   <h2>DDS textures: the container is the contract</h2>
   <p class="standfirst">Every container variant the games actually use — legacy DXT versus DX10 headers, BC1–BC5, the R8 window-mask format and the uncompressed cargo-icon canvas — and the byte-level rules that have cost a rebuild each. Field note, 21 December 2026, bench-verified.</p>
@@ -7768,7 +7810,7 @@ g_force_economy_reset 0</pre></div>
 
 <!-- 59 TOBJ FILES -->
 <section class="chapter" id="tobj-files" data-game="both" data-type="guide">
-  <div class="crumb">Paint, materials &amp; textures <span class="csep">›</span> Chapter 59</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 59</div>
   <div class="ch-num">CHAPTER 59</div>
   <h2>TOBJ files: the texture&rsquo;s instruction sheet</h2>
   <p class="standfirst">The small files that steer every texture: text versus binary forms, the real flag vocabulary, what Conversion Tools do with them, and the broken-override traps. Field note, 21 December 2026, bench-verified.</p>
@@ -7802,7 +7844,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 60 LIGHT & SKY -->
 <section class="chapter" id="light-and-sky" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 60</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 60</div>
   <div class="ch-num">CHAPTER 60</div>
   <h2>Light &amp; sky: a day is a table, not a clock</h2>
   <p class="standfirst">Skyboxes, weather defs and how a day is assembled from sun-elevation tables on a fixed summer-solstice calendar. Field note, 21 December 2026, file-verified from stock defs.</p>
@@ -7825,7 +7867,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 61 WORLD DRESSING -->
 <section class="chapter" id="world-dressing" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 61</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 61</div>
   <div class="ch-num">CHAPTER 61</div>
   <h2>The world&rsquo;s dressing: vegetation, roads, terrain and the rest</h2>
   <p class="standfirst">Trees, grass, roads, terrain and everything else that dresses the world: what def describes it, what model it points at, and how it gets into the world. Field note, 21 December 2026.</p>
@@ -7845,7 +7887,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 62 PMA ANIMATIONS -->
 <section class="chapter" id="pma-animations" data-game="both" data-type="guide">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 62</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 62</div>
   <div class="ch-num">CHAPTER 62</div>
   <h2>PMA animations: the clip belongs to a skeleton, and the file says which</h2>
   <p class="standfirst">One clip, one skeleton: what a .pma stores, how defs bind clips to rigs, and the skeleton hash at bytes 12–15 that tells you which rig a clip was authored on. Field note, 21 December 2026, file- and bench-verified.</p>
@@ -7860,7 +7902,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 63 PMD/PMG ANATOMY -->
 <section class="chapter" id="pmd-pmg-anatomy" data-game="both" data-type="guide">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 63</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 63</div>
   <div class="ch-num">CHAPTER 63</div>
   <h2>PMD/PMG anatomy: one name, two files, and the missing-default trap</h2>
   <p class="standfirst">The descriptor, the geometry and the collision file: what lives in each part of a model, how looks and variants are selected, and the missing-default rule behind a whole class of crashes. Field note, 21 December 2026, file-verified with bench cases.</p>
@@ -7879,7 +7921,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 64 PREFAB ANATOMY -->
 <section class="chapter" id="prefab-anatomy" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 64</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 64</div>
   <div class="ch-num">CHAPTER 64</div>
   <h2>Prefab anatomy: the PPD is the junction&rsquo;s brain</h2>
   <p class="standfirst">The map&rsquo;s compiled unit: nodes, nav curves, spawns and triggers baked into the PPD, the descriptor that pairs it with a model — and the collision answer. Field note, 21 December 2026.</p>
@@ -7896,7 +7938,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 65 TRAFFIC SYSTEM -->
 <section class="chapter" id="traffic-system" data-game="both" data-type="guide">
-  <div class="crumb">Maps, world &amp; traffic <span class="csep">›</span> Chapter 65</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 65</div>
   <div class="ch-num">CHAPTER 65</div>
   <h2>Traffic: who is on the road, and why</h2>
   <p class="standfirst">Five layers of defs over the nav graph: what spawns, where, how much, and how fast it may go — and the honest line between what a traffic mod can promise and what lives in the engine. Field note, 21 December 2026.</p>
@@ -7912,7 +7954,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 66 THE ECONOMY -->
 <section class="chapter" id="economy-system" data-game="both" data-type="census">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 66</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 66</div>
   <div class="ch-num">CHAPTER 66</div>
   <h2>The economy: how freight is born, priced and paid</h2>
   <p class="standfirst">How freight is born, priced and paid: the one price list, the cargo table, the company graph the generator walks, and the reasons a cargo can exist in the game yet never be offered to you. Field note, 21 December 2026.</p>
@@ -7941,7 +7983,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 67 THE CONVERSION BIBLE -->
 <section class="chapter" id="conversion-bible" data-game="both" data-type="guide">
-  <div class="crumb">Conversion <span class="csep">›</span> Chapter 67</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 67</div>
   <div class="ch-num">CHAPTER 67</div>
   <h2>Converting between ATS and ETS2 — and into Road Trip and Coaches</h2>
   <p class="standfirst">One engine, two vocabularies: the conversion checklist in both directions, the dealership trap, and what it takes to turn an old car into a Road Trip car and an old bus into a Coaches coach. Field note, 21 December 2026.</p>
@@ -8046,7 +8088,7 @@ trilinear                   trilinear</pre></div>
   <nav class="prevnext"><a class="pn prev" href="#economy-system">← 66 · The economy: how freight is born, priced and paid</a><a class="pn next" href="#stock-path-shadowing">68 · Stock-path shadowing: when your copy becomes the game&rsquo;s file →</a></nav>
 </section>
 <section class="chapter" id="stock-path-shadowing" data-game="both" data-type="field note">
-  <div class="crumb">Diagnosing &amp; fixing <span class="csep">›</span> Chapter 68</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 68</div>
   <div class="ch-num">CHAPTER 68</div>
   <h2>Stock-path shadowing: when your copy becomes the game&rsquo;s file</h2>
   <p class="standfirst">The game&rsquo;s virtual filesystem has one rule with long reach: a file inside a mod at a path the stock game also uses is the file the game serves — for every truck, trailer and menu in the session, not just the mod&rsquo;s own. This chapter is that rule, its three shapes, and the bench cases that taught it, ending in the census that finds stock-path files in your own pack before your users&rsquo; logs do.</p>
@@ -8098,7 +8140,7 @@ trilinear                   trilinear</pre></div>
 
 <!-- 69 INTERIOR GLASS & RAIN -->
 <section class="chapter" id="interior-glass-rain" data-game="both" data-type="guide">
-  <div class="crumb">Paint, materials &amp; textures <span class="csep">›</span> Chapter 69</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 69</div>
   <div class="ch-num">CHAPTER 69</div>
   <h2>Interior glass &amp; rain: the drop system, layer by layer</h2>
   <p class="standfirst">Rain on the inside of the windshield is not one feature but five layers stacked: a config switch, a material, the pane defs and their geometry, the wiper coupling between defs, clips and bones, and the openable-window masks. Every &ldquo;no rain&rdquo; case on this bench failed at exactly one layer, and each layer leaves its own evidence. This chapter maps the system end to end, dates what the 1.53&rarr;1.56 rework actually changed, states the centre-bone rule at its proven strength — no stronger — and ends with the audit checklist in load order. System research, 22 December 2026, from a census of the files held on this bench.</p>
@@ -8187,7 +8229,7 @@ trilinear                   trilinear</pre></div>
 </section>
 <!-- 70 FLARE & LIGHTING -->
 <section class="chapter" id="flare-lighting" data-game="both" data-type="census">
-  <div class="crumb">Accessories, lights &amp; UI <span class="csep">›</span> Chapter 70</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 70</div>
   <div class="ch-num">CHAPTER 70</div>
   <h2>Flare &amp; lighting: the flare system end to end</h2>
   <p class="standfirst">A vehicle flare is three things bound by name — a locator in a model, a hookup unit in <code>unit/hookup/vehicle/flare/</code>, and a sprite model wearing an <code>eut2.flare</code> material — plus a fourth thing it is not: the lit lens, which belongs to the lamp-mask system. Most flare bugs are a break in exactly one of those layers. This chapter censuses every stock flare unit in both games, decodes the suffix grammar stock uses to switch sprite and cast light independently, and ends with the failure modes this bench has already paid for. System research, 22 December 2026.</p>
@@ -8469,7 +8511,7 @@ vehicle_bulb_type_incandescent.sui:  state_change_duration: 0.083   # "Incandesc
 
 <!-- 71 DASHBOARD UI IDS -->
 <section class="chapter" id="dashboard-ui-ids" data-game="both" data-type="census">
-  <div class="crumb">Accessories, lights &amp; UI <span class="csep">›</span> Chapter 71</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 71</div>
   <div class="ch-num">CHAPTER 71</div>
   <h2>Dashboard UI IDs: every element, its type, and what breaks</h2>
   <p class="standfirst">A dashboard computer display is four layers bound by path and by ID — and the engine binds live truck data to screen elements by the numeric <code>id:</code> attribute alone. This chapter censuses every dashboard element ID in both games: the screens that frame a dashboard, the value fields, the bars, the gauges and the show/hide icons, each with the element class the engine expects and whether any file held on this bench actually exercises it. It generalises the bench&rsquo;s 1070/1075 fixes into the full rule — <em>all twelve</em> <code>X+5</code> partner IDs are obsolete since 1.49 — proves the bar-scaling invariant from eleven healthy specimens, and corrects one piece of this bench&rsquo;s own lore about <code>dashboard_color</code>. System research, 22 December 2026.</p>
@@ -8791,7 +8833,7 @@ ui::text : 025fea8313 {
 </section>
 
 <section class="chapter" id="used-trucks-market" data-game="both" data-type="census">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 72</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 72</div>
   <div class="ch-num">CHAPTER 72</div>
   <h2>Used trucks &amp; the market: the fourth preset pool</h2>
   <p class="standfirst">The used-truck dealer added in game 1.49 does not draw from the dealer or company presets — it reads a fourth preset pool of its own, <code>def/vehicle/truck_used/&lt;brand&gt;/</code>, that this bench&rsquo;s banked three-pool check never mentioned. <em>[Annotated 23 December 2026: the assortment also draws from the dealer pool — see the correction note at the end of this chapter.]</em> This chapter censuses all four pools in both games, proves that no eligibility flag exists anywhere in the stock defs, verifies Cameron&rsquo;s finding that the International 9900i is used-only, and draws the honest line where the defs end: condition, star rating and asking price are generated by the engine at listing time, from parameters no def exposes. System research, 22 December 2026.</p>
@@ -9016,7 +9058,7 @@ ui::text : 025fea8313 {
 
 <!-- 73 LOCALIZATION STRING SYSTEM -->
 <section class="chapter" id="localization-string-system" data-game="both" data-type="census">
-  <div class="crumb">Defs &amp; data <span class="csep">›</span> Chapter 73</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 73</div>
   <div class="ch-num">CHAPTER 73</div>
   <h2>Localization &amp; @@tokens@@: the string system</h2>
   <p class="standfirst">A display string in a def is either a literal or a lookup: <code>name: "@@cn_milk@@"</code> shows whatever the active locale&rsquo;s string database holds for the key <code>cn_milk</code>, substituted at display time — and if the key does not resolve, the raw <code>@@&hellip;@@</code> is what the player sees, with no log line to warn anyone. This chapter censuses every token reference in both stock def trees — 81,177 well-formed occurrences, 11,900 distinct keys, in 72,056 files — maps where the strings actually live, and ends with the bench failure census that made this system impossible to ignore: hundreds of display names wrapped in <code>@@&hellip;@@</code> as if the delimiters were quotation marks. System research, 22 December 2026.</p>
@@ -9277,7 +9319,7 @@ ferry_data: ferry.salt_mine_b   { ferry_name: "LA-83"    ferry_name_localized: "
 </section>
 <!-- 74 PAINT & SKIN INTERNALS -->
 <section class="chapter" id="paint-skin-internals" data-game="both" data-type="guide">
-  <div class="crumb">Paint, materials &amp; textures <span class="csep">›</span> Chapter 74</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 74</div>
   <div class="ch-num">CHAPTER 74</div>
   <h2>Paint &amp; skin internals: the paint job system end to end</h2>
   <p class="standfirst">A paint job is a def unit plus, optionally, one texture — and the def does not point at the vehicle: the folder does. Colour is four slots, not one; accessories are painted by a second, simpler unit class whose coverage fails silently; and the vehicle side is a material, not a def. This chapter maps the whole system — the def anatomy and field census, the complete stock folder map, the mask channel system, airbrush paints, <code>alternate_uvset</code> and the <code>.altuv</code> material flavour, the <code>eut2.truckpaint</code> automat family, accessory overrides, skin-pack structure, and the mechanical-vs-re-author split for old packs — from a census of both games&rsquo; stock trees and two complete mod paint systems read file by file. System research, 22 December 2026.</p>
@@ -9546,7 +9588,7 @@ def/vehicle/truck/kenworth.w900/paint_job/accessory/900_tp1_a.sii &larr; .ovr bl
 
 <!-- 75 REFLECTION SYSTEM -->
 <section class="chapter" id="reflection-system" data-game="both" data-type="guide">
-  <div class="crumb">Paint, materials &amp; textures <span class="csep">›</span> Chapter 75</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 75</div>
   <div class="ch-num">CHAPTER 75</div>
   <h2>The reflection system: materials, cube maps and the shadow copy</h2>
   <p class="standfirst">A reflection is a texture slot, not a def: a material names a shared cube map under <code>material/environment/</code>, and four attributes tune how that cube lands on the surface. Because the folder is one global namespace, a broken or stale copy at a stock path in any active pack serves — or breaks — every material in the session that names it. This chapter censuses the whole family from both directions, decodes how automats consume it, keeps the static-versus-dynamic question at exactly the labels the files support, and writes up whole the legacy text-tobj fault class, the Sun Valley trap, and the one loose thread the sweep deliberately left alone. System research, 22 December 2026.</p>
@@ -9780,7 +9822,7 @@ trilinear</pre>
 
 <!-- 76 SOUND BANKS & EVTS -->
 <section class="chapter" id="sound-banks-evts" data-game="both" data-type="guide">
-  <div class="crumb">Sound <span class="csep">›</span> Chapter 76</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 76</div>
   <div class="ch-num">CHAPTER 76</div>
   <h2>Sound banks &amp; EVTS: the bank, its dictionary and its event table</h2>
   <p class="standfirst">A sound in these games is an event inside a compiled FMOD bank, addressed by path — and almost every way that address can break fails silently. This chapter is the file-system and def-side half of sound: what a bank is, what its <code>.guids</code> dictionary actually does, how the bank&rsquo;s own EVTS event table gives the only trustworthy census of its contents, and how the four-link chain from engine def to audible event breaks at each link. System research, 22 December 2026.</p>
@@ -10015,7 +10057,7 @@ sounds[]: "remote|&hellip;/sound_engine_rm.soundref"</pre>
 
 <!-- 77 READING THE GAME.LOG: THE ERROR TAXONOMY -->
 <section class="chapter" id="gamelog-taxonomy" data-game="both" data-type="census">
-  <div class="crumb">Diagnosing &amp; fixing <span class="csep">›</span> Chapter 77</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 77</div>
   <div class="ch-num">CHAPTER 77</div>
   <h2>Reading the game.log: the error taxonomy</h2>
   <p class="standfirst">A game.log is never &ldquo;clean&rdquo; because it has no red lines: a completely healthy fresh profile produces 32 errors and 158 warnings with nothing at fault. This chapter classifies every error and warning family this bench has censused — 69 class entries in six bands, from crash-predicting to pure noise to the faults that print no line at all — rates each by its consequence rather than its tag, names the classes whose wording actively misleads, and gives the reading protocol that separates a session&rsquo;s real signal from its noise floor. System research, 23 December 2026.</p>
@@ -10215,7 +10257,7 @@ sounds[]: "remote|&hellip;/sound_engine_rm.soundref"</pre>
 
 <!-- 78 DYNAMIC CARGO SHAPES -->
 <section class="chapter" id="dynamic-cargo-shapes" data-game="both" data-type="census">
-  <div class="crumb">Trucks, trailers &amp; cargo <span class="csep">›</span> Chapter 78</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 78</div>
   <div class="ch-num">CHAPTER 78</div>
   <h2>Dynamic cargo shapes: the pile mesh inside the trailer body</h2>
   <p class="standfirst">The heap that visibly fills a grain hopper or chip van during dynamic loading is not a def, an effect or a separate model: it is a set of pieces inside the body PMG, in parts named <code>dc_comp0</code>, <code>dc_comp1</code>, &hellip; — rigid tessellated shells of the body&rsquo;s interior fill volume, wearing a placeholder material the engine re-skins with the cargo&rsquo;s own at runtime. Nothing in any def names these parts, which is exactly why no def edit can add them. This chapter censuses which stock bodies carry the mesh and which do not, states the three-term eligibility rule the engine evaluates, and gives the transplant verdict — with the first transplant, Shaw&rsquo;s bench&rsquo;s Jetco v4.0, awaiting its in-game test. System research, 23 December 2026.</p>
@@ -10317,7 +10359,7 @@ sounds[]: "remote|&hellip;/sound_engine_rm.soundref"</pre>
 
 <!-- 79 PMG VERTEX FORMATS & THE PHANTOM -->
 <section class="chapter" id="pmg-vertex-formats" data-game="both" data-type="census">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 79</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 79</div>
   <div class="ch-num">CHAPTER 79</div>
   <h2>PMG vertex formats &amp; the Phantom: the texcoord_mask routing table</h2>
   <p class="standfirst">A PMG piece declares its own vertex format in a 100-byte piece record — and one field in that record, <code>texcoord_mask</code>, is not the bitmask its name suggests. It is a channel&rarr;stream routing table: eight packed nibbles saying which UV stream feeds which texture channel. The export pipeline writes it correctly by construction, which is why a quarter-million censused pieces contain zero examples of the fault it can carry — and why the one live specimen, found by Felix and Shaw Harvey in their Phantom Trailer, needed a hand edit after export, converted perfectly clean in ConverterPIX, and rendered garbage in game until exactly two descriptor bytes were fixed. System research, 23 December 2026.</p>
@@ -10477,7 +10519,7 @@ sounds[]: "remote|&hellip;/sound_engine_rm.soundref"</pre>
 
 <!-- 80 SMOKE & PARTICLES -->
 <section class="chapter" id="smoke-particles" data-game="both" data-type="census">
-  <div class="crumb">Accessories, lights &amp; UI <span class="csep">›</span> Chapter 80</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 80</div>
   <div class="ch-num">CHAPTER 80</div>
   <h2>Smoke &amp; particles: the system end to end</h2>
   <p class="standfirst">Every particle in ATS/ETS2 — wheel spray, chimney smoke, cargo dust, exhaust smoke — runs through one four-link chain of names, and none of it lives in <code>def/</code>. This chapter walks the chain link by link, settles the gate question Felix&rsquo;s bench posed (why one particle set self-emits at a locator and another, at the same locator, emits nothing and logs nothing), proves from an exhaustive census that no def-side mechanism can make exhaust smoke respond to throttle or load — the only working route is a telemetry plugin — and corrects its own census where the genuine stock <code>unit/</code> trees, held all along, supersede the pack-carried copies the first pass rested on. System research, 23 December 2026.</p>
@@ -10594,7 +10636,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
 </section>
 
 <section class="chapter" id="save-anatomy" data-game="both" data-type="census">
-  <div class="crumb">The game around the mods <span class="csep">›</span> Chapter 81</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 81</div>
   <div class="ch-num">CHAPTER 81</div>
   <h2>Save anatomy: ScsC, BSII and the economy unit</h2>
   <p class="standfirst">A profile save is not a settings file: it is one id-pointer graph of more than twenty thousand units, wrapped in an encrypted container whose grammar this bench has now decoded to the exact final byte. This chapter maps the container (ScsC &rarr; AES-256-CBC &rarr; zlib &rarr; BSII v3), states honestly what about it is still unresolved — the 32-byte MAC field, after some fifty failed constructions — censuses all 38 top-level unit types with their roles and touch-verdicts, walks the economy unit field-group by field-group, and prints the twelve tool-safety rules a save editor on this bench follows. System research, 23 December 2026.</p>
@@ -10760,7 +10802,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
 </section>
 
 <section class="chapter" id="packing-internals" data-game="both" data-type="guide">
-  <div class="crumb">Tools, packing &amp; publishing <span class="csep">›</span> Chapter 82</div>
+  <div class="crumb">Tools <span class="csep">›</span> Chapter 82</div>
   <div class="ch-num">CHAPTER 82</div>
   <h2>Packing &amp; the Mod Manager: what the engine actually requires</h2>
   <p class="standfirst">This bench&rsquo;s FINAL2 packing law works — hundreds of cleans stand on it — but it was assembled from incidents, and it never separated <em>what the engine requires</em> from <em>what we do defensively because it once bit us, or because it makes a build identifiable</em>. This chapter makes that separation, rule by rule, against held artifacts — and the headline is a correction of this bench&rsquo;s own earlier framing: of the nine FINAL2 packing rules, exactly <strong>one half-rule</strong> is a proven engine requirement. The rest are a build fingerprint: worth keeping as bench practice, not engine law. The chapter also carries four dated corrections to earlier bench practice, the packing failure taxonomy, and the gap list for the bench&rsquo;s checker. System research, 23 December 2026.</p>
@@ -10952,7 +10994,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
 
 <!-- 83 SOUND-OVERRIDE DRIFT -->
 <section class="chapter" id="sound-override-drift" data-game="both" data-type="field note">
-  <div class="crumb">Sound <span class="csep">›</span> Chapter 83</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 83</div>
   <div class="ch-num">CHAPTER 83</div>
   <h2>Sound-override drift: when a frozen config goes stale</h2>
   <p class="standfirst">A sound pack rarely fails because its banks break. It fails because the <em>configuration</em> it ships — the per-truck <code>sounds[]</code> slot arrays that say which soundref plays for which function — is a copy of the stock configuration as it stood on the day the pack was authored, and the game has since moved. Stock adds a slot; the pack&rsquo;s older copy, sitting at the same path and winning load order, simply never mentions it; the function that slot serves makes no sound. No file is missing, no bank is broken, no log line fires — and the pack&rsquo;s headline sounds (engine, exhaust) are the author&rsquo;s own and keep working, which is why the loss goes unnoticed for years. This chapter censuses the fault across the bench&rsquo;s whole shelf: of the 1,015 held config files where drift can be measured at all, <strong>195 (19.2%) are drifted</strong>, and <strong>35 of 181</strong> config-carrying packs carry it. System research, 23 December 2026.</p>
@@ -11093,7 +11135,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
 
 <!-- 84 PARSER DIVERGENCES -->
 <section class="chapter" id="parser-divergences" data-game="both" data-type="field note">
-  <div class="crumb">Diagnosing &amp; fixing <span class="csep">›</span> Chapter 84</div>
+  <div class="crumb">Guides <span class="csep">›</span> Chapter 84</div>
   <div class="ch-num">CHAPTER 84</div>
   <h2>Two parsers, one file: converter-vs-game divergences</h2>
   <p class="standfirst">Almost every file in a mod is read by at least two parsers that were never reconciled: the converter that produced or checked it, and the game that runs it — sometimes a third, this bench&rsquo;s own tools. This chapter works four legs of divergences between those readers and states three organising findings. <strong>The direction of strictness is not fixed</strong> — sometimes the converter is stricter, sometimes the game, sometimes our own tools are stricter than both. <strong>Severity tracks silence, not error count</strong> — the loud tex_coord flood is the family&rsquo;s least harmful member. And <strong>every proven fault was introduced at a writer boundary</strong> — a hand edit after export, a splice after authoring, a restructure after a freeze, a rename that missed a length field — while single-writer pipeline files measure clean everywhere. One leg solves a standing mystery and the culprit is this bench&rsquo;s own tool; one leg refutes the standing explanation of the CTS 53ft&rsquo;s disclosed fault. System research, 23 December 2026.</p>
@@ -11213,7 +11255,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
 
 <!-- 85 PMC ANATOMY -->
 <section class="chapter" id="pmc-anatomy" data-game="both" data-type="census">
-  <div class="crumb">Models &amp; geometry <span class="csep">›</span> Chapter 85</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 85</div>
   <div class="ch-num">CHAPTER 85</div>
   <h2>Collision: the PMC file and what actually hits what</h2>
   <p class="standfirst">The PMC is the last unmapped binary family in the model set — the collision file that travels beside every PMD/PMG pair and decides what actually hits what. It is now mapped end to end: a 40-byte header with <strong>no magic</strong>, version 6 in every held file, five sections, and a primitive-record grammar that parses <strong>exactly</strong> across the whole corpus — <strong>16,844 records walked, 0 failures</strong>. The primitives are oriented boxes, convex hulls and spheres, plus the advanced-coupling records the trailer-coupling research predicted. There are <strong>no triangle-mesh primitives and no capsules</strong>. And the chapter closes a standing bench case: the Iveco Strator&rsquo;s cabin <code>truck.pmc</code>, long the residual suspect for its photo-mode camera grounding, is read primitive-for-primitive and <strong>discharged</strong> — the lowest exterior primitive sits at normal chassis-rail height and the collision cab is slightly <em>smaller</em> than the visual cab. System research, 23 December 2026.</p>
@@ -11365,7 +11407,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
 
 <!-- 86 UNIT TREE -->
 <section class="chapter" id="unit-tree" data-game="both" data-type="census">
-  <div class="crumb">Defs &amp; data <span class="csep">›</span> Chapter 86</div>
+  <div class="crumb">Documentation <span class="csep">›</span> Chapter 86</div>
   <div class="ch-num">CHAPTER 86</div>
   <h2>The stock unit/ tree: the world behind the hookups</h2>
   <p class="standfirst">This chapter opens with the bench&rsquo;s own oversight, told straight: <strong>genuine stock <code>unit/</code> trees for both games have been held since 14 December 2026</strong> — the Oct-3 extraction zips, mined the day they arrived, then overlooked by the flare census and the smoke report, which worked from pack-carried copies because the def/sound zips lack <code>unit/</code>. The trees were here all along. Re-basing those censuses on genuine stock moves real findings: genuine ATS flare is <strong>104 units, not 84</strong>, and SCS renamed the flare models — current ATS units reference <code>vehicle_*</code> models exclusively, so the old bench rule &ldquo;only <code>uniform_orange</code> is ATS stock&rdquo; <strong>inverts at the unit layer</strong>; the stock particle folder holds <strong>25 wheel sets per game, not 5</strong>; and the tree itself turns out to be a <em>world</em> tree with a vehicle corner — one branch, <code>hookup/</code>, 38 unit types in both games, most of it light sources, signs, movers and cutscenes. The chapter also establishes the travelling trust rule for pack-carried stock copies, and the registry law of this tree: <strong>closed for redefinition, open for coinage</strong>. System research, 23 December 2026.</p>
@@ -11515,7 +11557,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
   <div class="wrap">
     <p><strong>SCS Modding Library</strong> — compiled 14–16 December 2026 from SCS documentation, community sources, and firsthand restoration work, so everyone can learn. Free knowledge, same spirit as free mod repairs: take what helps, fix something old, pass it on.</p>
     <p>Not affiliated with SCS Software. American Truck Simulator and Euro Truck Simulator 2 are trademarks of SCS Software. No locked or paid-mod bypass instructions are included — respect other modders’ work.</p>
-    <p>Library v95 · 23 December 2026 — navigation redesign; chapter content as of v94.</p>
+    <p>Library v96 · 24 December 2026 — reorganised on the SCS wiki&rsquo;s shape, with a new Contribute section; chapter content as of v94.</p>
   </div>
 </footer>
 
@@ -11527,13 +11569,14 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
   var count=document.getElementById('searchCount');
   var noRes=document.getElementById('noResults');
   var gameFilter='all', typeFilter='all';
-  var tocGroups=[].slice.call(document.querySelectorAll('#tocLinks .toc-group'));
+  var tocGroups=[].slice.call(document.querySelectorAll('#tocLinks .toc-group, #tocLinks .toc-div'));
   function setGroupOpen(g,open){
     g.classList.toggle('open',open);
     var head=g.querySelector('.toc-ghead');
     if(head)head.setAttribute('aria-expanded',open?'true':'false');
   }
   tocGroups.forEach(function(g){
+    g.setAttribute('data-defopen',g.classList.contains('open')?'1':'');
     var head=g.querySelector('.toc-ghead');
     if(head)head.addEventListener('click',function(){setGroupOpen(g,!g.classList.contains('open'));});
   });
@@ -11559,7 +11602,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
       var anyVisible=[].slice.call(g.querySelectorAll('a')).some(function(a){return !a.classList.contains('hidden');});
       g.classList.toggle('hidden',!anyVisible);
       if(active){if(anyVisible)setGroupOpen(g,true);}
-      else setGroupOpen(g,i===0);
+      else setGroupOpen(g,g.getAttribute('data-defopen')==='1');
     });
     noRes.style.display=shown?'none':'block';
     count.textContent=active?(shown+' of '+chapters.length+' chapters'):'';
@@ -11595,9 +11638,15 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
             var on=a.getAttribute('href')==='#'+e.target.id;
             a.classList.toggle('active',on);
             if(on){
-              var grp=a.closest('.toc-group');
-              if(grp&&!grp.classList.contains('open')){grp.classList.add('open');var gh=grp.querySelector('.toc-ghead');if(gh)gh.setAttribute('aria-expanded','true');}
-              var toc=a.closest('nav.toc');
+              var anc=a.parentElement;
+              while(anc&&anc.id!=='tocLinks'){
+                if(anc.classList.contains('toc-group')||anc.classList.contains('toc-div')){
+                  anc.classList.add('open');
+                  var gh=anc.querySelector('.toc-ghead');if(gh)gh.setAttribute('aria-expanded','true');
+                }
+                anc=anc.parentElement;
+              }
+              var toc=a.closest('.toc');
               if(toc&&toc.scrollHeight>toc.clientHeight){
                 var top=a.offsetTop,bottom=top+a.offsetHeight;
                 if(top<toc.scrollTop)toc.scrollTop=top-8;
@@ -11608,8 +11657,22 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
         }
       });
     },{rootMargin:'-20% 0px -70% 0px'});
-    chapters.forEach(function(ch){spy.observe(ch);});
+    [].slice.call(document.querySelectorAll('.chapter')).forEach(function(ch){spy.observe(ch);});
   }
+
+
+  // mobile contents drawer
+  var contentsBtn=document.getElementById('contentsBtn');
+  var scrim=document.getElementById('navScrim');
+  function setNav(open){
+    document.body.classList.toggle('nav-open',open);
+    if(contentsBtn)contentsBtn.setAttribute('aria-expanded',open?'true':'false');
+    if(scrim)scrim.hidden=!open;
+  }
+  if(contentsBtn)contentsBtn.addEventListener('click',function(){setNav(!document.body.classList.contains('nav-open'));});
+  if(scrim)scrim.addEventListener('click',function(){setNav(false);});
+  tocLinks.forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<=900)setNav(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
 
   // copy buttons
   [].slice.call(document.querySelectorAll('.copybtn')).forEach(function(btn){
