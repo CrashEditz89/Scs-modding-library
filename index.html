@@ -228,7 +228,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   .hero,.toolbar,footer{margin-left:296px}
   .wrap.layout{margin-left:296px}
   aside.toc{position:fixed;top:0;left:0;width:296px;height:100vh;height:100dvh;max-height:none;
-    border-radius:0;border-top:0;border-bottom:0;border-left:0;z-index:40;padding:18px 14px}
+    border-radius:0;border-top:0;border-bottom:0;border-left:0;z-index:40;padding:18px 14px;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 }
 @media (max-width:900px){
   .contents-btn{display:inline-flex;align-items:center}
@@ -236,11 +237,24 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   .searchbox{flex:1 1 160px}
   .chapter{scroll-margin-top:150px}
   aside.toc{position:fixed;top:0;left:0;width:min(324px,88vw);height:100vh;height:100dvh;max-height:none;
-    border-radius:0;z-index:60;padding:16px 14px;display:none;box-shadow:var(--shadow)}
+    border-radius:0;z-index:60;padding:16px 14px;display:none;box-shadow:var(--shadow);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
   body.nav-open aside.toc{display:block}
   .toc .toc-links{display:block}
 }
 @media (prefers-reduced-motion:reduce){aside.toc{transition:none}}
+
+/* ---------- languages ---------- */
+.langpick{position:relative;flex:none}
+.langpick>summary{list-style:none}
+.langpick>summary::-webkit-details-marker{display:none}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:70;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;display:grid}
+.lang-menu a{color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:6px;font-size:.95rem}
+.lang-menu a:hover{background:var(--surface2)}
+.lang-menu a[aria-current="true"]{font-weight:700}
+.lang-block{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:4px 18px 14px;margin:16px 0}
+.langs{line-height:2}
+.langs a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -274,6 +288,22 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
     </label>
     <span id="searchCount" aria-live="polite"></span>
     <button class="btn ghost" id="clearSearch" type="button">Clear</button>
+    <details class="langpick">
+      <summary class="btn ghost">Language</summary>
+      <div class="lang-menu">
+        <a href="https://crasheditz89.github.io/Scs-modding-library/" target="_blank" rel="noopener" aria-current="true">English (original)</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=en" target="_blank" rel="noopener">Español</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=de&amp;_x_tr_hl=en" target="_blank" rel="noopener">Deutsch</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=fr&amp;_x_tr_hl=en" target="_blank" rel="noopener">Français</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=pl&amp;_x_tr_hl=en" target="_blank" rel="noopener">Polski</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=pt&amp;_x_tr_hl=en" target="_blank" rel="noopener">Português</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=ru&amp;_x_tr_hl=en" target="_blank" rel="noopener">Русский</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=tr&amp;_x_tr_hl=en" target="_blank" rel="noopener">Türkçe</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=it&amp;_x_tr_hl=en" target="_blank" rel="noopener">Italiano</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=cs&amp;_x_tr_hl=en" target="_blank" rel="noopener">Čeština</a>
+        <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=nl&amp;_x_tr_hl=en" target="_blank" rel="noopener">Nederlands</a>
+      </div>
+    </details>
   </div>
   <div class="wrap toolbar-rows">
     <div class="filters">
@@ -421,6 +451,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   <div class="ch-num">CHAPTER 00</div>
   <h2>Start here</h2>
   <p class="standfirst">Pick the path that matches what you want to make. Every path starts the same way: extract the game files for your exact patch and read how SCS did it — the wiki is authoritative but uneven, and some pages are explicitly obsolete.</p>
+  <div class="lang-block">
+    <h3>Read in your language</h3>
+    <p>Machine-translated via Google Translate, made live from the current English page — so the translation never goes stale:</p>
+    <p class="langs"><a href="https://crasheditz89.github.io/Scs-modding-library/" target="_blank" rel="noopener">English (original)</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=en" target="_blank" rel="noopener">Español</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=de&amp;_x_tr_hl=en" target="_blank" rel="noopener">Deutsch</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=fr&amp;_x_tr_hl=en" target="_blank" rel="noopener">Français</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=pl&amp;_x_tr_hl=en" target="_blank" rel="noopener">Polski</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=pt&amp;_x_tr_hl=en" target="_blank" rel="noopener">Português</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=ru&amp;_x_tr_hl=en" target="_blank" rel="noopener">Русский</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=tr&amp;_x_tr_hl=en" target="_blank" rel="noopener">Türkçe</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=it&amp;_x_tr_hl=en" target="_blank" rel="noopener">Italiano</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=cs&amp;_x_tr_hl=en" target="_blank" rel="noopener">Čeština</a> · <a href="https://crasheditz89-github-io.translate.goog/Scs-modding-library/?_x_tr_sl=en&amp;_x_tr_tl=nl&amp;_x_tr_hl=en" target="_blank" rel="noopener">Nederlands</a></p>
+  </div>
   <div class="paths">
     <a class="path" href="#skins"><span class="lvl">Easiest first mod</span><b>Paint a skin</b><span>UV templates, DDS textures, paint-job defs. No 3D modelling needed.</span></a>
     <a class="path" href="#formats"><span class="lvl">Beginner</span><b>Tweak definitions</b><span>Learn .sii/.sui files, folder structure, and how the Mod Manager loads things.</span></a>
@@ -522,6 +557,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   <h2>What's new &amp; corrections</h2>
   <p class="standfirst">Every dated fold and dated correction in this library, newest first. Chapter content is never silently rewritten — when a finding changes, the correction is dated and printed where the original stands.</p>
   <ul class="timeline">
+    <li><span class="v">24 Dec 2026</span><span>Fix · Contents drawer scrolling: on narrow screens the open Contents drawer now scrolls the full chapter tree — an older narrow-screen rule had left the drawer&rsquo;s overflow at visible, so the tree could not be scrolled at all. The desktop sidebar&rsquo;s own scrolling is made explicit in the same pass. New · Languages: a Language option in the toolbar and in Start here reads the library in Español, Deutsch, Français, Polski, Português, Русский, Türkçe, Italiano, Čeština or Nederlands — machine-translated live via Google Translate from the current English page, so translations never go stale. No chapter content changed.</span></li>
     <li><span class="v">24 Dec 2026</span><span>Whole library · Reorganisation (v96): rebuilt on the official SCS Modding Wiki&rsquo;s shape, answering reader feedback that the old grouping felt unintuitive — a persistent sidebar tree, and every chapter re-homed under Guides, Documentation or Tools. New Contribute section, also a reader suggestion: topics and corrections arrive as GitHub issues or pull requests, reviewed before they land, contributors credited by name. Chapter content unchanged.</span></li>
     <li><span class="v">23 Dec 2026</span><span>Whole library · Navigation redesign (v95): grouped contents, section cards, reading trails, search filters, this index. No chapter content changed.</span></li>
     <li><span class="v">23 Dec 2026</span><span><a href="#gamelog-taxonomy">Chapters 77–86</a> · Ten research chapters added: game.log taxonomy, dynamic cargo shapes, PMG vertex formats &amp; the Phantom, smoke &amp; particles, save anatomy, packing &amp; the Mod Manager (corrected), sound-override drift, parser divergences, PMC collision, the stock unit/ tree.</span></li>
