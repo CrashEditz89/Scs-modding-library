@@ -168,7 +168,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 @media (max-width:520px){.toc .toc-links{grid-template-columns:1fr}#searchCount{display:none}}
 
 /* ---------- v95 navigation ---------- */
-.chapter{content-visibility:auto;contain-intrinsic-size:auto 1000px;scroll-margin-top:172px}
+.chapter{scroll-margin-top:172px} /* v96.1 nav fix: content-visibility:auto + contain-intrinsic-size 1000px removed: the 1000px placeholder heights made fragment jumps land whole chapters early */
 .toolbar-rows{padding-bottom:10px}
 .jumpbar{display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:2px 0 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .jumpbar a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:600;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);flex:none}
@@ -209,7 +209,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 }
 
 /* ---------- v96 sidebar ---------- */
-.chapter{scroll-margin-top:124px}
+.chapter{scroll-margin-top:172px}
 .layout{grid-template-columns:minmax(0,1fr)}
 .contents-btn{display:none;flex:none}
 .nav-scrim{position:fixed;inset:0;background:rgba(8,14,20,.48);z-index:55}
@@ -557,6 +557,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   <h2>What's new &amp; corrections</h2>
   <p class="standfirst">Every dated fold and dated correction in this library, newest first. Chapter content is never silently rewritten — when a finding changes, the correction is dated and printed where the original stands.</p>
   <ul class="timeline">
+    <li><span class="v">24 Dec 2026</span><span>Fix · Sidebar navigation: clicking a chapter in the sidebar now lands on the chapter clicked — a layout placeholder had been standing in for unrendered chapters, so links to later chapters stopped whole chapters short of their target. The heading offset under the toolbar is restored in the same pass. No chapter content changed.</span></li>
     <li><span class="v">24 Dec 2026</span><span>Fix · Contents drawer scrolling: on narrow screens the open Contents drawer now scrolls the full chapter tree — an older narrow-screen rule had left the drawer&rsquo;s overflow at visible, so the tree could not be scrolled at all. The desktop sidebar&rsquo;s own scrolling is made explicit in the same pass. New · Languages: a Language option in the toolbar and in Start here reads the library in Español, Deutsch, Français, Polski, Português, Русский, Türkçe, Italiano, Čeština or Nederlands — machine-translated live via Google Translate from the current English page, so translations never go stale. No chapter content changed.</span></li>
     <li><span class="v">24 Dec 2026</span><span>Whole library · Reorganisation (v96): rebuilt on the official SCS Modding Wiki&rsquo;s shape, answering reader feedback that the old grouping felt unintuitive — a persistent sidebar tree, and every chapter re-homed under Guides, Documentation or Tools. New Contribute section, also a reader suggestion: topics and corrections arrive as GitHub issues or pull requests, reviewed before they land, contributors credited by name. Chapter content unchanged.</span></li>
     <li><span class="v">23 Dec 2026</span><span>Whole library · Navigation redesign (v95): grouped contents, section cards, reading trails, search filters, this index. No chapter content changed.</span></li>
