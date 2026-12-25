@@ -557,6 +557,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   <h2>What's new &amp; corrections</h2>
   <p class="standfirst">Every dated fold and dated correction in this library, newest first. Chapter content is never silently rewritten — when a finding changes, the correction is dated and printed where the original stands.</p>
   <ul class="timeline">
+    <li><span class="v">24 Dec 2026</span><span>Fix · Sidebar highlight: the sidebar now highlights the chapter at the reading line and holds that highlight during a sidebar jump, instead of flickering through every chapter passed on the way and sometimes settling on a neighbour of the chapter clicked. No chapter content changed.</span></li>
     <li><span class="v">24 Dec 2026</span><span>Fix · Sidebar navigation: clicking a chapter in the sidebar now lands on the chapter clicked — a layout placeholder had been standing in for unrendered chapters, so links to later chapters stopped whole chapters short of their target. The heading offset under the toolbar is restored in the same pass. No chapter content changed.</span></li>
     <li><span class="v">24 Dec 2026</span><span>Fix · Contents drawer scrolling: on narrow screens the open Contents drawer now scrolls the full chapter tree — an older narrow-screen rule had left the drawer&rsquo;s overflow at visible, so the tree could not be scrolled at all. The desktop sidebar&rsquo;s own scrolling is made explicit in the same pass. New · Languages: a Language option in the toolbar and in Start here reads the library in Español, Deutsch, Français, Polski, Português, Русский, Türkçe, Italiano, Čeština or Nederlands — machine-translated live via Google Translate from the current English page, so translations never go stale. No chapter content changed.</span></li>
     <li><span class="v">24 Dec 2026</span><span>Whole library · Reorganisation (v96): rebuilt on the official SCS Modding Wiki&rsquo;s shape, answering reader feedback that the old grouping felt unintuitive — a persistent sidebar tree, and every chapter re-homed under Guides, Documentation or Tools. New Contribute section, also a reader suggestion: topics and corrections arrive as GitHub issues or pull requests, reviewed before they land, contributors credited by name. Chapter content unchanged.</span></li>
@@ -11667,35 +11668,100 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
   });
 
   // scrollspy
-  if('IntersectionObserver' in window){
-    var spy=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          tocLinks.forEach(function(a){
-            var on=a.getAttribute('href')==='#'+e.target.id;
-            a.classList.toggle('active',on);
-            if(on){
-              var anc=a.parentElement;
-              while(anc&&anc.id!=='tocLinks'){
-                if(anc.classList.contains('toc-group')||anc.classList.contains('toc-div')){
-                  anc.classList.add('open');
-                  var gh=anc.querySelector('.toc-ghead');if(gh)gh.setAttribute('aria-expanded','true');
-                }
-                anc=anc.parentElement;
-              }
-              var toc=a.closest('.toc');
-              if(toc&&toc.scrollHeight>toc.clientHeight){
-                var top=a.offsetTop,bottom=top+a.offsetHeight;
-                if(top<toc.scrollTop)toc.scrollTop=top-8;
-                else if(bottom>toc.scrollTop+toc.clientHeight)toc.scrollTop=bottom-toc.clientHeight+8;
-              }
-            }
-          });
-        }
-      });
-    },{rootMargin:'-20% 0px -70% 0px'});
-    [].slice.call(document.querySelectorAll('.chapter')).forEach(function(ch){spy.observe(ch);});
+  // v96.2 spy fix: the old IntersectionObserver band (rootMargin -20%/-70%)
+  // fired for every chapter crossing it, so a smooth-scroll jump churned the
+  // .active highlight (and the sidebar's own scroll position) through every
+  // intermediate chapter, and at rest the winner was whichever intersecting
+  // entry processed last rather than the chapter at the toolbar line.
+  // Replaced with a deterministic rule evaluated only when scrolling settles:
+  // the active chapter is the last one whose top has passed a line just below
+  // the sticky toolbar (the chapter scroll-margin + 4px). A sidebar click
+  // locks the spy to the clicked chapter until the jump settles (scrollend,
+  // or 150ms of scroll quiet); the sidebar then scrolls once, nearest-style.
+  var spyChapters=[].slice.call(document.querySelectorAll('.chapter'));
+  var spyCurrent=null,spyLock=null,spySettleTimer=null;
+  function spyLine(){
+    var m=parseInt(getComputedStyle(spyChapters[0]).scrollMarginTop,10);
+    return (isNaN(m)?172:m)+4;
   }
+  function spyLinkFor(id){
+    for(var i=0;i<tocLinks.length;i++)if(tocLinks[i].getAttribute('href')==='#'+id)return tocLinks[i];
+    return null;
+  }
+  function spyScrollSidebar(a){
+    var toc=a.closest('.toc');
+    if(toc&&toc.scrollHeight>toc.clientHeight){
+      var top=a.offsetTop,bottom=top+a.offsetHeight;
+      if(top<toc.scrollTop)toc.scrollTop=top-8;
+      else if(bottom>toc.scrollTop+toc.clientHeight)toc.scrollTop=bottom-toc.clientHeight+8;
+    }
+  }
+  function spySetActive(id,scrollSidebar){
+    if(!id)return;
+    if(id!==spyCurrent){
+      spyCurrent=id;
+      tocLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+      var a=spyLinkFor(id);
+      if(a){
+        var anc=a.parentElement;
+        while(anc&&anc.id!=='tocLinks'){
+          if(anc.classList.contains('toc-group')||anc.classList.contains('toc-div')){
+            anc.classList.add('open');
+            var gh=anc.querySelector('.toc-ghead');if(gh)gh.setAttribute('aria-expanded','true');
+          }
+          anc=anc.parentElement;
+        }
+      }
+    }
+    if(scrollSidebar){var link=spyLinkFor(id);if(link)spyScrollSidebar(link);}
+  }
+  function spyCompute(){
+    var line=spyLine(),best=null,i,ch;
+    for(i=0;i<spyChapters.length;i++){
+      ch=spyChapters[i];
+      if(!ch.getClientRects().length)continue; // hidden by search/filter
+      if(ch.getBoundingClientRect().top<=line)best=ch.id;else break;
+    }
+    if(!best){
+      for(i=0;i<spyChapters.length;i++){if(spyChapters[i].getClientRects().length){best=spyChapters[i].id;break;}}
+    }
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2){
+      // document bottom: the last chapter may never reach the line
+      for(i=spyChapters.length-1;i>=0;i--){if(spyChapters[i].getClientRects().length){best=spyChapters[i].id;break;}}
+    }
+    return best;
+  }
+  function spySettle(){
+    spySettleTimer=null;
+    var id=spyLock||spyCompute();
+    spyLock=null;
+    spySetActive(id,true);
+  }
+  function spyArm(){
+    if(spySettleTimer)clearTimeout(spySettleTimer);
+    spySettleTimer=setTimeout(spySettle,150);
+  }
+  window.addEventListener('scroll',spyArm,{passive:true});
+  if('onscrollend' in window)window.addEventListener('scrollend',function(){
+    if(spySettleTimer){clearTimeout(spySettleTimer);spySettle();}
+  });
+  // user grabbing the scroll mid-jump cancels the click-lock; the settle
+  // evaluation then reflects where they actually stopped
+  ['wheel','touchstart','keydown'].forEach(function(evt){
+    window.addEventListener(evt,function(){spyLock=null;},{passive:true});
+  });
+  tocLinks.forEach(function(a){
+    a.addEventListener('click',function(){
+      var href=a.getAttribute('href');
+      if(href&&href.charAt(0)==='#'&&href.length>1){
+        spyLock=href.slice(1);
+        spySetActive(spyLock,false);
+        spyArm();
+      }
+    });
+  });
+  window.addEventListener('load',spyArm);
+  spyArm();
 
 
   // mobile contents drawer
