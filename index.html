@@ -299,6 +299,18 @@ h2,h3{text-wrap:pretty}
 .sr-flash{animation:srflash 1.6s ease-out}
 @keyframes srflash{0%{background-color:var(--amber)}100%{background-color:transparent}}
 @media (prefers-reduced-motion:reduce){.sr-flash{animation:none}}
+/* ===== CONTENT-VISIBILITY TRIAL — design pass 2026-12-30 =====
+   TRIAL ONLY, approved by Cameron 2026-12-30 in this form. Single switch:
+   to revert, delete this whole block and nothing else.
+   History, stated plainly: content-visibility shipped in the v95/v96
+   navigation and was removed on 24 Dec 2026 after fragment jumps to deep
+   chapters landed whole chapters short (off-screen chapters stood at the
+   placeholder height); the 28 Dec 2026 accessibility pass held it again
+   pending a separate approval and a live retest. This trial stands or
+   falls on the served-page retest: a cold deep link to a late chapter
+   must land on that chapter, the contents drawer must scroll both ways,
+   and the scrollspy must settle on the clicked chapter. */
+.chapter{content-visibility:auto;contain-intrinsic-size:auto 1200px}
 </style>
 </head>
 <body>
