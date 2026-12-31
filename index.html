@@ -15,7 +15,7 @@
 <style>
 :root{
   --bg:#edf0f3; --surface:#ffffff; --surface2:#f6f8fa; --ink:#16202b; --muted:#55677a;
-  --line:#d7dee6; --accent:#d9480f; --accent-ink:#ffffff; --teal:#0b7285; --amber:#fff4e0;
+  --line:#d7dee6; --accent:#c2410c; --accent-ink:#ffffff; --teal:#0b7285; --amber:#fff4e0;
   --amber-ink:#7a4a00; --code-bg:#141e29; --code-ink:#dbe7f3; --good:#1e7a46; --bad:#b3261e;
   --shadow:0 10px 30px rgba(18,30,45,.10);
 }
@@ -265,6 +265,40 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 main:focus{outline:none}
 table{font-variant-numeric:tabular-nums}
 h2,h3{text-wrap:pretty}
+/* ---------- Design pass — 2026-12-30 (measure, headings, touch targets, section search) ---------- */
+/* Prose measure: cap reading lines at ~72ch inside chapters; tables, code and
+   full-width components stay exempt (the timeline keeps its grid width, the
+   loadstack keeps its own 560px cap). */
+.chapter p,.chapter ul,.chapter ol{max-width:72ch}
+.chapter table p,.chapter table ul,.chapter table ol{max-width:none}
+.chapter .timeline{max-width:none}
+.chapter .loadstack{max-width:560px}
+/* Section headings get the chapters' toolbar offset, so search jumps and
+   anchor landings park them under the sticky toolbar, not behind it. */
+.chapter h3,.chapter h4{scroll-margin-top:172px}
+@media (max-width:900px){.chapter h3,.chapter h4{scroll-margin-top:150px}}
+/* Touch targets: contents links rise to the 44px comfort height on coarse
+   pointers (phones/tablets); mouse density is unchanged. */
+@media (pointer:coarse){.toc a{min-height:44px}}
+/* Section-level search results (panel lives inside the sticky toolbar). */
+.sresults{padding-bottom:12px}
+.sresults[hidden]{display:none}
+.sresults-head{font-size:.88rem;color:var(--muted);padding:0 2px 8px}
+.sresults-list{list-style:none;margin:0;padding:0;max-height:min(430px,55vh);overflow-y:auto;overscroll-behavior:contain;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sr-item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+  padding:10px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.sresults-list li:last-child .sr-item{border-bottom:0}
+.sr-item.active{background:var(--amber)}
+.sr-where{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;color:var(--accent);
+  letter-spacing:.05em;text-transform:uppercase}
+.sr-head{display:block;font-weight:700;margin:1px 0}
+.sr-snip{display:block;color:var(--muted);font-size:.92rem}
+.sr-item.active .sr-snip{color:var(--ink)}
+.sr-head mark,.sr-snip mark{background:var(--amber);color:var(--amber-ink);border-radius:3px;padding:0 1px}
+.sr-flash{animation:srflash 1.6s ease-out}
+@keyframes srflash{0%{background-color:var(--amber)}100%{background-color:transparent}}
+@media (prefers-reduced-motion:reduce){.sr-flash{animation:none}}
 </style>
 </head>
 <body>
@@ -321,6 +355,10 @@ h2,h3{text-wrap:pretty}
       <div class="frow" role="group" aria-label="Filter by game"><span class="flabel">Game</span><button type="button" class="fchip on" data-gval="all">All</button><button type="button" class="fchip" data-gval="ats">ATS</button><button type="button" class="fchip" data-gval="ets2">ETS2</button><button type="button" class="fchip" data-gval="both">Both</button></div>
       <div class="frow" role="group" aria-label="Filter by type"><span class="flabel">Type</span><button type="button" class="fchip on" data-tval="all">All</button><button type="button" class="fchip" data-tval="guide">Guide</button><button type="button" class="fchip" data-tval="census">Census</button><button type="button" class="fchip" data-tval="field note">Field note</button></div>
     </div>
+  </div>
+  <div class="wrap sresults" id="sresults" hidden>
+    <div class="sresults-head" id="sresultsHead"></div>
+    <ul class="sresults-list" id="sresultsList" role="listbox" aria-label="Section search results"></ul>
   </div>
 </div>
 
@@ -570,6 +608,7 @@ h2,h3{text-wrap:pretty}
   <h2>What's new &amp; corrections</h2>
   <p class="standfirst">Every dated fold and dated correction in this library, newest first. Chapter content is never silently rewritten — when a finding changes, the correction is dated and printed where the original stands.</p>
   <ul class="timeline">
+    <li><span class="v">30 Dec 2026</span><span>Design · Search &amp; reading: search now answers at section level — type a term and the results name the exact heading, with a snippet, in every chapter the filter is showing; arrow keys move through them, Enter jumps, and “/” focuses the search box from anywhere on the page. Prose paragraphs are set to a reading measure, the orange accent darkens a step to pass contrast checks (5.2:1 on white), contents links are full-height tap targets on touch screens, and the last table cells without mobile labels — Chapter 23&rsquo;s hookup tables — have them. No chapter content changed.</span></li>
     <li><span class="v">30 Dec 2026</span><span>The cargo census re-run on the 25 December 2026 extractions (ATS pack set 1.62.3.2, ETS2 1.62.4.2) — every cargo count in the library superseded where the October snapshot stood. <a href="#cargo">Chapter 04</a> gains five dated notes from the same pull: the six-layer chain and the body&rsquo;s <code>cargo_areas</code> rectangles as the def-side loading area, with the body classes that declare no cargo block at all; the special classes — SCS&rsquo;s car transporter is a provided trailer on a bespoke underscore token with all-zero load offsets, lowboys run area + custom with parallel load sets, and jeep/dolly/booster are trailer-chain constructs, never bodies — with Felix and Shaw Harvey&rsquo;s <code>_carhauler</code> pattern on the Volvo VAH checked against stock and found stock-shaped (whether the game accepts a mod-invented underscore token everywhere remains test pending); the bulk placeholder SCS itself ships (<code>data_path[]: &quot;&quot;</code>, &ldquo;no dynamic visualization for now&rdquo;); stock&rsquo;s own token typos (<code>alum_ingot</code>, <code>feedbulk</code>); and dangling company edges as a stock phenomenon — ETS2 now has four, not two, so the count is corrected where it stood. <a href="#dynamic-loading">Chapter 27</a>: the dynamic-cargo census — 15 <code>dynamic_cargo_data</code> units in ATS (11 particles, 3 mover, 1 mover_bulk), 6 mover-only in ETS2, and no <code>loading_method: dynamic</code> anywhere in stock, which settles the question that chapter had left open. <a href="#internal-names">Chapter 52</a> and <a href="#economy-system">Chapter 66</a>: the refreshed counts — 344 cargoes in ATS, 456 in ETS2 (the growth is one shared Christmas 2026 event set, +42 in each game, plus ETS2&rsquo;s <code>live_sheep</code>), 256 / 226 with models, owned trailer_defs 562 / 514, ETS2 permanents 289. No new chapters; the count stays 87, and the version stays v98.</span></li>
     <li><span class="v">29 Dec 2026</span><span>Six dated folds from the 29 December bench. <a href="#tobj-files">Chapter 59</a>: a binary tobj carries its map-path length as a u32 at offset 40 with offset 44 zero &mdash; a swapped pair overruns the read and kills side-window rain while the DDS is perfect (Clean 273, Fiat 50). <a href="#materials">Chapter 30</a>: the legacy <code>material:</code> keyword with a flat body is still live in 1.62 &mdash; keyword-converting it to <code>effect:</code> without migrating the whole body is a line-2 syntax error and a pink model. <a href="#cargo">Chapter 04</a>: custom loads are wired per body, not per cargo (the Zorzi telo/cassone case, Clean 274), and company edge files want the stock dot-form unit <code>cargo_def : .&lt;id&gt;</code>. <a href="#dashboard-ui-ids">Chapter 71</a>: <code>use_mile_units</code> is a boolean &mdash; its one stock occurrence is pinned to the &rsquo;67 Mustang&rsquo;s <code>animations.sui</code>, and a string value crashes the interior load. <a href="#dds-textures">Chapter 58</a>: baked lettering can be repainted out of a shared atlas from the panel&rsquo;s own pixels, proven by a block-level diff. <a href="#dynamic-cargo-shapes">Chapter 78</a>: Felix and Shaw Harvey (Shaw&rsquo;s bench) report the Jetco v4.0 transplant shells at 304 verts over a 256 limit, loads absent &mdash; contributed, not bench-reproduced; a 224-vert revision is untested. No new chapters; the count stays 87, and the version stays v98.</span></li>
     <li><span class="v">28 Dec 2026</span><span>Field note · <a href="#pmd-pmg-anatomy">Chapter 63</a>: mangled topology (n-gons) can make the exporter explode a model into identical objects on one material and blow the 65,535 baked index cap — contributed by Max Pc (850 Modding), contributor-reported and not yet bench-reproduced; his cure is to reimport the broken export, fix the topology there and re-export. Cross-reference added in <a href="#blender-complete">Chapter 25</a>.</span></li>
@@ -2858,9 +2897,9 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
   <h3>The three systems modders conflate</h3>
   <table>
     <tr><th>System</th><th>How it works</th><th>Example</th></tr>
-    <tr><td><strong>1. Unit hookup (true hookup)</strong></td><td>A Model Locator in the model whose <strong>Hookup property</strong> names a predefined unit defined in <code>/unit/hookup/**/*.sii</code>. At spawn the engine creates that unit — flare/light source, particle generator, company logo, pedestrian spawn, no-weather area — at the locator's position and orientation.</td><td><code>flare_vehicle : flare.vehicle.reversel</code></td></tr>
-    <tr><td><strong>2. Accessory slot locator</strong> (not a unit hookup)</td><td>A named Model Locator with <em>no</em> hookup value. The <strong>locator name is the accessory type</strong>: defs live in <code>/def/vehicle/truck/&lt;brand.model&gt;/accessory/&lt;locator_name&gt;/*.sii</code> (or the trailer equivalent), and picking one in the shop attaches that accessory model there.</td><td><code>roofbar</code>, <code>f_bumper</code>, <code>mirror</code>, <code>toybig</code>, <code>set_glass</code>, <code>flag_l</code></td></tr>
-    <tr><td><strong>3. Addon hookup (slotted sub-accessory)</strong></td><td>An accessory model (roof bar, bull bar…) contains <code>slot_0</code>, <code>slot_1</code>… locators. Small purchasable items in <code>/def/vehicle/addon_hookups/*.sii</code> declare <code>suitable_for[]: "&lt;slot category&gt;"</code> and are stored per vehicle as <code>slot_name[]</code>/<code>slot_hookup[]</code> pairs. This is beacons, aux lamps, air horns, interior toys, mudflaps and signs on pins.</td><td><code>accessory_hookup_data</code>, <code>accessory_hookup_int_data</code>, <code>accessory_horn_hookup_data</code></td></tr>
+    <tr><td data-l="System"><strong>1. Unit hookup (true hookup)</strong></td><td data-l="How it works">A Model Locator in the model whose <strong>Hookup property</strong> names a predefined unit defined in <code>/unit/hookup/**/*.sii</code>. At spawn the engine creates that unit — flare/light source, particle generator, company logo, pedestrian spawn, no-weather area — at the locator's position and orientation.</td><td data-l="Example"><code>flare_vehicle : flare.vehicle.reversel</code></td></tr>
+    <tr><td data-l="System"><strong>2. Accessory slot locator</strong> (not a unit hookup)</td><td data-l="How it works">A named Model Locator with <em>no</em> hookup value. The <strong>locator name is the accessory type</strong>: defs live in <code>/def/vehicle/truck/&lt;brand.model&gt;/accessory/&lt;locator_name&gt;/*.sii</code> (or the trailer equivalent), and picking one in the shop attaches that accessory model there.</td><td data-l="Example"><code>roofbar</code>, <code>f_bumper</code>, <code>mirror</code>, <code>toybig</code>, <code>set_glass</code>, <code>flag_l</code></td></tr>
+    <tr><td data-l="System"><strong>3. Addon hookup (slotted sub-accessory)</strong></td><td data-l="How it works">An accessory model (roof bar, bull bar…) contains <code>slot_0</code>, <code>slot_1</code>… locators. Small purchasable items in <code>/def/vehicle/addon_hookups/*.sii</code> declare <code>suitable_for[]: "&lt;slot category&gt;"</code> and are stored per vehicle as <code>slot_name[]</code>/<code>slot_hookup[]</code> pairs. This is beacons, aux lamps, air horns, interior toys, mudflaps and signs on pins.</td><td data-l="Example"><code>accessory_hookup_data</code>, <code>accessory_hookup_int_data</code>, <code>accessory_horn_hookup_data</code></td></tr>
   </table>
   <p>No fundamental hookup redesign was found in public 1.54–1.62 modding guides — the era's changes are incremental (1.50 axle-model hookup locators, 1.54 cargo/lashing locators, 1.61 wiper cycle). <span class="pill uncertain">uncertain</span> The wiki's ETS2 guide list only goes to 1.54, so 1.55–1.62 specifics beyond forum/mod evidence are not confirmed.</p>
 
@@ -2967,16 +3006,16 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
   <h3>Symptom → likely cause</h3>
   <table>
     <tr><th>Symptom</th><th>Likely cause</th></tr>
-    <tr><td>Flare not showing</td><td>Locator part not in selected variant; hookup unit missing from mod/library; bare name without <code>flare_vehicle :</code> prefix; token &gt;12 chars; <code>light_type</code> circuit off; flare-model luminance (1.40) wrong in daylight; duplicate locator name in variant</td></tr>
-    <tr><td>Light wrong direction / into cab</td><td>Locator axis orientation flipped vs vanilla</td></tr>
-    <tr><td>Glow but no cast light (or reverse)</td><td><code>range</code>/angles/<code>type: spot</code> in the <code>.sui</code> include; overriding a vanilla unit globally; another flare mod loaded later wins</td></tr>
-    <tr><td>Wrong colour / dim</td><td>RGB values in a <code>candela/lumen_hue_saturation</code> setup (or vice versa)</td></tr>
-    <tr><td>Blinker laggy / beacon wrong speed</td><td>Missing bulb include → <code>state_change_duration</code> default; <code>blink_pattern</code>/<code>blink_step_length</code>, <code>rot_speed</code></td></tr>
-    <tr><td>Item missing from shop pins</td><td><code>suitable_for[]</code> token mismatch; storage file not infixed / not including the <code>.sii</code>; duplicate unit-name conflict</td></tr>
-    <tr><td>Parking light follows low beam / aux dead</td><td><code>electric_type: vehicle</code> vs <code>aux_light</code> mismatch; F4 aux setting</td></tr>
-    <tr><td>Particles missing / checkerboard</td><td>Particle model/texture not shipped; locator inside wrong accessory variant; expecting vanilla throttle-reactive smoke (needs a plugin system)</td></tr>
-    <tr><td>Cable missing</td><td><code>trlr_cables</code> naming, <code>locator_prefix</code> mismatch truck↔trailer, missing rest locators</td></tr>
-    <tr><td>Accessory doubled inside cab</td><td>Locator in chassis + interior without <code>show_chassis_rear</code> discipline (ATS daycab)</td></tr>
+    <tr><td data-l="Symptom">Flare not showing</td><td data-l="Likely cause">Locator part not in selected variant; hookup unit missing from mod/library; bare name without <code>flare_vehicle :</code> prefix; token &gt;12 chars; <code>light_type</code> circuit off; flare-model luminance (1.40) wrong in daylight; duplicate locator name in variant</td></tr>
+    <tr><td data-l="Symptom">Light wrong direction / into cab</td><td data-l="Likely cause">Locator axis orientation flipped vs vanilla</td></tr>
+    <tr><td data-l="Symptom">Glow but no cast light (or reverse)</td><td data-l="Likely cause"><code>range</code>/angles/<code>type: spot</code> in the <code>.sui</code> include; overriding a vanilla unit globally; another flare mod loaded later wins</td></tr>
+    <tr><td data-l="Symptom">Wrong colour / dim</td><td data-l="Likely cause">RGB values in a <code>candela/lumen_hue_saturation</code> setup (or vice versa)</td></tr>
+    <tr><td data-l="Symptom">Blinker laggy / beacon wrong speed</td><td data-l="Likely cause">Missing bulb include → <code>state_change_duration</code> default; <code>blink_pattern</code>/<code>blink_step_length</code>, <code>rot_speed</code></td></tr>
+    <tr><td data-l="Symptom">Item missing from shop pins</td><td data-l="Likely cause"><code>suitable_for[]</code> token mismatch; storage file not infixed / not including the <code>.sii</code>; duplicate unit-name conflict</td></tr>
+    <tr><td data-l="Symptom">Parking light follows low beam / aux dead</td><td data-l="Likely cause"><code>electric_type: vehicle</code> vs <code>aux_light</code> mismatch; F4 aux setting</td></tr>
+    <tr><td data-l="Symptom">Particles missing / checkerboard</td><td data-l="Likely cause">Particle model/texture not shipped; locator inside wrong accessory variant; expecting vanilla throttle-reactive smoke (needs a plugin system)</td></tr>
+    <tr><td data-l="Symptom">Cable missing</td><td data-l="Likely cause"><code>trlr_cables</code> naming, <code>locator_prefix</code> mismatch truck↔trailer, missing rest locators</td></tr>
+    <tr><td data-l="Symptom">Accessory doubled inside cab</td><td data-l="Likely cause">Locator in chassis + interior without <code>show_chassis_rear</code> discipline (ATS daycab)</td></tr>
   </table>
 
   <h3>ETS2 vs ATS</h3>
@@ -2991,18 +3030,18 @@ material/logo/&lt;token&gt;.dds             depot sign logo (older/base companie
   <h3>Hookup families at a glance</h3>
   <table>
     <tr><th>Family</th><th>Locator</th><th>Def location / unit type</th><th>Key attributes</th></tr>
-    <tr><td>Vehicle flare/light</td><td>any name; Hookup=<code>flare_vehicle : flare.vehicle.*</code></td><td><code>/unit/hookup/vehicle/flare/*.sii</code> + <code>.sui</code> · <code>flare_vehicle</code></td><td><code>dir_type</code>, <code>light_type</code>, <code>type: spot</code>, <code>setup</code>, <code>diffuse/specular_color</code>, <code>range</code>, angles, <code>model</code>, <code>default_scale</code>, <code>scale_factor</code>, bulb include</td></tr>
-    <tr><td>Beacon/strobe</td><td>as above</td><td>same · <code>beacon_vehicle</code>, <code>flare_blink(_sync)</code></td><td><code>rot_speed</code>; <code>blink_pattern</code>, <code>blink_step_length</code>; <code>light_type: beacon</code></td></tr>
-    <tr><td>Interior light</td><td>as above</td><td><code>/unit/hookup/vehicle/flare/vehicle_int_light.sii</code> · <code>flare_vehicle</code></td><td><code>light_type: electrics</code>, <code>setup: lumen_hue_saturation</code></td></tr>
-    <tr><td>World/street/traffic flare</td><td>model locator on lamp/sign</td><td><code>/unit/hookup/lights</code>, <code>tr_light_flares.sii</code> <em>(legacy paths)</em> · <code>flare_blink</code>, <code>flare.model.*</code></td><td><code>dir_type</code>, blink pattern, <code>model: /model/flare/…</code></td></tr>
-    <tr><td>Particles (dust/snow/spray, smoke)</td><td>exhaust/wheel locator; Hookup=<code>vehicle_particle : …</code></td><td><code>/unit/hookup/*.sii</code> · <code>vehicle_particle</code> + <code>particle_gen</code></td><td><code>gen_array</code>, <code>particles_max_count</code>, <code>particle_size</code>, <code>time_to_live</code>, <code>flow_speed</code>, <code>key_color</code>, <code>model_path/look</code></td></tr>
-    <tr><td>Accessory slot (roofbar, mirror, tank, exhaust, flag…)</td><td>locator name = accessory type</td><td><code>/def/vehicle/truck/&lt;brand&gt;/accessory/&lt;name&gt;/*.sii</code> · <code>accessory_addon_data</code> etc.</td><td><code>exterior/interior_model</code>, <code>variant</code>, <code>look</code>, <code>hide_in</code>, <code>suitable_for</code> (unit patterns), <code>price/unlock</code></td></tr>
-    <tr><td>Addon hookup pin item (lamp, beacon, toy, sign)</td><td>host <code>slot_0…</code>; item model has flare locators</td><td><code>/def/vehicle/addon_hookups/*.sii</code>, storage <code>/def/vehicle/addon_hookup_storage.&lt;mod&gt;.sii</code> · <code>accessory_hookup_data</code>, <code>accessory_hookup_int_data</code></td><td><code>model</code>, <code>suitable_for[]</code> (slot tokens), <code>electric_type</code>, <code>variant/look</code></td></tr>
-    <tr><td>Air horn pin</td><td>host <code>slot_N</code></td><td><code>/def/vehicle/addon_hookups/</code> · <code>accessory_horn_hookup_data</code></td><td><code>model</code>, <code>sound_path</code> (.soundref), <code>suitable_for[]</code></td></tr>
-    <tr><td>Trailer cables</td><td><code>air_cable_b/r</code>, <code>ele_cable_g</code>, <code>rst_cable_*</code></td><td>truck/trailer accessory def <code>trlr_cables</code> · <code>accessory_addon_trailer_cables_data</code> + <code>physics_trailer_cable_data</code></td><td><code>locator_prefix</code>, <code>rest_locator_prefix</code>, plug models, <code>ring_count</code>, <code>diameter</code>, <code>color</code></td></tr>
-    <tr><td>Cargo/lashing (1.54)</td><td><code>larea_s/e_X</code>, <code>lashm_s/e_X</code>, <code>lash_d_X</code>, <code>lash_s/e_Z_X</code></td><td><code>/def/vehicle/cargo/&lt;cargo&gt;/</code>, trailer body def · <code>accessory_trailer_body_data_u</code>, <code>cargo_custom_load_data_u</code></td><td><code>cargo_loading_methods</code>, <code>cargo_areas</code>, <code>offset/rotation</code>, hook models</td></tr>
-    <tr><td>Interior (seat, wheel, wipers, GPS screen)</td><td>animated parts; toy slots <code>toybig/toystand/toyseat/set_glass/set_dashbrd</code></td><td><code>/def/vehicle/truck/&lt;brand&gt;/interior/*.sii</code> · <code>accessory_interior_data</code></td><td><code>animations.sui</code>, <code>seat.sui</code>, <code>dashboard_path</code>, <code>gps_path</code>, <code>glass_panes</code>, wiper data</td></tr>
-    <tr><td>Map prefab</td><td>Prefab Locators (Sign, Spawn, Semaphore…)</td><td><code>/def/company</code>, semaphore profile/model sii · <code>tr_sem_prof.*</code></td><td>profile, ID, spawn/trigger type, sign model</td></tr>
+    <tr><td data-l="Family">Vehicle flare/light</td><td data-l="Locator">any name; Hookup=<code>flare_vehicle : flare.vehicle.*</code></td><td data-l="Def location / unit type"><code>/unit/hookup/vehicle/flare/*.sii</code> + <code>.sui</code> · <code>flare_vehicle</code></td><td data-l="Key attributes"><code>dir_type</code>, <code>light_type</code>, <code>type: spot</code>, <code>setup</code>, <code>diffuse/specular_color</code>, <code>range</code>, angles, <code>model</code>, <code>default_scale</code>, <code>scale_factor</code>, bulb include</td></tr>
+    <tr><td data-l="Family">Beacon/strobe</td><td data-l="Locator">as above</td><td data-l="Def location / unit type">same · <code>beacon_vehicle</code>, <code>flare_blink(_sync)</code></td><td data-l="Key attributes"><code>rot_speed</code>; <code>blink_pattern</code>, <code>blink_step_length</code>; <code>light_type: beacon</code></td></tr>
+    <tr><td data-l="Family">Interior light</td><td data-l="Locator">as above</td><td data-l="Def location / unit type"><code>/unit/hookup/vehicle/flare/vehicle_int_light.sii</code> · <code>flare_vehicle</code></td><td data-l="Key attributes"><code>light_type: electrics</code>, <code>setup: lumen_hue_saturation</code></td></tr>
+    <tr><td data-l="Family">World/street/traffic flare</td><td data-l="Locator">model locator on lamp/sign</td><td data-l="Def location / unit type"><code>/unit/hookup/lights</code>, <code>tr_light_flares.sii</code> <em>(legacy paths)</em> · <code>flare_blink</code>, <code>flare.model.*</code></td><td data-l="Key attributes"><code>dir_type</code>, blink pattern, <code>model: /model/flare/…</code></td></tr>
+    <tr><td data-l="Family">Particles (dust/snow/spray, smoke)</td><td data-l="Locator">exhaust/wheel locator; Hookup=<code>vehicle_particle : …</code></td><td data-l="Def location / unit type"><code>/unit/hookup/*.sii</code> · <code>vehicle_particle</code> + <code>particle_gen</code></td><td data-l="Key attributes"><code>gen_array</code>, <code>particles_max_count</code>, <code>particle_size</code>, <code>time_to_live</code>, <code>flow_speed</code>, <code>key_color</code>, <code>model_path/look</code></td></tr>
+    <tr><td data-l="Family">Accessory slot (roofbar, mirror, tank, exhaust, flag…)</td><td data-l="Locator">locator name = accessory type</td><td data-l="Def location / unit type"><code>/def/vehicle/truck/&lt;brand&gt;/accessory/&lt;name&gt;/*.sii</code> · <code>accessory_addon_data</code> etc.</td><td data-l="Key attributes"><code>exterior/interior_model</code>, <code>variant</code>, <code>look</code>, <code>hide_in</code>, <code>suitable_for</code> (unit patterns), <code>price/unlock</code></td></tr>
+    <tr><td data-l="Family">Addon hookup pin item (lamp, beacon, toy, sign)</td><td data-l="Locator">host <code>slot_0…</code>; item model has flare locators</td><td data-l="Def location / unit type"><code>/def/vehicle/addon_hookups/*.sii</code>, storage <code>/def/vehicle/addon_hookup_storage.&lt;mod&gt;.sii</code> · <code>accessory_hookup_data</code>, <code>accessory_hookup_int_data</code></td><td data-l="Key attributes"><code>model</code>, <code>suitable_for[]</code> (slot tokens), <code>electric_type</code>, <code>variant/look</code></td></tr>
+    <tr><td data-l="Family">Air horn pin</td><td data-l="Locator">host <code>slot_N</code></td><td data-l="Def location / unit type"><code>/def/vehicle/addon_hookups/</code> · <code>accessory_horn_hookup_data</code></td><td data-l="Key attributes"><code>model</code>, <code>sound_path</code> (.soundref), <code>suitable_for[]</code></td></tr>
+    <tr><td data-l="Family">Trailer cables</td><td data-l="Locator"><code>air_cable_b/r</code>, <code>ele_cable_g</code>, <code>rst_cable_*</code></td><td data-l="Def location / unit type">truck/trailer accessory def <code>trlr_cables</code> · <code>accessory_addon_trailer_cables_data</code> + <code>physics_trailer_cable_data</code></td><td data-l="Key attributes"><code>locator_prefix</code>, <code>rest_locator_prefix</code>, plug models, <code>ring_count</code>, <code>diameter</code>, <code>color</code></td></tr>
+    <tr><td data-l="Family">Cargo/lashing (1.54)</td><td data-l="Locator"><code>larea_s/e_X</code>, <code>lashm_s/e_X</code>, <code>lash_d_X</code>, <code>lash_s/e_Z_X</code></td><td data-l="Def location / unit type"><code>/def/vehicle/cargo/&lt;cargo&gt;/</code>, trailer body def · <code>accessory_trailer_body_data_u</code>, <code>cargo_custom_load_data_u</code></td><td data-l="Key attributes"><code>cargo_loading_methods</code>, <code>cargo_areas</code>, <code>offset/rotation</code>, hook models</td></tr>
+    <tr><td data-l="Family">Interior (seat, wheel, wipers, GPS screen)</td><td data-l="Locator">animated parts; toy slots <code>toybig/toystand/toyseat/set_glass/set_dashbrd</code></td><td data-l="Def location / unit type"><code>/def/vehicle/truck/&lt;brand&gt;/interior/*.sii</code> · <code>accessory_interior_data</code></td><td data-l="Key attributes"><code>animations.sui</code>, <code>seat.sui</code>, <code>dashboard_path</code>, <code>gps_path</code>, <code>glass_panes</code>, wiper data</td></tr>
+    <tr><td data-l="Family">Map prefab</td><td data-l="Locator">Prefab Locators (Sign, Spawn, Semaphore…)</td><td data-l="Def location / unit type"><code>/def/company</code>, semaphore profile/model sii · <code>tr_sem_prof.*</code></td><td data-l="Key attributes">profile, ID, spawn/trigger type, sign model</td></tr>
   </table>
 
   <h3>Could not verify</h3>
@@ -11990,6 +12029,200 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
     });
   }
 })();
+</script>
+<script>
+(function(){
+  // Section-level search — design pass 2026-12-30.
+  // The chapter filter above (script 1) still decides which chapters are
+  // shown; this panel answers "where in the chapter" — one result per
+  // matching heading (h2/h3/h4) with a snippet, or one body result per
+  // chapter when only the prose matches. Keyboard: with the panel open,
+  // ArrowUp/ArrowDown move, Enter jumps, Esc closes. From anywhere on the
+  // page, "/" or Ctrl+K focuses the search box.
+  var input=document.getElementById('search');
+  var panel=document.getElementById('sresults');
+  var head=document.getElementById('sresultsHead');
+  var list=document.getElementById('sresultsList');
+  if(!input||!panel||!head||!list)return;
+  var chapters=[].slice.call(document.querySelectorAll('.chapter:not(.aux)'));
+  var index=null, current=[], activeIdx=-1, open=false;
+
+  input.setAttribute('role','combobox');
+  input.setAttribute('aria-expanded','false');
+  input.setAttribute('aria-controls','sresultsList');
+  input.setAttribute('aria-autocomplete','list');
+
+  function cleanText(el){
+    var c=el.cloneNode(true), pills=c.querySelectorAll('.pill'), i;
+    for(i=0;i<pills.length;i++)pills[i].remove();
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function buildIndex(){
+    index=[];
+    chapters.forEach(function(ch){
+      var num=ch.querySelector('.ch-num'), h2=ch.querySelector('h2');
+      var e={ch:ch,id:ch.id,num:num?num.textContent.replace(/\s+/g,' ').trim():'',
+             title:h2?cleanText(h2):ch.id,sections:[],paras:[]};
+      if(h2)e.sections.push({el:h2,text:e.title,level:2});
+      [].slice.call(ch.querySelectorAll('h3,h4')).forEach(function(h){
+        e.sections.push({el:h,text:cleanText(h),level:h.tagName==='H3'?3:4});
+      });
+      [].slice.call(ch.querySelectorAll('p,li')).forEach(function(p){
+        var t=p.textContent.replace(/\s+/g,' ').trim();
+        if(t)e.paras.push({el:p,text:t});
+      });
+      index.push(e);
+    });
+  }
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function snipHtml(text,q,around){
+    // text is raw; q is the raw lowercase query. Returns escaped HTML with
+    // the first match wrapped in <mark>.
+    var lower=text.toLowerCase(), at=lower.indexOf(q), start=0, end=text.length;
+    if(at>-1){
+      start=Math.max(0,at-(around||60));
+      end=Math.min(text.length,at+q.length+90);
+    } else if(text.length>170){ end=170; }
+    var pre=(start>0?'… ':'')+text.slice(start,at<0?end:at);
+    var out=esc(pre);
+    if(at>-1){
+      out+= '<mark>'+esc(text.slice(at,at+q.length))+'</mark>';
+      out+= esc(text.slice(at+q.length,end)+(end<text.length?' …':''));
+    }
+    return out;
+  }
+  function sectionSnippet(s,q){
+    var el=s.el, n=el.nextElementSibling, hops=0;
+    while(n&&hops<4){
+      if(/^(H2|H3|H4)$/.test(n.tagName))break;
+      var t=n.textContent.replace(/\s+/g,' ').trim();
+      if(t.length>25)return snipHtml(t,q,60);
+      n=n.nextElementSibling; hops++;
+    }
+    return '';
+  }
+  function compute(q){
+    var results=[];
+    index.forEach(function(e){
+      if(e.ch.classList.contains('hidden'))return; // chapter filter + chips already applied
+      var mine=[];
+      e.sections.forEach(function(s){
+        if(s.text.toLowerCase().indexOf(q)>-1)
+          mine.push({e:e,target:s.el,kind:'section',score:s.level,text:s.text,snip:sectionSnippet(s,q)});
+      });
+      if(mine.length){
+        mine.sort(function(a,b){return a.score-b.score;});
+        results=results.concat(mine.slice(0,4));
+      } else {
+        for(var i=0;i<e.paras.length;i++){
+          if(e.paras[i].text.toLowerCase().indexOf(q)>-1){
+            results.push({e:e,target:e.paras[i].el,kind:'body',score:9,
+                          text:e.title,snip:snipHtml(e.paras[i].text,q,70)});
+            break;
+          }
+        }
+      }
+    });
+    results.sort(function(a,b){return a.score-b.score;}); // stable: keeps document order within a score
+    return results;
+  }
+  function closePanel(){
+    open=false; activeIdx=-1; current=[];
+    panel.hidden=true; list.innerHTML=''; head.textContent='';
+    input.setAttribute('aria-expanded','false');
+    input.removeAttribute('aria-activedescendant');
+  }
+  function setActive(i){
+    if(!current.length)return;
+    if(i<0)i=0; if(i>current.length-1)i=current.length-1;
+    activeIdx=i;
+    [].slice.call(list.children).forEach(function(li,j){
+      var btn=li.firstChild;
+      btn.classList.toggle('active',j===i);
+      li.setAttribute('aria-selected',j===i?'true':'false');
+      if(j===i){
+        input.setAttribute('aria-activedescendant',li.id);
+        var top=btn.offsetTop, bottom=top+btn.offsetHeight;
+        if(top<list.scrollTop)list.scrollTop=top;
+        else if(bottom>list.scrollTop+list.clientHeight)list.scrollTop=bottom-list.clientHeight;
+      }
+    });
+  }
+  function refresh(){
+    var q=input.value.trim().toLowerCase();
+    if(!q){closePanel();return;}
+    if(!index)buildIndex();
+    current=compute(q).slice(0,60);
+    list.innerHTML='';
+    if(!current.length){
+      head.textContent='No section matches “'+input.value.trim()+'” in the chapters the filter is showing.';
+      panel.hidden=false; open=true;
+      input.setAttribute('aria-expanded','true');
+      return;
+    }
+    var chaps={}; current.forEach(function(r){chaps[r.e.id]=1;});
+    head.textContent=current.length+' section result'+(current.length===1?'':'s')+' in '+
+      Object.keys(chaps).length+' chapter'+(Object.keys(chaps).length===1?'':'s')+
+      ' — arrow keys move, Enter jumps.';
+    current.forEach(function(r,i){
+      var li=document.createElement('li');
+      li.id='sr-'+i; li.setAttribute('role','option'); li.setAttribute('aria-selected','false');
+      var btn=document.createElement('button');
+      btn.type='button'; btn.className='sr-item';
+      btn.innerHTML='<span class="sr-where">'+esc(r.e.num+' · '+r.e.title)+'</span>'+
+        '<span class="sr-head">'+snipHtml(r.text,q,100000)+'</span>'+
+        (r.snip?'<span class="sr-snip">'+r.snip+'</span>':'');
+      btn.addEventListener('click',function(){jumpTo(r);});
+      btn.addEventListener('mouseenter',function(){setActive(i);});
+      li.appendChild(btn); list.appendChild(li);
+    });
+    panel.hidden=false; open=true;
+    input.setAttribute('aria-expanded','true');
+    setActive(0);
+  }
+  function jumpTo(r){
+    var ch=r.e.ch, target=r.target;
+    closePanel();
+    if(document.body.classList.contains('nav-open')){
+      document.body.classList.remove('nav-open');
+      var scrim=document.getElementById('navScrim'); if(scrim)scrim.hidden=true;
+      var cb=document.getElementById('contentsBtn'); if(cb)cb.setAttribute('aria-expanded','false');
+    }
+    var root=document.documentElement, prev=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto'; // two-step jump must not ride the smooth-scroll CSS
+    ch.scrollIntoView({block:'start'});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      target.scrollIntoView({block:'start'});
+      root.style.scrollBehavior=prev;
+      target.classList.remove('sr-flash'); void target.offsetWidth; target.classList.add('sr-flash');
+      setTimeout(function(){target.classList.remove('sr-flash');},1800);
+    });});
+    input.focus({preventScroll:true});
+  }
+  input.addEventListener('input',refresh);
+  input.addEventListener('keydown',function(ev){
+    if(!open)return;
+    if(ev.key==='ArrowDown'){ev.preventDefault();setActive(activeIdx+1);}
+    else if(ev.key==='ArrowUp'){ev.preventDefault();setActive(activeIdx-1);}
+    else if(ev.key==='Enter'){if(activeIdx>=0&&current[activeIdx]){ev.preventDefault();jumpTo(current[activeIdx]);}}
+    else if(ev.key==='Escape'){closePanel();}
+  });
+  document.addEventListener('click',function(ev){
+    if(ev.target.closest&&ev.target.closest('.fchip'))setTimeout(refresh,0);
+    if(ev.target.id==='clearSearch')setTimeout(refresh,0);
+    if(open&&ev.target.closest&&!ev.target.closest('.toolbar'))closePanel();
+  });
+  document.addEventListener('keydown',function(ev){
+    var t=ev.target, typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+    if(typing)return;
+    if(ev.key==='/'||((ev.ctrlKey||ev.metaKey)&&!ev.shiftKey&&!ev.altKey&&ev.key.toLowerCase()==='k')){
+      ev.preventDefault(); input.focus(); input.select();
+    }
+  });
+})();
+
 </script>
 <script>
 (function(){
