@@ -11949,18 +11949,29 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
   });
 
   // scrollspy
-  // v96.2 spy fix: the old IntersectionObserver band (rootMargin -20%/-70%)
-  // fired for every chapter crossing it, so a smooth-scroll jump churned the
-  // .active highlight (and the sidebar's own scroll position) through every
-  // intermediate chapter, and at rest the winner was whichever intersecting
-  // entry processed last rather than the chapter at the toolbar line.
-  // Replaced with a deterministic rule evaluated only when scrolling settles:
-  // the active chapter is the last one whose top has passed a line just below
-  // the sticky toolbar (the chapter scroll-margin + 4px). A sidebar click
-  // locks the spy to the clicked chapter until the jump settles (scrollend,
-  // or 150ms of scroll quiet); the sidebar then scrolls once, nearest-style.
+  // v98.1 spy fix: the v96.2 settle spy still churned and could settle on
+  // the wrong chapter. Three holes: (1) its click-lock covered sidebar
+  // links only, so jumps from in-text cross-references, prev/next nav,
+  // section-search results, back/forward and cold deep links free-ran -
+  // on this heavy page a >150ms gap between scroll events lets a mid-jump
+  // settle compute an intermediate chapter and walk the highlight (and
+  // the sidebar) through every neighbour; (2) even for sidebar clicks the
+  // first mid-jump settle consumed the lock, so the rest of a long jump
+  // churned the same way; (3) the sidebar was re-scrolled on every
+  // settle, changed or not, from offsetTop.
+  // Now: any in-page anchor navigation (plus hashchange, plus a
+  // cold-load hash) locks the spy to the target's chapter. The lock
+  // releases only when the scroll position is stable - two settle
+  // samples 150ms apart with no movement - or on scrollend, on user
+  // takeover (wheel / touch / keys), or after a 3s safety timeout.
+  // Free scrolling keeps the deterministic rule (last chapter whose top
+  // passed the toolbar line), but a settle only applies once the
+  // position is stable, so intermediate chapters are never painted
+  // during any jump. The sidebar scrolls only when the active chapter
+  // actually changes, positioned from bounding rects relative to the
+  // sidebar container.
   var spyChapters=[].slice.call(document.querySelectorAll('.chapter'));
-  var spyCurrent=null,spyLock=null,spySettleTimer=null;
+  var spyCurrent=null,spyLock=null,spyLockTimer=null,spySettleTimer=null,spyLastY=window.scrollY;
   function spyLine(){
     var m=parseInt(getComputedStyle(spyChapters[0]).scrollMarginTop,10);
     return (isNaN(m)?172:m)+4;
@@ -11972,14 +11983,15 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
   function spyScrollSidebar(a){
     var toc=a.closest('.toc');
     if(toc&&toc.scrollHeight>toc.clientHeight){
-      var top=a.offsetTop,bottom=top+a.offsetHeight;
-      if(top<toc.scrollTop)toc.scrollTop=top-8;
-      else if(bottom>toc.scrollTop+toc.clientHeight)toc.scrollTop=bottom-toc.clientHeight+8;
+      var tr=toc.getBoundingClientRect(),ar=a.getBoundingClientRect();
+      if(ar.top<tr.top+8)toc.scrollTop-=tr.top-ar.top+8;
+      else if(ar.bottom>tr.bottom-8)toc.scrollTop+=ar.bottom-tr.bottom+8;
     }
   }
   function spySetActive(id,scrollSidebar){
     if(!id)return;
-    if(id!==spyCurrent){
+    var changed=id!==spyCurrent;
+    if(changed){
       spyCurrent=id;
       tocLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
       var a=spyLinkFor(id);
@@ -11994,7 +12006,7 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
         }
       }
     }
-    if(scrollSidebar){var link=spyLinkFor(id);if(link)spyScrollSidebar(link);}
+    if(scrollSidebar&&changed){var link=spyLinkFor(id);if(link)spyScrollSidebar(link);}
   }
   function spyCompute(){
     var line=spyLine(),best=null,i,ch;
@@ -12012,11 +12024,34 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
     }
     return best;
   }
+  function spyChapterFor(el){
+    if(!el)return null;
+    if(el.classList&&el.classList.contains('chapter'))return el.id;
+    var ch=el.closest?el.closest('.chapter'):null;
+    return ch?ch.id:null;
+  }
+  function spyReleaseLock(){
+    spyLock=null;
+    if(spyLockTimer){clearTimeout(spyLockTimer);spyLockTimer=null;}
+  }
+  function spyLockTo(id){
+    if(!id)return;
+    spyReleaseLock();
+    spyLock=id;
+    spyLockTimer=setTimeout(function(){spyLockTimer=null;spyLock=null;spyArm();},3000);
+    spySetActive(id,false);
+    spyArm();
+  }
   function spySettle(){
     spySettleTimer=null;
-    var id=spyLock||spyCompute();
-    spyLock=null;
-    spySetActive(id,true);
+    var y=window.scrollY;
+    if(y!==spyLastY){ // still moving: sample again after another quiet spell
+      spyLastY=y;
+      spySettleTimer=setTimeout(spySettle,150);
+      return;
+    }
+    if(spyLock){var t=spyLock;spyReleaseLock();spySetActive(t,true);}
+    else spySetActive(spyCompute(),true);
   }
   function spyArm(){
     if(spySettleTimer)clearTimeout(spySettleTimer);
@@ -12024,23 +12059,33 @@ wheel_particles : wheel.particles { }             &larr; empty marker unit, same
   }
   window.addEventListener('scroll',spyArm,{passive:true});
   if('onscrollend' in window)window.addEventListener('scrollend',function(){
-    if(spySettleTimer){clearTimeout(spySettleTimer);spySettle();}
+    if(spyLock){var t=spyLock;spyReleaseLock();spySetActive(t,true);}
+    else if(spySettleTimer){clearTimeout(spySettleTimer);spySettle();}
   });
-  // user grabbing the scroll mid-jump cancels the click-lock; the settle
+  // user grabbing the scroll mid-jump cancels the lock; the settle
   // evaluation then reflects where they actually stopped
   ['wheel','touchstart','keydown'].forEach(function(evt){
-    window.addEventListener(evt,function(){spyLock=null;},{passive:true});
+    window.addEventListener(evt,function(){spyReleaseLock();},{passive:true});
   });
-  tocLinks.forEach(function(a){
-    a.addEventListener('click',function(){
-      var href=a.getAttribute('href');
-      if(href&&href.charAt(0)==='#'&&href.length>1){
-        spyLock=href.slice(1);
-        spySetActive(spyLock,false);
-        spyArm();
-      }
-    });
+  // any in-page anchor navigation locks the spy to the target's chapter:
+  // sidebar links, in-text cross-references, prev/next nav, the skip link
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var href=a.getAttribute('href');
+    if(href&&href.length>1)spyLockTo(spyChapterFor(document.getElementById(href.slice(1))));
+  },true);
+  window.addEventListener('hashchange',function(){
+    if(location.hash.length>1)spyLockTo(spyChapterFor(document.getElementById(location.hash.slice(1))));
   });
+  window.addEventListener('resize',spyArm);
+  if(input)input.addEventListener('input',spyArm);
+  // cold deep link: start locked to the linked chapter, not the first one
+  if(location.hash.length>1){
+    var spyStartId=spyChapterFor(document.getElementById(location.hash.slice(1)));
+    if(spyStartId){spyLock=spyStartId;spySetActive(spyStartId,false);
+      spyLockTimer=setTimeout(function(){spyLockTimer=null;spyLock=null;spyArm();},3000);}
+  }
   window.addEventListener('load',spyArm);
 
 
